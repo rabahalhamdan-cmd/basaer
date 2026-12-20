@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مجمع بصائر التعليمي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Reem+Kufi:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1613);--ink:light-dark(#10201b,#e6eeea);--mut:light-dark(#4d605a,#9fb4ac);--green:#258068;--deep:light-dark(#165141,#0f3a2f);--tan:#af8f6f;--tanl:#e4cdae;--soft:light-dark(#eef5f2,#12221d);--card:light-dark(#ffffff,#142621);--line:light-dark(#d6e3de,#284039);--p:light-dark(#1b7f53,#3fbf86);--l:light-dark(#b0700a,#e8a93a);--a:light-dark(#bd3428,#ef6a5c);--pend:light-dark(#cfdad6,#33463f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:110px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'IBM Plex Sans Arabic',Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Reem Kufi','IBM Plex Sans Arabic',sans-serif;font-weight:600;line-height:1.15}
+h1{font-size:clamp(30px,4.4vw,46px);margin:0 0 6px}
+h2{font-size:clamp(22px,2.6vw,30px);margin:0 0 14px}
+h3{font-size:20px;margin:0 0 4px}
+p{margin:0 0 8px}
+button{font:inherit;cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.45}
+input,select{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+input[type=checkbox]{width:20px;height:20px;min-height:0;padding:0;accent-color:var(--green);flex:none}
+label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
+:focus-visible{outline:3px solid var(--tan);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(24px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.pat{background-color:var(--deep);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.07'%3E%3Cpath d='M18 18h28v28H18z'/%3E%3Cpath d='M32 12l20 20-20 20-20-20z'/%3E%3C/g%3E%3C/svg%3E");color:#f4f1e8}
+.pat p{color:#cfe2da}
+.soft{background:var(--soft)}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:500}
+.btn.pri{background:var(--green);border-color:var(--green);color:#fff;font-weight:600}
+.btn.sm{min-height:38px;padding:0 12px;font-size:14px}
+.btn.del{color:var(--a)}
+.btn.danger{background:var(--a);border-color:var(--a);color:#fff}
+.lnk{background:none;border:0;padding:0;color:inherit;text-decoration:underline;text-underline-offset:4px;font:inherit;min-height:32px;text-align:start}
+.note{font-size:14px;color:var(--mut)}
+.err{color:var(--a);font-size:14px;min-height:1.4em;margin:0}
+.pw{position:relative}
+.pw input{padding-inline-end:72px}
+.pw button{position:absolute;inset-inline-end:4px;top:4px;bottom:4px;border:0;background:var(--soft);color:var(--ink);border-radius:8px;padding:0 10px;font-size:13px}
+.code{letter-spacing:.15em;font-weight:600}
+.masked{-webkit-text-security:disc;text-security:disc}
+
+/* login */
+.login{display:grid;min-height:100vh;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.lhero{display:grid;align-content:center;justify-items:center;text-align:center;gap:20px;padding:clamp(32px,6vw,80px) clamp(20px,5vw,64px)}
+.hlogo{width:clamp(160px,22vw,240px);background:#fff;border-radius:28px;padding:18px 20px;box-shadow:0 14px 40px rgba(0,0,0,.28);display:block}
+.lhero h1{font-size:clamp(34px,5vw,54px);margin:0;color:#fff;line-height:1.05}
+.lhero p{max-width:30em;margin:0}
+.tags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.tags span{padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.1);color:var(--tanl)}
+.lpanel{display:grid;align-content:center;padding:clamp(24px,5vw,64px)}
+.lpanel form{max-width:440px;width:100%;margin-inline:auto;display:grid;gap:14px}
+.alert{background:color-mix(in srgb,var(--l) 14%,transparent);color:var(--ink);border-radius:10px;padding:10px 12px;font-size:14px}
+@media(max-width:900px){.login{grid-template-columns:1fr;min-height:0}.hlogo{width:150px}}
+
+.tabs{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:12px}
+.tabs button{flex:1;min-height:44px;border:0;border-radius:9px;background:transparent;color:var(--ink);padding:0 8px}
+.tabs button[aria-selected=true]{background:var(--card);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.tabs.dark{background:rgba(255,255,255,.1);margin-top:18px;max-width:560px}
+.tabs.dark button{color:#e8f0ec}
+.tabs.dark button[aria-selected=true]{background:#fff;color:var(--deep)}
+
+/* top bar */
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:8px max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;font:600 20px 'Reem Kufi',sans-serif}
+.brand img{width:38px;height:46px;object-fit:contain;background:#fff;border-radius:8px;padding:2px}
+.top nav{display:flex;gap:4px;overflow-x:auto;order:3;width:100%}
+.nv{flex:none;min-height:44px;padding:0 14px;border:0;border-radius:10px;background:transparent;color:var(--mut)}
+.nv[aria-current=true]{background:var(--soft);color:var(--ink);font-weight:600}
+.who{margin-inline-start:auto;display:flex;align-items:center;gap:10px;font-size:15px;color:var(--mut)}
+.who b{color:var(--ink)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:22px}
+.stat{background:rgba(255,255,255,.08);border-radius:14px;padding:12px 16px}
+.stat b{display:block;font:600 clamp(28px,3.4vw,38px)/1.1 'Reem Kufi',sans-serif;color:#fff}
+.stat span{font-size:14px;color:#cfe2da}
+.stat.hl b{color:var(--tanl)}
+.scope{display:inline-flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.scope span{padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.12);color:#f4f1e8;font-size:14px}
+
+/* start steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-bottom:32px}
+.step{display:grid;gap:6px;align-content:start;text-align:start;border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--card);color:var(--ink)}
+.step b{font:600 19px 'Reem Kufi',sans-serif}
+.step span{font-size:14px;color:var(--mut)}
+.step i{font-style:normal;font-size:14px;font-weight:600;color:var(--tan)}
+.step.ok{border-color:var(--p)}
+.step.ok i{color:var(--p)}
+
+/* mosques + halaqa cards */
+.mos{margin-bottom:36px}
+.mos:last-child{margin-bottom:0}
+.mh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.mh h2,.mh h3{margin:0}
+.mh small{color:var(--mut);font-size:15px}
+.mh svg{width:40px;height:40px;flex:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
+.hcard{text-align:start;display:grid;gap:10px;padding:40px 22px 20px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:150px 150px 16px 16px/60px 60px 16px 16px;transition:border-color .15s,transform .15s}
+.hcard:hover{border-color:var(--tan);transform:translateY(-2px)}
+.hn{font:600 22px/1.2 'Reem Kufi',sans-serif;text-align:center}
+.ht{text-align:center;color:var(--mut);font-size:15px}
+.hm{font-size:14px;color:var(--mut)}
+.hm.wait{color:var(--l);font-weight:500}
+.bar{display:flex;height:10px;border-radius:6px;overflow:hidden;background:var(--pend)}
+.bar i.p{background:var(--p)}.bar i.l{background:var(--l)}.bar i.a{background:var(--a)}
+.add{border-style:dashed;place-content:center;min-height:200px;color:var(--mut)}
+
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.rows{display:grid;gap:4px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row small{display:block;color:var(--mut);font-size:13px}
+.meter{grid-column:1/-1;height:8px;border-radius:5px;background:var(--soft);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--tan)}
+
+/* halaqa view */
+.crumbs{font-size:15px;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:15px}
+.chip[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff;font-weight:600}
+.dates{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
+.dates .chip{flex:none}
+.rbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.rbar p{margin:0;color:var(--mut)}
+.rbar b.p{color:var(--p)}.rbar b.l{color:var(--l)}.rbar b.a{color:var(--a)}
+.recs{display:grid;gap:12px}
+.rec{border:1px solid var(--line);border-inline-start:5px solid var(--pend);border-radius:14px;padding:14px;display:grid;gap:12px;background:var(--card)}
+.rec.p{border-inline-start-color:var(--p)}.rec.l{border-inline-start-color:var(--l)}.rec.a{border-inline-start-color:var(--a)}
+.rh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center}
+.rh b{font-size:18px}
+.rh small{display:block;color:var(--mut);font-size:14px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{min-height:44px;min-width:76px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink)}
+.seg button[aria-pressed=true]{color:#fff;font-weight:600;opacity:1}
+.seg button[data-v=p][aria-pressed=true]{background:var(--p);border-color:var(--p)}
+.seg button[data-v=l][aria-pressed=true]{background:var(--l);border-color:var(--l)}
+.seg button[data-v=a][aria-pressed=true]{background:var(--a);border-color:var(--a)}
+:root[data-theme=dark] .seg button[aria-pressed=true]{color:#0b1613}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .seg button[aria-pressed=true]{color:#0b1613}}
+.rf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:8px 12px 12px;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+fieldset:disabled{opacity:.7}
+legend{padding:0 6px;font-weight:600;font-size:15px;color:var(--ink)}
+.w2{grid-column:span 2}.w4{grid-column:1/-1}
+.done-note{align-self:center;color:var(--p);font-weight:600}
+fieldset.checks{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:12px}
+.ck{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:15px;min-height:40px}
+.ck.fixed{color:var(--mut)}
+.grp{width:100%;font-size:14px;color:var(--mut);margin-top:6px}
+
+/* tables */
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+th{font-size:14px;color:var(--mut);font-weight:500}
+td select{min-height:40px}
+td .acts,.acts{display:flex;gap:6px;flex-wrap:wrap}
+.ltr{direction:ltr;unicode-bidi:isolate}
+.tag{display:inline-block;padding:2px 12px;border-radius:999px;font-size:14px;font-weight:500;white-space:nowrap}
+.tag.p{background:color-mix(in srgb,var(--p) 16%,transparent);color:var(--p)}
+.tag.l{background:color-mix(in srgb,var(--l) 18%,transparent);color:var(--l)}
+.tag.a{background:color-mix(in srgb,var(--a) 15%,transparent);color:var(--a)}
+.tag.n{background:var(--soft);color:var(--mut)}
+.mini{display:flex;align-items:center;gap:8px}
+.mini .meter{flex:1;min-width:60px}
+.empty{padding:22px;border:1px dashed var(--line);border-radius:14px;color:var(--mut);text-align:center}
+
+/* report */
+.rkpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:26px}
+.trend{display:flex;align-items:flex-end;gap:6px;height:170px;padding-top:24px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:4px;font-size:13px;color:var(--mut)}
+.col i{display:block;width:100%;max-width:44px;border-radius:6px 6px 0 0;background:var(--green)}
+.col.cur i{background:var(--tan)}
+.col.none i{background:var(--pend);height:4px!important}
+.tlabels{display:flex;gap:6px;margin-bottom:26px}
+.tlabels span{flex:1;text-align:center;font-size:12px;color:var(--mut)}
+.repsec{margin-bottom:30px}
+.repsec h2{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.repsec h2 small{font:500 15px 'IBM Plex Sans Arabic',sans-serif;color:var(--mut)}
+
+/* profile */
+.prof{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.ring{width:clamp(140px,18vw,180px);aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--tanl) calc(var(--v)*1%),rgba(255,255,255,.14) 0);display:grid;place-items:center}
+.ring span{width:78%;aspect-ratio:1;border-radius:50%;background:var(--deep);display:grid;place-content:center;text-align:center;font:600 34px/1 'Reem Kufi',sans-serif;color:#fff}
+.ring small{display:block;font:400 13px 'IBM Plex Sans Arabic',sans-serif;color:#cfe2da;margin-top:4px}
+.where{margin-top:16px;display:inline-grid;gap:2px;background:rgba(255,255,255,.1);padding:10px 16px;border-radius:12px}
+.where b{font:600 22px 'Reem Kufi',sans-serif;color:var(--tanl)}
+@media(max-width:640px){.prof{grid-template-columns:1fr}.ring{margin-inline:auto}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:28px}
+.kpi{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card)}
+.kpi b{display:block;font:600 34px/1.1 'Reem Kufi',sans-serif}
+.kpi span{font-size:14px;color:var(--mut)}
+.kpi.p b{color:var(--p)}.kpi.l b{color:var(--l)}.kpi.a b{color:var(--a)}.kpi.g b{color:var(--tan)}
+.path{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:28px}
+.path span{padding:6px 12px;border-radius:999px;font-size:14px;background:var(--soft);color:var(--mut)}
+.path .dn{background:color-mix(in srgb,var(--p) 16%,transparent);color:var(--p)}
+.path .cu{background:var(--tan);color:#fff;font-weight:600}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px;margin-bottom:28px}
+.day{border-radius:10px;padding:8px 4px;text-align:center;font-size:13px;background:var(--soft);color:var(--mut)}
+.day i{display:block;width:14px;height:14px;border-radius:50%;margin:0 auto 4px;background:var(--pend)}
+.day.p i{background:var(--p)}.day.l i{background:var(--l)}.day.a i{background:var(--a)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin:-4px 0 12px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px}
+
+/* manage */
+.fbox{margin-bottom:28px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px;align-items:end}
+.fgrid .btn{width:100%}
+.head2{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:10px}
+.head2 h2{margin:0}
+.filters{display:flex;flex-wrap:wrap;gap:10px}
+.filters label{min-width:min(100%,220px)}
+.sec ul{margin:8px 0 0;padding-inline-start:20px}
+.sec li{margin-bottom:6px}
+.presets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin-bottom:24px}
+.pre{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--soft)}
+.pre b{display:block;font-family:'Reem Kufi',sans-serif;font-size:17px}
+.pre span{font-size:14px;color:var(--mut)}
+.off td{opacity:.55}
+.sp{height:16px}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(5,20,16,.55);display:grid;place-items:center;padding:16px;z-index:30}
+.mbox{background:var(--card);color:var(--ink);border-radius:16px;padding:22px;width:min(100%,420px);display:grid;gap:12px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.mbox form{display:grid;gap:12px}
+.bigcode{font:600 40px/1.1 'Reem Kufi',sans-serif;letter-spacing:.2em;text-align:center;padding:14px;border-radius:12px;background:var(--soft);color:var(--green);direction:ltr}
+
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+#toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.2s;z-index:40;font-weight:500;max-width:90vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#165141">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="بصائر">
+</head>
+<body>
+<div id="app"><p class="band">مجمع بصائر التعليمي — جارٍ التحميل…</p></div>
+<footer class="band soft"><div class="wrap">مجمع بصائر التعليمي — حلقات تحفيظ القرآن الكريم.</div></footer>
+<div id="modal"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="config.js"></script>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const digits=s=>String(s||'').trim().replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632);
+
+const CODE_RE=/^\d{6,10}$/;
+const USER_RE=/^[a-z0-9._\-ء-ي]{3,24}$/;
+/* يقبل العربي والإنجليزي؛ والمقارنة تتجاهل الهمزات والتشكيل والتاء المربوطة والألف المقصورة */
+const normU=s=>digits(s).toLowerCase().replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[ً-ْٰـ]/g,'');
+const eqU=(a,b)=>normU(a)===normU(b);
+
+/* ===== القرآن ===== */
+const SUR="الفاتحة:7,البقرة:286,آل عمران:200,النساء:176,المائدة:120,الأنعام:165,الأعراف:206,الأنفال:75,التوبة:129,يونس:109,هود:123,يوسف:111,الرعد:43,إبراهيم:52,الحجر:99,النحل:128,الإسراء:111,الكهف:110,مريم:98,طه:135,الأنبياء:112,الحج:78,المؤمنون:118,النور:64,الفرقان:77,الشعراء:227,النمل:93,القصص:88,العنكبوت:69,الروم:60,لقمان:34,السجدة:30,الأحزاب:73,سبأ:54,فاطر:45,يس:83,الصافات:182,ص:88,الزمر:75,غافر:85,فصلت:54,الشورى:53,الزخرف:89,الدخان:59,الجاثية:37,الأحقاف:35,محمد:38,الفتح:29,الحجرات:18,ق:45,الذاريات:60,الطور:49,النجم:62,القمر:55,الرحمن:78,الواقعة:96,الحديد:29,المجادلة:22,الحشر:24,الممتحنة:13,الصف:14,الجمعة:11,المنافقون:11,التغابن:18,الطلاق:12,التحريم:12,الملك:30,القلم:52,الحاقة:52,المعارج:44,نوح:28,الجن:28,المزمل:20,المدثر:56,القيامة:40,الإنسان:31,المرسلات:50,النبأ:40,النازعات:46,عبس:42,التكوير:29,الانفطار:19,المطففين:36,الانشقاق:25,البروج:22,الطارق:17,الأعلى:19,الغاشية:26,الفجر:30,البلد:20,الشمس:15,الليل:21,الضحى:11,الشرح:8,التين:8,العلق:19,القدر:5,البينة:8,الزلزلة:8,العاديات:11,القارعة:11,التكاثر:8,العصر:3,الهمزة:9,الفيل:5,قريش:4,الماعون:7,الكوثر:3,الكافرون:6,النصر:3,المسد:5,الإخلاص:4,الفلق:5,الناس:6".split(',').map(x=>{const q=x.split(':');return{n:q[0],c:+q[1]}});
+const sn=i=>SUR[i-1]?SUR[i-1].n:'';
+const sc=i=>SUR[i-1]?SUR[i-1].c:0;
+const PLANS={j30:{t:'جزء عمّ',from:114,to:78},j29:{t:'جزء تبارك',from:77,to:67},j28:{t:'جزء قد سمع',from:66,to:58},j27:{t:'من الذاريات إلى الحديد',from:57,to:51}};
+const planSur=P=>{const o=[];for(let i=P.from;i>=P.to;i--)o.push(i);return o};
+const GR=['لم يسمّع','يحتاج إعادة','جيد','جيد جداً','ممتاز'];
+const ATT={p:'حاضر',l:'متأخر',a:'غائب'};
+
+/* ===== صلاحيات المشرفين ===== */
+const PERMS=[['att','تسجيل الحضور والغياب والتأخر'],['hifz','تسجيل التسميع والمراجعة'],['students','إدارة الطلاب'],['teachers','إدارة المعلمين'],['halaqas','إدارة الحلقات']];
+const ALLP=PERMS.map(p=>p[0]);
+const PRESETS={
+  halaqa:{t:'مشرف حلقة',d:'يتابع حلقة أو أكثر: الحضور والتسميع.',scope:'halaqa',perm:['att','hifz']},
+  attend:{t:'مشرف حضور وغياب',d:'يتابع الحضور والغياب والتأخر في مسجد معيّن فقط.',scope:'mosque',perm:['att']},
+  mosque:{t:'مشرف مسجد كامل',d:'يدير المسجد كله: حلقاته ومعلميه وطلابه.',scope:'mosque',perm:ALLP},
+  all:{t:'مشرف عام',d:'يشرف على كل الجوامع والمساجد بكل الصلاحيات.',scope:'all',perm:ALLP},
+  custom:{t:'مخصص',d:'تختار النطاق والصلاحيات بنفسك.'}
+};
+const SCOPES={all:'كل الجوامع والمساجد',mosque:'مساجد محددة',halaqa:'حلقات محددة'};
+
+/* ===== التواريخ: الحلقات من الأحد إلى الأربعاء ===== */
+const DAYS=[0,1,2,3];
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parse=s=>{const q=s.split('-').map(Number);return new Date(q[0],q[1]-1,q[2])};
+const fmt=(s,o)=>parse(s).toLocaleDateString('ar-u-nu-latn',o||{weekday:'long',day:'numeric',month:'long'});
+const sessions=n=>{const out=[],d=new Date();d.setHours(12,0,0,0);while(out.length<n){if(DAYS.includes(d.getDay()))out.unshift(ymd(d));d.setDate(d.getDate()-1)}return out};
+const TODAY=ymd(new Date());
+const LAST=sessions(1)[0];
+const LAST_LBL=LAST===TODAY?'اليوم':'آخر يوم حلقة';
+
+/* ===== الاتصال بالخادم (Supabase) ===== */
+const CFG=window.BASAER||{};
+const TKEY='basaer-tok',UKEY='basaer-ui';
+const EMPTY=()=>({me:null,admin:{u:'',n:''},sups:[],mosques:[],teachers:[],halaqas:[],students:[],logs:{}});
+let S=EMPTY(),U=null,TOK=null,LOADED=false,OFFLINE=false,PENDING=0;
+try{TOK=localStorage.getItem(TKEY)}catch(e){}
+try{U=JSON.parse(localStorage.getItem(UKEY))}catch(e){}
+if(!U||typeof U!=='object')U={ltab:'admin'};
+U.modal=null;
+if(!TOK)U={ltab:U.ltab||'admin'};
+const saveU=()=>{try{localStorage.setItem(UKEY,JSON.stringify({...U,modal:null,msg:null}))}catch(e){}};
+const setTok=t=>{TOK=t;try{t?localStorage.setItem(TKEY,t):localStorage.removeItem(TKEY)}catch(e){}};
+async function rpc(fn,body){
+  if(!CFG.url||!CFG.key)throw new Error('CONFIG');
+  let r;
+  try{r=await fetch(CFG.url.replace(/\/+$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:CFG.key,...(CFG.key.startsWith('eyJ')?{Authorization:'Bearer '+CFG.key}:{})},body:JSON.stringify(body)})}
+  catch(e){throw new Error('NET')}
+  let j=null;try{j=await r.json()}catch(e){}
+  if(!r.ok)throw new Error((j&&j.message)||'حدث خطأ في الخادم.');
+  return j;
+}
+const ERRS={NOPERM:'ما عندك صلاحية لهذا.',UNKNOWN:'عملية غير معروفة.',NET:'تعذّر الاتصال بالخادم. تأكد من الإنترنت وحاول مرة ثانية.',CONFIG:'الموقع غير مربوط بالخادم بعد.'};
+function setState(st){S={...EMPTY(),...st};if(!S.logs||Array.isArray(S.logs))S.logs={}}
+function sessionLost(){setTok(null);S=EMPTY();U={ltab:U.role==='sup'||U.role==='teacher'?'staff':(U.role||U.ltab||'admin'),msg:'انتهت الجلسة، سجّل الدخول من جديد.'};render()}
+/* ينفذ عملية في الخادم ويحدّث البيانات. يرجع true إذا نجحت */
+async function api(op,a,o={}){
+  PENDING++;
+  try{
+    const res=await rpc('api',{p_token:TOK,p_op:op,p_a:a||{}});
+    if(res&&res.state&&!o.keep)setState(res.state);
+    OFFLINE=false;
+    return true;
+  }catch(e){
+    if(e.message==='SESSION'){sessionLost();return false}
+    if(e.message==='NET')OFFLINE=true;
+    if(o.quiet)return false;
+    const m=ERRS[e.message]||e.message;
+    if(o.eid&&document.getElementById(o.eid))fail(o.eid,m);else toast(m);
+    return false;
+  }finally{PENDING--}
+}
+/* حفظ الحضور والتسميع: الصفحة تتحدث فورًا، والحفظ في الخلفية */
+async function pushLog(items){
+  if(!items.length)return;
+  const ok=await api('log.set',{items:items.map(x=>({sid:x.sid,d:x.d,e:lgOf(x.sid)[x.d]}))},{keep:true});
+  if(!ok&&TOK){await api('state',{},{quiet:true});if(!busy())render()}
+}
+const busy=()=>!!U.modal||!!(document.activeElement&&document.activeElement.matches('input,select,textarea'))||[...document.querySelectorAll('form[id^="f-"] input:not([type=checkbox]):not([type=search])')].some(i=>i.value&&i.value!==i.defaultValue);
+async function refresh(){
+  if(!TOK||!LOADED||PENDING||busy()||document.hidden)return;
+  const before=JSON.stringify(S);
+  if(await api('state',{},{quiet:true})&&JSON.stringify(S)!==before&&!busy())render();
+}
+async function boot(){
+  if(!CFG.url||!CFG.key){app.innerHTML='<section class="band"><div class="wrap"><h2>الموقع غير مربوط بالخادم بعد</h2><p>افتح ملف config.js واكتب فيه رابط Supabase والمفتاح العام (anon key)، كما في دليل الإعداد.</p></div></section>';return}
+  if(TOK){
+    const ok=await api('state',{},{quiet:true});
+    if(!ok&&TOK){app.innerHTML='<section class="band"><div class="wrap"><h2>تعذّر الاتصال بالخادم</h2><p>تأكد من اتصال الإنترنت.</p><button class="btn pri" data-act="retry">حاول مرة ثانية</button></div></section>';return}
+    if(ok&&S.me){U.role=S.me.role;U.id=S.me.id}
+  }
+  LOADED=true;render();
+}
+
+const H=id=>S.halaqas.find(x=>x.id===id);
+const T=id=>S.teachers.find(x=>x.id===id);
+const M=id=>S.mosques.find(x=>x.id===id);
+const ST=id=>S.students.find(x=>x.id===id);
+const SP=id=>S.sups.find(x=>x.id===id);
+const inH=hid=>S.students.filter(x=>x.h===hid);
+const lgOf=id=>S.logs[id]||(S.logs[id]={});
+
+/* ===== نطاق المستخدم الحالي وصلاحياته ===== */
+const isMgr=()=>U.role==='admin'||U.role==='sup';
+const me=()=>U.role==='admin'?S.admin:U.role==='sup'?SP(U.id):U.role==='teacher'?T(U.id):ST(U.id);
+function scopeHalaqas(){
+  if(U.role==='admin')return S.halaqas;
+  if(U.role==='sup'){const s=SP(U.id);if(!s)return[];if(s.scope.t==='all')return S.halaqas;if(s.scope.t==='mosque')return S.halaqas.filter(h=>s.scope.ids.includes(h.m));return S.halaqas.filter(h=>s.scope.ids.includes(h.id))}
+  if(U.role==='teacher')return S.halaqas.filter(h=>h.t===U.id);
+  return[];
+}
+function scopeMosques(){
+  if(U.role==='admin')return S.mosques;
+  if(U.role==='sup'){const s=SP(U.id);if(s.scope.t==='all')return S.mosques;if(s.scope.t==='mosque')return S.mosques.filter(m=>s.scope.ids.includes(m.id))}
+  const HS=scopeHalaqas();return S.mosques.filter(m=>HS.some(h=>h.m===m.id));
+}
+const can=p=>U.role==='admin'||(U.role==='sup'&&!!(SP(U.id)||{perm:{}}).perm[p])||(U.role==='teacher'&&(p==='att'||p==='hifz'));
+const inScopeH=hid=>scopeHalaqas().some(h=>h.id===hid);
+const canStu=(sid,p)=>{const s=ST(sid);return !!s&&can(p)&&inScopeH(s.h)};
+const canMos=()=>U.role==='admin'||(U.role==='sup'&&SP(U.id).scope.t==='all'&&can('halaqas'));
+const scopeText=s=>s.scope.t==='all'?SCOPES.all:s.scope.t==='mosque'?s.scope.ids.map(i=>(M(i)||{}).n).filter(Boolean).join('، '):s.scope.ids.map(i=>(H(i)||{}).n).filter(Boolean).join('، ');
+const permText=s=>{const l=PERMS.filter(p=>s.perm[p[0]]).map(p=>p[1]);return l.length?l.join('، '):'عرض ومتابعة فقط'};
+
+/* ===== الحسابات ===== */
+const ahead=(x,y)=>x.s<y.s||(x.s===y.s&&x.a>y.a);
+function pos(stu,skip){
+  const P=PLANS[stu.p];let p={s:stu.st.s,a:stu.st.a};
+  const lg=lgOf(stu.id);
+  for(const d in lg){
+    if(skip&&d>=skip)continue;
+    const h=lg[d].h;
+    if(h&&h.g>=2&&h.s<=P.from&&h.s>=P.to){const q=h.t>=sc(h.s)?{s:h.s-1,a:0}:{s:h.s,a:h.t};if(ahead(q,p))p=q}
+  }
+  return p;
+}
+function prog(stu){
+  const P=PLANS[stu.p],p=pos(stu);let tot=0,done=0;
+  for(let i=P.to;i<=P.from;i++){tot+=sc(i);if(i>p.s)done+=sc(i)}
+  if(p.s>=P.to&&p.s<=P.from)done+=p.a;
+  return{tot,done,pct:Math.round(done/tot*100),p,P};
+}
+const posText=(p,P)=>p.s<P.to?'أتمّ الخطة':p.a===0?`بداية سورة ${sn(p.s)}`:`سورة ${sn(p.s)} — الآية ${p.a}`;
+function att(stu,days){
+  const lg=lgOf(stu.id);let p=0,l=0,a=0;
+  days.forEach(d=>{const e=lg[d];if(!e)return;if(e.at==='p')p++;else if(e.at==='l')l++;else a++});
+  const n=p+l+a;return{p,l,a,n,pct:n?Math.round((p+l)/n*100):0,disc:n?(p+.5*l)/n:0};
+}
+const discT=x=>x>=.9?'ممتاز':x>=.8?'جيد جداً':x>=.65?'جيد':'يحتاج متابعة';
+function ayahs(stu,days){const lg=lgOf(stu.id);let n=0;days.forEach(d=>{const h=lg[d]&&lg[d].h;if(h&&h.g>=2)n+=Math.max(0,h.t-h.f+1)});return n}
+function cnt(list,d){const c={p:0,l:0,a:0,n:0};list.forEach(s=>{const e=lgOf(s.id)[d];if(e)c[e.at]++;else c.n++});return c}
+function lastH(stu){const lg=lgOf(stu.id),ds=Object.keys(lg).sort().reverse();for(const d of ds){const h=lg[d].h;if(h)return{d,h}}return null}
+/* أيام غياب متتالية حتى يوم معيّن (الأيام غير المسجلة لا تقطع العدّ) */
+function streak(stu,d){const lg=lgOf(stu.id);let n=0;for(const x of Object.keys(lg).filter(x=>x<=d).sort().reverse()){if(lg[x].at==='a')n++;else break}return n}
+
+const DOME=`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 36V24h28v12z" fill="var(--soft)" stroke="var(--line)"/><path d="M9 24c0-8 8-10 11-17 3 7 11 9 11 17z" fill="#af8f6f"/><path d="M17 36v-6a3 3 0 0 1 6 0v6z" fill="#258068"/></svg>`;
+
+/* ===== الواجهة ===== */
+const app=$('#app'),modal=$('#modal');
+let toastT=0,REPORT='';
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),2200)}
+const pwField=(id,lbl,ac)=>`<label for="${id}">${lbl}<span class="pw"><input id="${id}" type="password" autocomplete="${ac||'new-password'}" required><button type="button" data-act="eye" aria-label="إظهار">إظهار</button></span></label>`;
+const codeField=(id,lbl)=>`<label for="${id}">${lbl}<span class="pw"><input id="${id}" class="code ltr masked" type="text" data-m="1" inputmode="numeric" autocomplete="one-time-code" autocapitalize="off" spellcheck="false" required><button type="button" data-act="eye" aria-label="إظهار">إظهار</button></span></label>`;
+const newCodeField=(id,lbl,v)=>`<label for="${id}">${lbl}<input id="${id}" class="code ltr" inputmode="numeric" autocomplete="off" required placeholder="مثال: 123456" value="${esc(v||'')}"></label>`;
+const codeCell=o=>o.cv?`<span class="mini"><span class="code ltr" data-c="${esc(o.cv)}">••••••</span><button class="btn sm" data-act="reveal">إظهار</button></span>`:'<span class="tag l">حدّد له رمزًا</span>';
+const NID_RE=/^[12]\d{9}$/;
+const nidTaken=(n,ex)=>S.students.some(s=>s!==ex&&s.nid===n);
+const maskN=n=>n?'••••••'+n.slice(-4):'<span class="tag l">أضف رقم الهوية</span>';
+
+function loginView(){
+  let tab=U.ltab||'admin';if(tab==='sup'||tab==='teacher')tab='staff';
+  const tabs=[['admin','المدير'],['staff','المعلم والمشرف'],['student','الطالب']];
+  const hint={admin:'مدير المجمع: اسم المستخدم وكلمة المرور والرمز الخاص.',staff:'للمعلمين والمشرفين: اكتب رمزك الخاص الذي أعطاك إياه مدير المجمع.',student:'اكتب رقم هويتك أو إقامتك، وتدخل على حلقتك مباشرة.'}[tab];
+  const userPw=`<label for="lu">اسم المستخدم<input id="lu" dir="auto" autocomplete="username" autocapitalize="off" spellcheck="false" required></label>${pwField('lp','كلمة المرور','current-password')}`;
+  const stuF=`<label for="ln">رقم الهوية / الإقامة<input id="ln" class="ltr" inputmode="numeric" autocomplete="username" required placeholder="10 أرقام"></label>`;
+  const fields=tab==='admin'?userPw+codeField('lc','الرمز الخاص'):tab==='student'?stuF:codeField('lc','الرمز الخاص');
+  return `<div class="login">
+  <section class="lhero pat">
+    <img class="hlogo" src="logo.png" alt="شعار مجمع بصائر التعليمي">
+    <h1>مجمع بصائر التعليمي</h1>
+    <p>حلقات تحفيظ القرآن الكريم — متابعة الحضور والحفظ والمراجعة في مكان واحد.</p>
+    <div class="tags">${(S.mosques.length?S.mosques:[{n:'جامع البطاح'},{n:'مسجد الفاروق'}]).map(m=>`<span>${esc(m.n)}</span>`).join('')}<span>من الأحد إلى الأربعاء</span></div>
+  </section>
+  <section class="lpanel"><form id="f-login" autocomplete="on">
+    <h2>تسجيل الدخول</h2>
+    ${U.msg?`<p class="alert">${esc(U.msg)}</p>`:''}
+    <div class="tabs" role="tablist">${tabs.map(([k,v])=>`<button type="button" role="tab" data-act="ltab" data-v="${k}" aria-selected="${k===tab}">${v}</button>`).join('')}</div>
+    <p class="note">${hint}</p>
+    ${fields}
+    <p class="err" id="lerr"></p>
+    <button class="btn pri">دخول</button>
+  </form></section></div>`;
+}
+
+function navList(){
+  return [['home','الرئيسية',true],['report','التقرير اليومي',true],['mosques','المساجد والحلقات',can('halaqas')],['teachers','المعلمون',can('teachers')],['sups','المشرفون والصلاحيات',U.role==='admin'],['students','الطلاب',can('students')],['settings',U.role==='admin'?'الإعدادات':'حسابي',true]].filter(x=>x[2]);
+}
+function topbar(){
+  const o=me()||{},rl={admin:'المدير',sup:'مشرف',teacher:'معلم حلقة',student:'طالب'}[U.role];
+  const cur=U.view==='h'||U.view==='s'?(U.from||'home'):U.view;
+  const nav=isMgr()?`<nav aria-label="الأقسام">${navList().map(([k,v])=>`<button class="nv" data-act="nav" data-v="${k}" aria-current="${cur===k}">${v}</button>`).join('')}</nav>`:'';
+  return `<header class="top"><div class="brand"><img src="mark.png" alt="">مجمع بصائر</div>${nav}<div class="who"><span><b>${esc(o.n||'')}</b> · ${rl}</span><button class="btn sm" data-act="logout">خروج</button></div></header>`;
+}
+
+function hcard(h){
+  const list=inH(h.id),c=cnt(list,LAST),n=list.length||1,t=T(h.t),rec=c.p+c.l+c.a;
+  return `<button class="hcard" data-act="open-h" data-id="${esc(h.id)}">
+    <span class="hn">${esc(h.n)}</span>
+    <span class="ht">المعلم: ${esc(t?t.n:'لم يُحدد')}</span>
+    <span class="bar">${['p','l','a'].map(k=>`<i class="${k}" style="width:${c[k]/n*100}%"></i>`).join('')}</span>
+    <span class="hm ${rec||!list.length?'':'wait'}">${list.length} طلاب · ${!list.length?'لا يوجد طلاب بعد':rec?`حاضر ${c.p} · متأخر ${c.l} · غائب ${c.a}`:`لم يُسجَّل حضور ${LAST_LBL} بعد`}</span>
+  </button>`;
+}
+
+function startSteps(){
+  if(U.role!=='admin')return '';
+  const st=[['mosques','أضف الحلقات','في كل جامع ومسجد، وتقدر تضيف جامعًا أو مسجدًا جديدًا.',S.halaqas.length],['teachers','أضف المعلمين','لكل معلم رمز خاص يدخل فيه، وتسند له حلقته.',S.teachers.length],['sups','أضف المشرفين','لكل مشرف رمز خاص، وتحدد ما يشرف عليه وصلاحياته.',S.sups.length],['students','سجّل الطلاب','يدخل الطالب برقم الهوية أو الإقامة، وتحدد حلقته وخطته.',S.students.length]];
+  if(st.every(x=>x[3]))return '';
+  return `<h2>ابدأ تجهيز المجمع</h2><div class="steps">${st.map((x,i)=>`<button class="step ${x[3]?'ok':''}" data-act="nav" data-v="${x[0]}"><i>${x[3]?`تم — ${x[3]}`:`الخطوة ${i+1}`}</i><b>${x[1]}</b><span>${x[2]}</span></button>`).join('')}</div>`;
+}
+
+function adminHome(){
+  const HS=scopeHalaqas(),MS=scopeMosques(),all=S.students.filter(s=>HS.some(h=>h.id===s.h)),c=cnt(all,LAST),rec=c.p+c.l+c.a;
+  const pend=HS.filter(h=>{const l=inH(h.id);const x=cnt(l,LAST);return l.length&&x.p+x.l+x.a===0}).length;
+  const tCount=new Set(HS.map(h=>h.t).filter(Boolean)).size;
+  const L8=sessions(8);
+  const need=all.map(s=>({s,x:att(s,L8)})).filter(o=>o.x.a>=2||o.x.l>=3).sort((a,b)=>b.x.a-a.x.a||b.x.l-a.x.l).slice(0,8);
+  const top=all.map(s=>({s,v:ayahs(s,L8)})).filter(o=>o.v>0).sort((a,b)=>b.v-a.v).slice(0,6);
+  const mx=(top[0]&&top[0].v)||1;
+  const stats=[[MS.length,'جوامع ومساجد'],[HS.length,'حلقة'],[tCount,'معلم'],[all.length,'طالب'],[rec?Math.round((c.p+c.l)/rec*100)+'%':'—',`نسبة الحضور ${LAST_LBL}`,'hl'],[c.l,'متأخر'],[c.a,'غائب'],[pend,'حلقات لم تُسجّل']];
+  const sup=U.role==='sup'?SP(U.id):null;
+  return `<section class="band pat"><div class="wrap">
+    <h1>${sup?'لوحة المشرف':'لوحة المدير'}</h1>
+    <p>${fmt(LAST)} · ${LAST===TODAY?'يوم حلقة':'اليوم ليس من أيام الحلقات، والأرقام لآخر يوم حلقة'}</p>
+    ${sup?`<div class="scope"><span>${esc(PRESETS[sup.k]?PRESETS[sup.k].t:'مشرف')}</span><span>النطاق: ${esc(scopeText(sup))}</span><span>${esc(permText(sup))}</span></div>`:''}
+    <div class="stats">${stats.map(s=>`<div class="stat ${s[2]||''}"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>
+  </div></section>
+  <section class="band"><div class="wrap">
+    ${startSteps()}
+    ${MS.map(m=>{const hs=HS.filter(h=>h.m===m.id);return `<div class="mos"><div class="mh">${DOME}<h2>${esc(m.n)}</h2><small>${hs.length} حلقات · ${hs.reduce((n,h)=>n+inH(h.id).length,0)} طالب</small></div>
+      <div class="grid">${hs.map(hcard).join('')}${can('halaqas')?`<button class="hcard add" data-act="nav" data-v="mosques">+ إضافة حلقة</button>`:''}</div></div>`}).join('')||'<p class="empty">لا توجد حلقات ضمن نطاقك.</p>'}
+  </div></section>
+  ${all.length?`<section class="band soft"><div class="wrap two">
+    <div class="box"><h3>يحتاجون متابعة</h3><p class="note">غياب مرتين أو أكثر، أو تأخر ثلاث مرات، في آخر أسبوعين. التفاصيل في التقرير اليومي.</p>
+      <div class="rows">${need.length?need.map(o=>`<div class="row"><div><button class="lnk" data-act="open-s" data-id="${esc(o.s.id)}">${esc(o.s.n)}</button><small>${esc((H(o.s.h)||{}).n||'')}</small></div><div><span class="tag a">غياب ${o.x.a}</span> <span class="tag l">تأخر ${o.x.l}</span></div></div>`).join(''):'<p>لا يوجد — الحمد لله.</p>'}</div></div>
+    <div class="box"><h3>الأكثر حفظًا في آخر أسبوعين</h3><p class="note">عدد الآيات الجديدة المجتازة في التسميع.</p>
+      <div class="rows">${top.length?top.map(o=>`<div class="row"><div><button class="lnk" data-act="open-s" data-id="${esc(o.s.id)}">${esc(o.s.n)}</button><small>${esc((H(o.s.h)||{}).n||'')}</small></div><b>${o.v} آية</b><span class="meter"><i style="width:${o.v/mx*100}%"></i></span></div>`).join(''):'<p>لا يوجد تسميع بعد.</p>'}</div></div>
+  </div></section>`:''}`;
+}
+
+/* ===== التقرير اليومي ===== */
+function reportView(){
+  const HS=scopeHalaqas(),stu=S.students.filter(s=>inScopeH(s.h)),d=curDate();
+  const ds=sessions(8).reverse(),c=cnt(stu,d),rec=c.p+c.l+c.a,pct=rec?Math.round((c.p+c.l)/rec*100):null;
+  const L16=sessions(30).filter(x=>x<=d).slice(-16);
+  const hn=s=>(H(s.h)||{}).n||'';
+  const absent=stu.filter(s=>(lgOf(s.id)[d]||{}).at==='a').map(s=>({s,k:streak(s,d),x:att(s,L16)})).sort((a,b)=>b.k-a.k||b.x.a-a.x.a);
+  const late=stu.filter(s=>(lgOf(s.id)[d]||{}).at==='l').map(s=>({s,x:att(s,L16)})).sort((a,b)=>b.x.l-a.x.l);
+  const freq=stu.map(s=>({s,k:streak(s,d),x:att(s,L16)})).filter(o=>o.x.a>=3||o.k>=2).sort((a,b)=>b.k-a.k||b.x.a-a.x.a);
+  const T12=sessions(30).filter(x=>x<=d).slice(-12);
+  const trend=T12.map(x=>{const q=cnt(stu,x),r=q.p+q.l+q.a;return{x,v:r?Math.round((q.p+q.l)/r*100):null}});
+  const per=HS.map(h=>{const l=inH(h.id),q=cnt(l,d),r=q.p+q.l+q.a;return{h,q,r,v:r?Math.round((q.p+q.l)/r*100):null,n:l.length}}).filter(o=>o.n);
+  REPORT=[`التقرير اليومي — مجمع بصائر التعليمي`,fmt(d),`حاضر ${c.p} · متأخر ${c.l} · غائب ${c.a} · لم يُسجَّل ${c.n}${pct!==null?` · نسبة الحضور ${pct}%`:''}`,'',
+    absent.length?'الغائبون:\n'+absent.map(o=>`- ${o.s.n} (${hn(o.s)})${o.k>1?` — غائب ${o.k} أيام متتالية`:''}`).join('\n'):'لا يوجد غائبون.',
+    late.length?'\nالمتأخرون:\n'+late.map(o=>`- ${o.s.n} (${hn(o.s)})`).join('\n'):'',
+    freq.length?'\nكثيرو الغياب (آخر 4 أسابيع):\n'+freq.map(o=>`- ${o.s.n} (${hn(o.s)}): غياب ${o.x.a}${o.k>1?`، متتالي ${o.k}`:''}`).join('\n'):''].filter(x=>x!=='').join('\n');
+  const stuRow=(o,extra)=>`<tr><td><button class="lnk" data-act="open-s" data-id="${esc(o.s.id)}">${esc(o.s.n)}</button></td><td>${esc(hn(o.s))}</td>${extra}<td class="ltr">${esc(o.s.ph||'—')}</td></tr>`;
+  return `<section class="band pat"><div class="wrap">
+    <h1>التقرير اليومي</h1>
+    <p>${fmt(d)} — الحضور والغياب والتأخر${U.role==='sup'?' ضمن نطاقك':' في كل المجمع'}، ومن يحتاج متابعة.</p>
+    <div class="stats">
+      <div class="stat hl"><b>${pct===null?'—':pct+'%'}</b><span>نسبة الحضور</span></div>
+      <div class="stat"><b>${c.p}</b><span>حاضر</span></div><div class="stat"><b>${c.l}</b><span>متأخر</span></div>
+      <div class="stat"><b>${c.a}</b><span>غائب</span></div><div class="stat"><b>${c.n}</b><span>لم يُسجَّل</span></div>
+      <div class="stat"><b>${freq.length}</b><span>كثيرو الغياب</span></div>
+    </div>
+  </div></section>
+  <section class="band"><div class="wrap">
+    <div class="chips dates" role="group" aria-label="يوم التقرير">${ds.map(x=>`<button class="chip" data-act="date" data-v="${x}" aria-pressed="${x===d}">${x===TODAY?'اليوم · ':''}${fmt(x,{weekday:'long',day:'numeric',month:'short'})}</button>`).join('')}</div>
+    <div class="rbar"><p>انسخ التقرير وأرسله في مجموعة المشرفين أو المعلمين.</p><button class="btn pri" data-act="copy-rep">نسخ التقرير</button></div>
+    ${!stu.length?'<p class="empty">لا يوجد طلاب بعد. سجّل الطلاب وسجّل حضورهم، ويظهر التقرير هنا.</p>':`
+    <div class="repsec"><h2>نسبة الحضور في آخر ${T12.length} أيام حلقة</h2>
+      <div class="trend">${trend.map(t=>`<div class="col ${t.x===d?'cur':''} ${t.v===null?'none':''}" title="${fmt(t.x)}">${t.v===null?'':t.v+'%'}<i style="height:${t.v===null?4:Math.max(4,t.v)}%"></i></div>`).join('')}</div>
+      <div class="tlabels">${trend.map(t=>`<span>${fmt(t.x,{weekday:'short'})}<br>${fmt(t.x,{day:'numeric',month:'numeric'})}</span>`).join('')}</div></div>
+    <div class="repsec"><h2>الغائبون <small>${absent.length} طالب</small></h2>
+      ${absent.length?`<div class="scroll"><table class="stack"><thead><tr><th>الطالب</th><th>الحلقة</th><th>غياب متتالٍ</th><th>غيابه في 4 أسابيع</th><th>الجوال</th></tr></thead><tbody>${absent.map(o=>stuRow(o,`<td>${o.k>1?`<span class="tag a">${o.k} أيام</span>`:'يوم واحد'}</td><td>${o.x.a}</td>`)).join('')}</tbody></table></div>`:'<p class="empty">لا يوجد غائبون في هذا اليوم.</p>'}</div>
+    <div class="repsec"><h2>المتأخرون <small>${late.length} طالب</small></h2>
+      ${late.length?`<div class="scroll"><table class="stack"><thead><tr><th>الطالب</th><th>الحلقة</th><th>تأخره في 4 أسابيع</th><th>الجوال</th></tr></thead><tbody>${late.map(o=>stuRow(o,`<td>${o.x.l}</td>`)).join('')}</tbody></table></div>`:'<p class="empty">لا يوجد متأخرون في هذا اليوم.</p>'}</div>
+    <div class="repsec"><h2>كثيرو الغياب <small>3 مرات أو أكثر في آخر 4 أسابيع، أو يومين متتاليين</small></h2>
+      ${freq.length?`<div class="scroll"><table class="stack"><thead><tr><th>الطالب</th><th>الحلقة</th><th>مرات الغياب</th><th>غياب متتالٍ</th><th>نسبة الحضور</th><th>الجوال</th></tr></thead><tbody>${freq.map(o=>stuRow(o,`<td><span class="tag a">${o.x.a}</span></td><td>${o.k||'—'}</td><td>${o.x.pct}%</td>`)).join('')}</tbody></table></div>`:'<p class="empty">لا يوجد — الحمد لله.</p>'}</div>
+    <div class="repsec"><h2>الحلقات في هذا اليوم</h2>
+      <div class="scroll"><table class="stack"><thead><tr><th>الحلقة</th><th>المسجد</th><th>حاضر</th><th>متأخر</th><th>غائب</th><th>لم يُسجَّل</th><th>نسبة الحضور</th></tr></thead><tbody>
+      ${per.map(o=>`<tr><td><button class="lnk" data-act="open-h" data-id="${esc(o.h.id)}">${esc(o.h.n)}</button></td><td>${esc((M(o.h.m)||{}).n||'')}</td><td>${o.q.p}</td><td>${o.q.l}</td><td>${o.q.a}</td><td>${o.q.n?`<span class="tag n">${o.q.n}</span>`:0}</td><td>${o.v===null?'<span class="tag l">لم تُسجَّل</span>':`<span class="mini"><span class="meter"><i style="width:${o.v}%"></i></span>${o.v}%</span>`}</td></tr>`).join('')}
+      </tbody></table></div></div>`}
+  </div></section>`;
+}
+
+function halaqaView(h){
+  const m=M(h.m)||{},t=T(h.t),list=inH(h.id);
+  const tabs=[['rec','التحضير والتسميع'],['list','متابعة الطلاب']];
+  let sw='';
+  if(U.role==='teacher'){const mine=scopeHalaqas();if(mine.length>1)sw=`<div class="chips">${mine.map(x=>`<button class="chip" data-act="tsel" data-id="${esc(x.id)}" aria-pressed="${x.id===h.id}">${esc(x.n)}</button>`).join('')}</div>`}
+  const back=isMgr()?(navList().find(x=>x[0]===(U.from||'home'))||navList()[0]):null;
+  return `<section class="band pat"><div class="wrap">
+    ${back?`<p class="crumbs"><button class="lnk" data-act="nav" data-v="${back[0]}">${back[1]}</button> / ${esc(m.n)}</p>`:''}
+    ${sw}
+    <h1>${esc(h.n)}</h1>
+    <p>${esc(m.n)} · المعلم: ${esc(t?t.n:'لم يُحدد')} · ${list.length} طلاب · الحلقة من الأحد إلى الأربعاء</p>
+    <div class="tabs dark" role="tablist">${tabs.map(([k,v])=>`<button role="tab" data-act="tab" data-v="${k}" aria-selected="${(U.tab||'rec')===k}">${v}</button>`).join('')}</div>
+  </div></section>
+  <section class="band"><div class="wrap">${U.tab==='list'?listTab(list):recTab(list)}</div></section>`;
+}
+
+const curDate=()=>U.date&&sessions(8).includes(U.date)?U.date:LAST;
+function sumText(list,d){const c=cnt(list,d);return `حاضر <b class="p">${c.p}</b> · متأخر <b class="l">${c.l}</b> · غائب <b class="a">${c.a}</b> · لم يُسجَّل <b>${c.n}</b>`}
+function recTab(list){
+  const d=curDate(),ds=sessions(8).reverse(),cA=can('att'),cH=can('hifz');
+  const note=!cA&&!cH?'<p class="alert">صلاحيتك عرض فقط في هذه الحلقة.</p>':!cH?'<p class="alert">صلاحيتك تسجيل الحضور والغياب والتأخر فقط؛ التسميع يسجله المعلم.</p>':'';
+  return `${note}<div class="chips dates" role="group" aria-label="يوم الحلقة">${ds.map(x=>`<button class="chip" data-act="date" data-v="${x}" aria-pressed="${x===d}">${x===TODAY?'اليوم · ':''}${fmt(x,{weekday:'long',day:'numeric',month:'short'})}</button>`).join('')}</div>
+  <div class="rbar"><p id="sum">${sumText(list,d)}</p>${cA&&list.length?'<button class="btn" data-act="all-p">تحضير البقية: حاضر</button>':''}</div>
+  <div class="recs">${list.map(s=>recCard(s,d)).join('')||'<p class="empty">لا يوجد طلاب في هذه الحلقة بعد. تضيفهم الإدارة من قسم الطلاب.</p>'}</div>`;
+}
+function recCard(s,d){
+  const e=lgOf(s.id)[d],P=PLANS[s.p],p=pos(s,d),cA=can('att'),cH=can('hifz');
+  const opts=sel=>planSur(P).map(i=>`<option value="${i}"${i===sel?' selected':''}>${sn(i)}</option>`).join('');
+  const gopt=g=>[4,3,2,1,0].map(i=>`<option value="${i}"${i===g?' selected':''}>${GR[i]}</option>`).join('');
+  let body='';
+  if(e&&e.at!=='a'){
+    const need=(!e.h&&p.s>=P.to)||!e.r;
+    if(need)body=cH?`<div><button type="button" class="btn sm" data-act="add-h">تسجيل التسميع والمراجعة</button></div>`:'<p class="note">لم يُسجَّل التسميع بعد.</p>';
+    else{
+      const dis=cH?'':' disabled';
+      const hf=e.h?`<fieldset${dis}><legend>الحفظ الجديد</legend>
+        <label class="w2">السورة<select id="hs-${s.id}" data-f="hs">${opts(e.h.s)}</select></label>
+        <label>من آية<input id="hf-${s.id}" data-f="hf" type="number" inputmode="numeric" min="1" max="${sc(e.h.s)}" value="${e.h.f}"></label>
+        <label>إلى آية<input id="ht-${s.id}" data-f="ht" type="number" inputmode="numeric" min="1" max="${sc(e.h.s)}" value="${e.h.t}"></label>
+        <label class="w4">تقدير التسميع<select id="hg-${s.id}" data-f="hg">${gopt(e.h.g)}</select></label></fieldset>`:`<p class="done-note">أتمّ الطالب خطته — مراجعة فقط</p>`;
+      body=`<div class="rf">${hf}<fieldset${dis}><legend>المراجعة</legend>
+        <label class="w4">السورة<select id="rs-${s.id}" data-f="rs">${opts(e.r.s)}</select></label>
+        <label class="w4">التقدير<select id="rg-${s.id}" data-f="rg">${gopt(e.r.g)}</select></label></fieldset></div>`;
+    }
+  }
+  return `<article class="rec ${e?e.at:''}" data-sid="${esc(s.id)}">
+    <div class="rh"><div><b>${esc(s.n)}</b><small>رقم ${esc(s.id)} · ${PLANS[s.p].t} · وصل إلى: ${posText(p,P)}</small></div>
+    <div class="seg" role="group" aria-label="الحضور">${['p','l','a'].map(k=>`<button type="button" data-act="att" data-v="${k}" aria-pressed="${!!e&&e.at===k}"${cA?'':' disabled'}>${ATT[k]}</button>`).join('')}</div></div>
+    ${body}</article>`;
+}
+function listTab(list){
+  const L8=sessions(8);
+  if(!list.length)return '<p class="empty">لا يوجد طلاب في هذه الحلقة بعد.</p>';
+  return `<div class="scroll"><table class="stack"><thead><tr><th>الطالب</th><th>${LAST_LBL}</th><th>وصل إلى</th><th>إنجاز الخطة</th><th>آخر تسميع</th><th>الحضور (أسبوعين)</th></tr></thead><tbody>
+  ${list.map(s=>{const e=lgOf(s.id)[LAST],g=prog(s),lh=lastH(s),x=att(s,L8);
+    return `<tr><td><button class="lnk" data-act="open-s" data-id="${esc(s.id)}">${esc(s.n)}</button></td>
+    <td>${e?`<span class="tag ${e.at}">${ATT[e.at]}</span>`:'<span class="tag n">لم يُسجَّل</span>'}</td>
+    <td>${posText(g.p,g.P)}</td>
+    <td><span class="mini"><span class="meter"><i style="width:${g.pct}%"></i></span>${g.pct}%</span></td>
+    <td>${lh?`${sn(lh.h.s)} ${lh.h.f}–${lh.h.t} · ${GR[lh.h.g]}`:'—'}</td>
+    <td>${x.n?x.pct+'%':'—'}</td></tr>`}).join('')}
+  </tbody></table></div>`;
+}
+
+function profileView(s,back){
+  if(!s)return `<section class="band"><div class="wrap"><p>لم يُعثر على الطالب.</p></div></section>`;
+  const h=H(s.h)||{},m=M(h.m)||{},t=T(h.t),g=prog(s),lg=lgOf(s.id),ds=Object.keys(lg).sort(),x=att(s,ds);
+  const L12=sessions(12),P=g.P,p=g.p;
+  const path=planSur(P).map(i=>`<span class="${i>p.s?'dn':i===p.s?'cu':''}">${sn(i)}</span>`).join('');
+  const next=p.s>=P.to?`الحفظ القادم: سورة ${sn(p.s)} من الآية ${p.a+1}`:'أتمّ الخطة، بارك الله فيه';
+  const rows=ds.slice().reverse().slice(0,14).map(d=>{const e=lg[d];return `<tr><td>${fmt(d,{weekday:'long',day:'numeric',month:'short'})}</td><td><span class="tag ${e.at}">${ATT[e.at]}</span></td><td>${e.h?`${sn(e.h.s)} ${e.h.f}–${e.h.t}`:'—'}</td><td>${e.h?GR[e.h.g]:'—'}</td><td>${e.r?`${sn(e.r.s)} · ${GR[e.r.g]}`:'—'}</td></tr>`}).join('');
+  return `<section class="band pat"><div class="wrap">
+    ${back?`<p class="crumbs"><button class="lnk" data-act="back">رجوع</button></p>`:''}
+    <div class="prof"><div>
+      <h1>${esc(s.n)}</h1>
+      <p>${esc(h.n||'بدون حلقة')} · ${esc(m.n||'')} · المعلم: ${esc(t?t.n:'لم يُحدد')} · رقم الطالب ${esc(s.id)}</p>
+      <div class="where"><span>الخطة: ${P.t} — وصل إلى</span><b>${posText(p,P)}</b><span>${next}</span></div>
+    </div>
+    <div class="ring" style="--v:${g.pct}"><span>${g.pct}%<small>${g.done} من ${g.tot} آية</small></span></div></div>
+  </div></section>
+  <section class="band"><div class="wrap">
+    <div class="kpis">
+      <div class="kpi p"><b>${x.n?x.pct+'%':'—'}</b><span>نسبة الحضور</span></div>
+      <div class="kpi l"><b>${x.l}</b><span>مرات التأخر</span></div>
+      <div class="kpi a"><b>${x.a}</b><span>مرات الغياب</span></div>
+      <div class="kpi g"><b>${x.n?discT(x.disc):'—'}</b><span>الانضباط</span></div>
+    </div>
+    <h2>مسار الخطة</h2>
+    <p class="legend"><span><i style="background:var(--p)"></i>محفوظة</span><span><i style="background:var(--tan)"></i>يحفظ فيها الآن</span><span><i style="background:var(--pend)"></i>متبقية</span></p>
+    <div class="path">${path}</div>
+    <h2>الحضور في آخر ${L12.length} أيام حلقة</h2>
+    <div class="days">${L12.map(d=>{const e=lg[d];return `<div class="day ${e?e.at:''}" title="${e?ATT[e.at]:'لم يُسجَّل'}"><i></i>${fmt(d,{weekday:'short'})}<br>${fmt(d,{day:'numeric',month:'numeric'})}</div>`}).join('')}</div>
+    <h2>سجل التسميع والمراجعة</h2>
+    <div class="scroll"><table class="stack"><thead><tr><th>اليوم</th><th>الحضور</th><th>الحفظ</th><th>التقدير</th><th>المراجعة</th></tr></thead><tbody>${rows||'<tr><td colspan="5">لا يوجد سجل بعد.</td></tr>'}</tbody></table></div>
+  </div></section>`;
+}
+
+/* ===== أقسام الإدارة ===== */
+const head=(t,p)=>`<section class="band pat"><div class="wrap"><h1>${t}</h1><p>${p}</p></div></section>`;
+function halOpts(sel,blank){const HS=scopeHalaqas();return (blank?`<option value="">${blank}</option>`:'')+S.mosques.map(m=>{const hs=HS.filter(h=>h.m===m.id);return hs.length?`<optgroup label="${esc(m.n)}">${hs.map(h=>`<option value="${esc(h.id)}"${h.id===sel?' selected':''}>${esc(h.n)}</option>`).join('')}</optgroup>`:''}).join('')}
+const planOpts=sel=>Object.entries(PLANS).map(([k,v])=>`<option value="${k}"${k===sel?' selected':''}>${v.t}</option>`).join('');
+const teaOpts=sel=>`<option value="">بدون معلم</option>`+visTeachers().map(t=>`<option value="${esc(t.id)}"${t.id===sel?' selected':''}>${esc(t.n)}</option>`).join('');
+function visTeachers(){if(U.role==='admin'||(U.role==='sup'&&SP(U.id).scope.t==='all'))return S.teachers;const HS=scopeHalaqas();return S.teachers.filter(t=>HS.some(h=>h.t===t.id)||!S.halaqas.some(h=>h.t===t.id))}
+
+function mosquesView(){
+  const MS=scopeMosques(),HS=scopeHalaqas();
+  return head('المساجد والحلقات',`${MS.length} جوامع ومساجد، ${HS.length} حلقة.`)+
+  `<section class="band"><div class="wrap">
+    <div class="two fbox">
+      <form id="f-hal" class="box"><h3>إضافة حلقة</h3>
+        <div class="fgrid">
+          <label for="nh-m">الجامع أو المسجد<select id="nh-m">${MS.map(m=>`<option value="${esc(m.id)}">${esc(m.n)}</option>`).join('')}</select></label>
+          <label for="nh-n">اسم الحلقة<input id="nh-n" required placeholder="مثال: حلقة أحمد بن حنبل" autocomplete="off"></label>
+          <label for="nh-t">المعلم<select id="nh-t">${teaOpts('')}</select></label>
+          <button class="btn pri">إضافة الحلقة</button></div>
+        <p class="err" id="e-hal"></p>
+        ${S.teachers.length?'':'<p class="note">تقدر تضيف الحلقة الحين بدون معلم، وتسند لها المعلم بعد ما تضيفه.</p>'}</form>
+      ${canMos()?`<form id="f-mos" class="box"><h3>إضافة جامع أو مسجد</h3>
+        <div class="fgrid"><label for="nm-n">الاسم<input id="nm-n" required placeholder="مثال: جامع النور" autocomplete="off"></label><button class="btn pri">إضافة</button></div>
+        <p class="err" id="e-mos"></p></form>`:''}
+    </div>
+    ${MS.map(m=>{const hs=HS.filter(h=>h.m===m.id),all=S.halaqas.filter(h=>h.m===m.id);return `<div class="box mos"><div class="mh">${DOME}<h3>${esc(m.n)}</h3><small>${hs.length} حلقات · ${hs.reduce((n,h)=>n+inH(h.id).length,0)} طالب</small>${!all.length&&canMos()?`<button class="btn sm del" data-act="ask-del" data-k="m" data-id="${esc(m.id)}">حذف</button>`:''}</div>
+      ${hs.length?`<div class="scroll"><table class="stack"><thead><tr><th>الحلقة</th><th>المعلم المسؤول</th><th>الطلاب</th><th></th></tr></thead><tbody>
+      ${hs.map(h=>`<tr><td><button class="lnk" data-act="open-h" data-id="${esc(h.id)}">${esc(h.n)}</button></td><td><select aria-label="معلم ${esc(h.n)}" data-ht="${esc(h.id)}">${teaOpts(h.t)}</select></td><td>${inH(h.id).length}</td><td><div class="acts"><button class="btn sm" data-act="open-h" data-id="${esc(h.id)}">فتح الحلقة</button>${inH(h.id).length?'':`<button class="btn sm del" data-act="ask-del" data-k="h" data-id="${esc(h.id)}">حذف</button>`}</div></td></tr>`).join('')}
+      </tbody></table></div>`:'<p class="note">لا توجد حلقات بعد. أضفها من النموذج أعلاه.</p>'}</div>`}).join('')}
+  </div></section>`;
+}
+
+function teachersView(){
+  const TS=visTeachers();
+  return head('المعلمون','تضيف المعلم وتعطيه رمزًا خاصًا يدخل فيه، وتسند له حلقته.')+
+  `<section class="band"><div class="wrap">
+    <form id="f-tea" class="box fbox"><h3>إضافة معلم</h3>
+      <div class="fgrid">
+        <label for="nt-n">اسم المعلم<input id="nt-n" required autocomplete="off"></label>
+        <label for="nt-ph">رقم الجوال<input id="nt-ph" class="ltr" inputmode="tel" autocomplete="off" placeholder="05xxxxxxxx"></label>
+        ${newCodeField('nt-c','الرمز الخاص (6 أرقام أو أكثر)')}
+        <label for="nt-h">إسناد حلقة (اختياري)<select id="nt-h">${halOpts('','بدون حلقة الآن')}</select></label>
+        <button class="btn pri">إضافة المعلم</button>
+      </div>
+      <p class="err" id="e-tea"></p>
+      <p class="note">أنت تحدد رمز المعلم (6 أرقام أو أكثر)، ويبقى ظاهرًا لك في القائمة تحت متى ما احتجته، وتقدر تغيّره في أي وقت.</p>
+    </form>
+    <div class="head2"><h2>قائمة المعلمين (${TS.length})</h2></div>
+    ${TS.length?`<div class="scroll"><table class="stack"><thead><tr><th>المعلم</th><th>الجوال</th><th>رمز الدخول</th><th>الحلقة</th><th>الطلاب</th><th>إجراءات</th></tr></thead><tbody>
+    ${TS.map(t=>{const hs=S.halaqas.filter(h=>h.t===t.id);return `<tr><td>${esc(t.n)}</td><td class="ltr">${esc(t.ph||'—')}</td><td>${codeCell(t)}</td><td>${hs.length?hs.map(h=>`<button class="lnk" data-act="open-h" data-id="${esc(h.id)}">${esc(h.n)}</button>`).join('، '):'<span class="tag n">بدون حلقة</span>'}</td><td>${hs.reduce((n,h)=>n+inH(h.id).length,0)}</td>
+      <td><div class="acts"><button class="btn sm" data-act="ask-code" data-k="t" data-id="${esc(t.id)}">تغيير الرمز</button><button class="btn sm del" data-act="ask-del" data-k="t" data-id="${esc(t.id)}">حذف</button></div></td></tr>`}).join('')}
+    </tbody></table></div>`:'<p class="empty">لا يوجد معلمون بعد. أضف أول معلم من النموذج أعلاه.</p>'}
+  </div></section>`;
+}
+
+function stuRows(){
+  const q=(U.q||'').trim().toLowerCase(),fh=U.fh||'';
+  const list=S.students.filter(s=>inScopeH(s.h)&&(!fh||s.h===fh)&&(!q||s.n.includes(q)||s.id.includes(q)||(s.nid||'').includes(digits(q))));
+  return list.map(s=>`<tr>
+    <td><button class="lnk" data-act="open-s" data-id="${esc(s.id)}">${esc(s.n)}</button></td><td class="ltr">${maskN(s.nid)}</td><td class="ltr">${esc(s.ph||'—')}</td>
+    <td><select aria-label="حلقة ${esc(s.n)}" data-move="${esc(s.id)}">${halOpts(s.h)}</select></td>
+    <td><select aria-label="خطة ${esc(s.n)}" data-plan="${esc(s.id)}">${planOpts(s.p)}</select></td>
+    <td><div class="acts"><button class="btn sm" data-act="ask-edit" data-id="${esc(s.id)}">تعديل</button><button class="btn sm del" data-act="ask-del" data-k="s" data-id="${esc(s.id)}">حذف</button></div></td></tr>`).join('')||'<tr><td colspan="6">لا توجد نتائج.</td></tr>';
+}
+function studentsView(){
+  const n=S.students.filter(s=>inScopeH(s.h)).length,noH=!scopeHalaqas().length;
+  return head('الطلاب','تسجّل الطالب برقم هويته أو إقامته، وتحدد حلقته وخطته؛ وعند دخوله يذهب إلى حلقته مباشرة.')+
+  `<section class="band"><div class="wrap">
+    ${noH?'<p class="alert">أضف حلقة أولًا من قسم المساجد والحلقات، ثم سجّل الطلاب فيها.</p><div class="sp"></div>':''}
+    <form id="f-stu" class="box fbox"><h3>تسجيل طالب جديد</h3>
+      <div class="fgrid">
+        <label for="ns-n">اسم الطالب<input id="ns-n" required autocomplete="off"></label>
+        <label for="ns-id">رقم الهوية / الإقامة<input id="ns-id" class="ltr" inputmode="numeric" required autocomplete="off" placeholder="10 أرقام"></label>
+        <label for="ns-ph">جوال الطالب أو ولي الأمر<input id="ns-ph" class="ltr" inputmode="tel" autocomplete="off" placeholder="05xxxxxxxx"></label>
+        <label for="ns-h">الحلقة<select id="ns-h">${halOpts()}</select></label>
+        <label for="ns-pl">الخطة<select id="ns-pl">${planOpts('j30')}</select></label>
+        <button class="btn pri">تسجيل الطالب</button>
+      </div>
+      <p class="err" id="e-stu"></p>
+      <p class="note">يدخل الطالب برقم هويته أو إقامته فقط (10 أرقام تبدأ بـ 1 أو 2).</p>
+    </form>
+    <div class="head2"><h2>قائمة الطلاب (${n})</h2>
+      <div class="filters"><label for="q">بحث<input id="q" type="search" placeholder="الاسم أو رقم الطالب أو الهوية" value="${esc(U.q||'')}"></label>
+      <label for="fh">الحلقة<select id="fh">${halOpts(U.fh||'','كل الحلقات')}</select></label></div></div>
+    ${n?`<div class="scroll"><table class="stack" id="stuT"><thead><tr><th>الطالب</th><th>رقم الهوية</th><th>الجوال</th><th>الحلقة</th><th>الخطة</th><th>إجراءات</th></tr></thead><tbody>${stuRows()}</tbody></table></div>`:'<p class="empty">لا يوجد طلاب بعد.</p>'}
+  </div></section>`;
+}
+
+/* ===== المشرفون والصلاحيات (للمدير فقط) ===== */
+function supForm(e){
+  const k=e?e.k:'halaqa',P=PRESETS[k]||PRESETS.custom;
+  const sct=e?e.scope.t:P.scope,ids=e?e.scope.ids:[],perm=e?e.perm:Object.fromEntries(ALLP.map(x=>[x,(P.perm||[]).includes(x)]));
+  return `<form id="f-sup" class="box fbox"><h3>${e?'تعديل المشرف: '+esc(e.n):'إضافة مشرف'}</h3>
+    <div class="fgrid">
+      <label for="sp-n">اسم المشرف<input id="sp-n" required autocomplete="off" value="${esc(e?e.n:'')}"></label>
+      <label for="sp-ph">رقم الجوال<input id="sp-ph" class="ltr" inputmode="tel" autocomplete="off" placeholder="05xxxxxxxx" value="${esc(e?e.ph||'':'')}"></label>
+      ${e?'':newCodeField('sp-c','الرمز الخاص (6 أرقام أو أكثر)')}
+      <label for="sp-k">نوع الإشراف<select id="sp-k">${Object.entries(PRESETS).map(([key,v])=>`<option value="${key}"${key===k?' selected':''}>${v.t}</option>`).join('')}</select></label>
+      <label for="sp-sc">النطاق<select id="sp-sc">${Object.entries(SCOPES).map(([key,v])=>`<option value="${key}"${key===sct?' selected':''}>${v}</option>`).join('')}</select></label>
+    </div>
+    <fieldset class="checks" id="sp-ms"${sct==='mosque'?'':' hidden'}><legend>المساجد التي يشرف عليها</legend>
+      ${S.mosques.map(m=>`<label class="ck"><input type="checkbox" name="spm" value="${esc(m.id)}"${sct==='mosque'&&ids.includes(m.id)?' checked':''}>${esc(m.n)}</label>`).join('')}</fieldset>
+    <fieldset class="checks" id="sp-hs"${sct==='halaqa'?'':' hidden'}><legend>الحلقات التي يشرف عليها</legend>
+      ${S.halaqas.length?S.mosques.map(m=>{const hs=S.halaqas.filter(h=>h.m===m.id);return hs.length?`<span class="grp">${esc(m.n)}</span>`+hs.map(h=>`<label class="ck"><input type="checkbox" name="sph" value="${esc(h.id)}"${sct==='halaqa'&&ids.includes(h.id)?' checked':''}>${esc(h.n)}</label>`).join(''):''}).join(''):'<span class="note">لا توجد حلقات بعد. أضفها من قسم المساجد والحلقات، أو اختر نطاق المساجد.</span>'}</fieldset>
+    <fieldset class="checks"><legend>الصلاحيات</legend>
+      <label class="ck fixed"><input type="checkbox" checked disabled>عرض المتابعة والتقرير اليومي ضمن نطاقه</label>
+      ${PERMS.map(([key,v])=>`<label class="ck"><input type="checkbox" name="spp" value="${key}"${perm[key]?' checked':''}>${v}</label>`).join('')}</fieldset>
+    <p class="err" id="e-sup"></p>
+    <div class="acts"><button class="btn pri">${e?'حفظ التعديلات':'إضافة المشرف'}</button>${e?'<button type="button" class="btn" data-act="cancel-sup">إلغاء</button>':''}</div>
+    ${e?'':'<p class="note">المشرف يدخل برمزه الخاص فقط. أنت تحدد الرمز، ويبقى ظاهرًا لك في القائمة تحت.</p>'}
+  </form>`;
+}
+function supsView(){
+  const e=U.editSup?SP(U.editSup):null;
+  return head('المشرفون والصلاحيات','تضيف المشرف وتعطيه رمزًا خاصًا يدخل فيه، وتحدد ما يشرف عليه وما يقدر يسويه.')+
+  `<section class="band"><div class="wrap">
+    <div class="presets">${Object.entries(PRESETS).filter(x=>x[0]!=='custom').map(([k,v])=>`<div class="pre"><b>${v.t}</b><span>${v.d}</span></div>`).join('')}</div>
+    ${supForm(e)}
+    <div class="head2"><h2>المشرفون (${S.sups.length})</h2></div>
+    ${S.sups.length?`<div class="scroll"><table class="stack"><thead><tr><th>المشرف</th><th>الجوال</th><th>رمز الدخول</th><th>النوع</th><th>النطاق</th><th>الصلاحيات</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody>
+    ${S.sups.map(s=>`<tr class="${s.on===false?'off':''}"><td>${esc(s.n)}</td><td class="ltr">${esc(s.ph||'—')}</td><td>${codeCell(s)}</td><td>${esc((PRESETS[s.k]||PRESETS.custom).t)}</td><td>${esc(scopeText(s))}</td><td>${esc(permText(s))}</td><td>${s.on===false?'<span class="tag a">موقوف</span>':'<span class="tag p">نشط</span>'}</td>
+      <td><div class="acts"><button class="btn sm" data-act="edit-sup" data-id="${esc(s.id)}">تعديل الصلاحيات</button><button class="btn sm" data-act="ask-code" data-k="p" data-id="${esc(s.id)}">تغيير الرمز</button><button class="btn sm" data-act="toggle-sup" data-id="${esc(s.id)}">${s.on===false?'تفعيل':'إيقاف'}</button><button class="btn sm del" data-act="ask-del" data-k="p" data-id="${esc(s.id)}">حذف</button></div></td></tr>`).join('')}
+    </tbody></table></div>`:'<p class="empty">لا يوجد مشرفون بعد.</p>'}
+  </div></section>`;
+}
+
+function settingsView(){
+  const adm=U.role==='admin',o=me();
+  if(!adm)return head('حسابي',`${esc(o.n)} — النطاق: ${esc(scopeText(o))} · ${esc(permText(o))}`)+
+  `<section class="band"><div class="wrap"><form id="f-scode" class="box fbox"><h3>تغيير رمزي الخاص</h3>
+    <div class="fgrid">${codeField('sc-o','رمزك الحالي')}${codeField('sc-n','الرمز الجديد (6 أرقام أو أكثر)')}<button class="btn pri">حفظ الرمز</button></div>
+    <p class="err" id="e-scode"></p></form></div></section>`;
+  return head('الإعدادات','حساب المدير ورمزه الخاص، والأمان.')+
+  `<section class="band"><div class="wrap">
+    <div class="two fbox">
+      <form id="f-apw" class="box"><h3>تغيير كلمة المرور</h3>
+        <div class="fgrid">${pwField('ap-o','كلمة المرور الحالية','current-password')}${pwField('ap-n','كلمة المرور الجديدة')}${pwField('ap-c','تأكيد كلمة المرور الجديدة')}<button class="btn pri">حفظ</button></div>
+        <p class="err" id="e-apw"></p></form>
+      <form id="f-acode" class="box"><h3>تغيير الرمز الخاص</h3>
+        <div class="fgrid">${pwField('ac-o','كلمة المرور','current-password')}${codeField('ac-n','الرمز الجديد (6 أرقام أو أكثر)')}<button class="btn pri">حفظ الرمز</button></div>
+        <p class="err" id="e-acode"></p></form>
+      <form id="f-auser" class="box"><h3>تغيير اسم المستخدم</h3>
+        <p class="note">اسمك الحالي: <bdi>${esc(o.u)}</bdi> — يصلح بالعربي أو الإنجليزي بدون مسافات.</p>
+        <div class="fgrid"><label for="au-n">اسم المستخدم الجديد<input id="au-n" dir="auto" required autocapitalize="off" spellcheck="false" autocomplete="off"></label>${pwField('au-o','كلمة المرور','current-password')}<button class="btn pri">حفظ الاسم</button></div>
+        <p class="err" id="e-auser"></p></form>
+    </div>
+    <div class="box sec fbox"><h3>الأمان والخصوصية</h3><ul>
+      <li>المدير يدخل باسم المستخدم وكلمة المرور والرمز الخاص معًا.</li>
+      <li>المشرف والمعلم يدخلان برمزهما الخاص فقط، والطالب برقم الهوية أو الإقامة فقط. رقم الهوية يظهر في القوائم مخفيًا إلا آخر 4 أرقام.</li>
+      <li>البيانات محفوظة في خادم محمي، وكل مستخدم يستلم من الخادم بياناته فقط. كلمة مرور المدير ورمزه مشفّرة، ورموز المعلمين والمشرفين لا يراها إلا المدير.</li>
+      <li>كل مشرف لا يرى إلا نطاقه ولا يسوي إلا صلاحياته، والمعلم لا يرى إلا حلقته، والطالب لا يرى إلا بياناته.</li>
+      <li>بعد 10 محاولات دخول خاطئة من نفس الجهاز يُقفل الدخول 10 دقائق. تغيير رمز معلم أو مشرف يُخرجه من كل أجهزته.</li>
+    </ul></div>
+    <div class="box"><h3>مسح البيانات</h3><p class="note">يمسح كل الحلقات والمعلمين والمشرفين والطلاب والسجلات، ويبقى حسابك والمسجدان.</p><button class="btn del" data-act="ask-reset">مسح كل البيانات</button></div>
+  </div></section>`;
+}
+
+/* ===== النوافذ ===== */
+function showModal(){
+  const m=U.modal;if(!m){modal.innerHTML='';return}
+  let body='';
+  const who=k=>k==='t'?T(m.id):k==='s'?ST(m.id):k==='p'?SP(m.id):k==='h'?H(m.id):M(m.id);
+  if(m.type==='edit'){const o=ST(m.id)||{};body=`<form id="f-es"><h3>تعديل بيانات الطالب</h3><label for="es-n">الاسم<input id="es-n" required value="${esc(o.n)}"></label><label for="es-id">رقم الهوية / الإقامة<input id="es-id" class="ltr" inputmode="numeric" required value="${esc(o.nid||'')}"></label><label for="es-ph">الجوال<input id="es-ph" class="ltr" inputmode="tel" value="${esc(o.ph||'')}"></label><p class="err" id="e-es"></p><div class="acts"><button class="btn pri">حفظ</button><button type="button" class="btn" data-act="close">إلغاء</button></div></form>`}
+  else if(m.type==='pw'){const o=ST(m.id)||{};body=`<form id="f-pw"><h3>كلمة مرور جديدة</h3><p class="note">${esc(o.n)} — رقم الهوية <span class="ltr">${maskN(o.nid)}</span></p>${pwField('mp-n','كلمة المرور الجديدة')}<p class="err" id="e-pw"></p><div class="acts"><button class="btn pri">حفظ</button><button type="button" class="btn" data-act="close">إلغاء</button></div></form>`}
+  else if(m.type==='code'){const o=who(m.k)||{};body=`<form id="f-code"><h3>رمز خاص جديد</h3><p class="note">${esc(o.n)} — الرمز القديم يتوقف فورًا.</p>${newCodeField('mc-n','الرمز الجديد')}<p class="err" id="e-code"></p><div class="acts"><button class="btn pri">حفظ</button><button type="button" class="btn" data-act="close">إلغاء</button></div></form>`}
+  else if(m.type==='info')body=`<h3>${esc(m.h)}</h3><p>${esc(m.p)}</p>${m.code?`<div class="bigcode">${esc(m.code)}</div><p class="note">تقدر تشوف الرمز أو تغيّره في أي وقت من القائمة.</p>`:''}<div class="acts"><button class="btn pri" data-act="close">تم</button></div>`;
+  else if(m.type==='del'){const o=who(m.k)||{};
+    const what={t:'المعلم',s:'الطالب',h:'الحلقة',m:'الجامع أو المسجد',p:'المشرف'}[m.k];
+    const extra={t:'تبقى حلقاته بدون معلم حتى تسند لها معلمًا آخر.',s:'يُحذف حسابه وكل سجل حضوره وتسميعه.',p:'يُحذف حسابه ولا يقدر يدخل بعدها.',h:'',m:''}[m.k];
+    body=`<h3>حذف ${what}</h3><p>هل تريد حذف <b>${esc(o.n||'')}</b>؟ لا يمكن التراجع. ${extra}</p><div class="acts"><button class="btn danger" data-act="do-del">نعم، احذف</button><button class="btn" data-act="close">إلغاء</button></div>`}
+  else if(m.type==='reset')body=`<h3>مسح كل البيانات</h3><p>تُحذف كل الحلقات والمعلمين والمشرفين والطلاب والسجلات نهائيًا، ولا يمكن التراجع. يبقى حسابك والمسجدان.</p><div class="acts"><button class="btn danger" data-act="do-reset">نعم، امسح</button><button class="btn" data-act="close">إلغاء</button></div>`;
+  modal.innerHTML=`<div class="modal" role="dialog" aria-modal="true"><div class="mbox">${body}</div></div>`;
+  const f=modal.querySelector('input,button');if(f)f.focus();
+}
+
+/* ===== الرسم العام ===== */
+function valid(){
+  if(!U.role||!S.me||S.me.role!==U.role||S.me.id!==U.id)return false;
+  if(U.role==='teacher')return !!T(U.id);
+  if(U.role==='student')return !!ST(U.id);
+  if(U.role==='sup'){const s=SP(U.id);return !!s&&s.on!==false}
+  return U.role==='admin';
+}
+function render(){
+  if(!LOADED){app.innerHTML='<section class="band"><div class="wrap"><p>جارٍ تحميل بيانات المجمع…</p></div></section>';return}
+  if(!valid()){U={ltab:U.ltab||'admin',msg:U.msg};app.innerHTML=loginView();modal.innerHTML='';saveU();return}
+  let v='';
+  if(isMgr()){
+    const V={home:adminHome,report:reportView,mosques:mosquesView,teachers:teachersView,students:studentsView,sups:supsView,settings:settingsView};
+    const allowed=navList().map(x=>x[0]);
+    if(U.view==='h'&&H(U.hid)&&inScopeH(U.hid))v=halaqaView(H(U.hid));
+    else if(U.view==='s'&&ST(U.sid)&&inScopeH(ST(U.sid).h))v=profileView(ST(U.sid),true);
+    else{if(!allowed.includes(U.view))U.view='home';v=V[U.view]()}
+  }else if(U.role==='teacher'){
+    const mine=scopeHalaqas();
+    if(U.view==='s'&&ST(U.sid)&&inScopeH(ST(U.sid).h))v=profileView(ST(U.sid),true);
+    else if(!mine.length)v=`<section class="band pat"><div class="wrap"><h1>لا توجد حلقة</h1><p>لم تُسند إليك حلقة بعد. تواصل مع إدارة المجمع.</p></div></section>`;
+    else v=halaqaView(mine.find(h=>h.id===U.hid)||mine[0]);
+  }else v=profileView(ST(U.id),false);
+  app.innerHTML=topbar()+(OFFLINE?'<p class="alert" style="margin:12px max(5vw,16px)">ما فيه اتصال بالخادم الحين. آخر تعديلاتك قد لا تكون انحفظت.</p>':'')+v;
+  showModal();
+  saveU();
+}
+
+function addDefaults(e,s,d){
+  const P=PLANS[s.p],p=pos(s,d);
+  if(!e.h&&p.s>=P.to)e.h={s:p.s,f:p.a+1,t:Math.min(sc(p.s),p.a+5),g:4};
+  if(!e.r)e.r={s:p.s<P.from?p.s+1:p.s,g:4};
+}
+function setAtt(sid,v,d){
+  const s=ST(sid),lg=lgOf(sid);let e=lg[d];
+  if(!e)e=lg[d]={at:v};else e.at=v;
+  if(v==='a'){delete e.h;delete e.r}
+  else if(can('hifz'))addDefaults(e,s,d);
+}
+function redrawCard(sid){
+  const d=curDate(),card=app.querySelector(`.rec[data-sid="${CSS.escape(sid)}"]`);
+  if(card)card.outerHTML=recCard(ST(sid),d);
+  const s=ST(sid),sum=$('#sum');if(sum&&s)sum.innerHTML=sumText(inH(s.h),d);
+}
+const go=o=>{Object.assign(U,o);render();window.scrollTo(0,0)};
+const canDel=(k,id)=>{
+  if(k==='p')return U.role==='admin';
+  if(k==='s')return canStu(id,'students');
+  if(k==='t')return can('teachers')&&visTeachers().some(t=>t.id===id);
+  if(k==='h')return can('halaqas')&&inScopeH(id)&&!inH(id).length;
+  if(k==='m')return canMos()&&!S.halaqas.some(h=>h.m===id);
+  return false;
+};
+const canCode=k=>k==='p'?U.role==='admin':k==='t'?can('teachers'):false;
+function logout(){if(TOK)rpc('api',{p_token:TOK,p_op:'logout',p_a:{}}).catch(()=>{});setTok(null);S=EMPTY();U={ltab:U.role==='sup'||U.role==='teacher'?'staff':(U.role||'admin')};render();window.scrollTo(0,0)}
+
+document.addEventListener('click',async ev=>{
+  const b=ev.target.closest('[data-act]');if(!b)return;
+  const a=b.dataset.act,v=b.dataset.v,id=b.dataset.id,k=b.dataset.k;
+  if(a==='eye'){const i=b.previousElementSibling;if(i.dataset.m){const h=i.classList.toggle('masked');b.textContent=h?'إظهار':'إخفاء';return}const show=i.type==='password';i.type=show?'text':'password';b.textContent=show?'إخفاء':'إظهار';return}
+  if(a==='reveal'){const sp=b.previousElementSibling,sh=sp.textContent.startsWith('•');sp.textContent=sh?sp.dataset.c:'••••••';b.textContent=sh?'إخفاء':'إظهار';return}
+  if(a==='retry'){app.innerHTML='<section class="band"><div class="wrap"><p>جارٍ المحاولة…</p></div></section>';boot();return}
+  if(a==='ltab'){U.ltab=v;U.msg=null;render();return}
+  if(!valid())return;
+  if(a==='logout'){logout();return}
+  if(a==='close'){U.modal=null;showModal();return}
+  if(a==='tsel'){go({hid:id,date:null});return}
+  if(a==='tab'){U.tab=v;render();return}
+  if(a==='date'){U.date=v;render();return}
+  if(a==='back'){go({view:U.prev&&U.prev!=='s'?U.prev:(isMgr()?(U.from||'home'):'h')});return}
+  if(a==='open-s'){const s=ST(id);if(U.role!=='student'&&s&&inScopeH(s.h))go({prev:U.view,from:U.view==='h'||U.view==='s'?U.from:U.view,view:'s',sid:id});return}
+  if(a==='att'){const sid=b.closest('.rec').dataset.sid,d=curDate();if(!canStu(sid,'att'))return;setAtt(sid,v,d);redrawCard(sid);toast(`${ST(sid).n}: ${ATT[v]}`);pushLog([{sid,d}]);return}
+  if(a==='add-h'){const sid=b.closest('.rec').dataset.sid,d=curDate(),e=lgOf(sid)[d];if(!e||!canStu(sid,'hifz'))return;addDefaults(e,ST(sid),d);redrawCard(sid);pushLog([{sid,d}]);return}
+  if(a==='all-p'){
+    const d=curDate(),items=[];
+    [...app.querySelectorAll('.rec')].forEach(x=>{const sid=x.dataset.sid;if(canStu(sid,'att')&&!lgOf(sid)[d]){setAtt(sid,'p',d);items.push({sid,d})}});
+    render();toast(items.length?`تم تحضير ${items.length} طلاب`:'كل الطلاب مسجلون');pushLog(items);return}
+  if(!isMgr())return;
+  if(a==='nav'){go({view:v,from:v,editSup:null})}
+  else if(a==='copy-rep'){try{navigator.clipboard.writeText(REPORT).then(()=>toast('نُسخ التقرير، الصقه في الواتساب'),()=>toast('ما قدرت أنسخ، حدد النص يدويًا'))}catch(e){toast('ما قدرت أنسخ')}}
+  else if(a==='open-h'){if(inScopeH(id))go({from:U.view==='h'||U.view==='s'?U.from:U.view,view:'h',hid:id,tab:'rec'})}
+  else if(a==='ask-edit'){if(canStu(id,'students')){U.modal={type:'edit',id};showModal()}}
+  else if(a==='ask-code'){if(canCode(k)){U.modal={type:'code',k,id};showModal()}}
+  else if(a==='ask-del'){if(canDel(k,id)){U.modal={type:'del',k,id};showModal()}}
+  else if(a==='do-del'){
+    const m=U.modal;if(!m||!canDel(m.k,m.id))return;
+    const nm=((m.k==='t'?T(m.id):m.k==='s'?ST(m.id):m.k==='p'?SP(m.id):m.k==='h'?H(m.id):M(m.id))||{}).n||'';
+    b.disabled=true;
+    const ok=await api({s:'stu.del',t:'tea.del',h:'hal.del',m:'mos.del',p:'sup.del'}[m.k],{id:m.id});
+    U.modal=null;if(m.k==='p'&&U.editSup===m.id)U.editSup=null;render();if(ok)toast(`حُذف ${nm}`);
+  }
+  else if(U.role!=='admin')return;
+  else if(a==='ask-reset'){U.modal={type:'reset'};showModal()}
+  else if(a==='edit-sup'){U.editSup=id;render();const f=$('#f-sup');if(f)f.scrollIntoView()}
+  else if(a==='cancel-sup'){U.editSup=null;render()}
+  else if(a==='toggle-sup'){b.disabled=true;const ok=await api('sup.toggle',{id});render();const s=SP(id);if(ok&&s)toast(s.on?`فُعّل حساب ${s.n}`:`أُوقف حساب ${s.n}`)}
+  else if(a==='do-reset'){b.disabled=true;const ok=await api('reset');U.modal=null;if(ok){U.view='home';U.from='home'}render();window.scrollTo(0,0);if(ok)toast('مُسحت البيانات')}
+});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&U.modal){U.modal=null;showModal()}});
+
+function applyScope(){const v=$('#sp-sc').value;$('#sp-ms').hidden=v!=='mosque';$('#sp-hs').hidden=v!=='halaqa'}
+app.addEventListener('change',async ev=>{
+  const el=ev.target,f=el.dataset.f;
+  if(f){
+    const sid=el.closest('.rec').dataset.sid,d=curDate(),e=lgOf(sid)[d],s=ST(sid);if(!e||!canStu(sid,'hifz'))return;
+    const v=Math.round(+el.value||0);
+    if(f==='hs'){const p=pos(s,d);e.h.s=v;e.h.f=v===p.s?p.a+1:1;e.h.t=Math.min(sc(v),e.h.f+4);redrawCard(sid)}
+    else if(f==='hf'||f==='ht'){const c=sc(e.h.s);const x=Math.min(c,Math.max(1,v));if(f==='hf'){e.h.f=x;if(e.h.t<x)e.h.t=x}else{e.h.t=Math.max(x,e.h.f)}redrawCard(sid)}
+    else if(f==='hg'){e.h.g=v;redrawCard(sid)}
+    else if(f==='rs'){e.r.s=v}
+    else if(f==='rg'){e.r.g=v}
+    pushLog([{sid,d}]);toast('تم الحفظ');return;
+  }
+  if(!isMgr())return;
+  if(el.id==='sp-k'){const P=PRESETS[el.value];if(P.scope){$('#sp-sc').value=P.scope;applyScope();document.querySelectorAll('[name=spp]').forEach(c=>{c.checked=P.perm.includes(c.value)})}return}
+  if(el.id==='sp-sc'){applyScope();$('#sp-k').value='custom';return}
+  if(el.name==='spp'){$('#sp-k').value='custom';return}
+  if(el.id==='fh'){U.fh=el.value;const tb=$('#stuT tbody');if(tb)tb.innerHTML=stuRows();saveU();return}
+  if(el.dataset.move){const s=ST(el.dataset.move),h=el.value;if(!s)return;if(await api('stu.move',{id:s.id,h}))toast(`نُقل ${s.n} إلى ${(H(h)||{}).n||''}`);else render()}
+  else if(el.dataset.plan){const s=ST(el.dataset.plan),p=el.value;if(!s)return;if(await api('stu.plan',{id:s.id,p}))toast(`خطة ${s.n}: ${PLANS[p].t}`);else render()}
+  else if(el.dataset.ht){const hid=el.dataset.ht,t=el.value;const ok=await api('hal.teacher',{id:hid,t});render();const h=H(hid);if(ok&&h)toast(t?`${h.n}: ${(T(t)||{}).n||''}`:`${h.n}: بدون معلم`)}
+});
+app.addEventListener('input',ev=>{if(ev.target.id==='q'){U.q=ev.target.value;const tb=$('#stuT tbody');if(tb)tb.innerHTML=stuRows()}});
+
+const val=id=>{const e=document.getElementById(id);return e?e.value.trim():''};
+const fail=(id,t)=>{const e=document.getElementById(id);if(e)e.textContent=t;return false};
+const okCodeFmt=(c,eid)=>CODE_RE.test(c)||fail(eid,'الرمز الخاص من 6 إلى 10 أرقام.');
+const okNidFmt=(n,eid)=>NID_RE.test(n)||fail(eid,'رقم الهوية أو الإقامة 10 أرقام يبدأ بـ 1 أو 2.');
+const info=(h,p,code)=>{U.modal={type:'info',h,p,code}};
+
+document.addEventListener('submit',async ev=>{
+  ev.preventDefault();
+  const form=ev.target,f=form.id,btn=form.querySelector('button.pri');
+  if(btn&&btn.disabled)return;
+  const lock=()=>{if(btn)btn.disabled=true},unlock=()=>{if(btn&&btn.isConnected)btn.disabled=false};
+  try{
+  if(f==='f-login'){
+    const tab=U.ltab==='sup'||U.ltab==='teacher'?'staff':(U.ltab||'admin');
+    const body={p_kind:tab,p_user:normU(val('lu')),p_pass:$('#lp')?$('#lp').value:'',p_code:digits(val('lc')),p_nid:digits(val('ln'))};
+    lock();fail('lerr','');
+    let r;try{r=await rpc('login',body)}catch(e){return fail('lerr',ERRS[e.message]||e.message)}
+    if(!r||!r.ok)return fail('lerr',(r&&r.error)||'بيانات الدخول غير صحيحة.');
+    setTok(r.token);setState(r.state);OFFLINE=false;
+    U={role:S.me.role,id:S.me.id,ltab:tab,view:S.me.role==='teacher'?'h':'home',from:'home',tab:'rec'};
+    render();window.scrollTo(0,0);return;
+  }
+  if(!valid())return;
+  if(f==='f-scode'&&U.role==='sup'){
+    const c=digits(val('sc-n'));if(!okCodeFmt(c,'e-scode'))return;
+    lock();if(await api('me.code',{old:digits(val('sc-o')),code:c},{eid:'e-scode'})){render();toast('تم تغيير رمزك')}
+    return;
+  }
+  if(!isMgr())return;
+  if(f==='f-mos'){const n=val('nm-n');if(!n)return;lock();if(await api('mos.add',{n},{eid:'e-mos'})){render();toast(`أُضيف ${n}`)}}
+  else if(f==='f-hal'){
+    const n=val('nh-n');if(!n)return fail('e-hal','اكتب اسم الحلقة.');
+    lock();if(await api('hal.add',{m:val('nh-m'),n,t:val('nh-t')},{eid:'e-hal'})){render();toast(`أُضيفت ${n}`)}
+  }
+  else if(f==='f-tea'){
+    const n=val('nt-n'),c=digits(val('nt-c'));
+    if(!n)return fail('e-tea','اكتب اسم المعلم.');if(!okCodeFmt(c,'e-tea'))return;
+    lock();if(await api('tea.add',{n,ph:val('nt-ph'),code:c,h:val('nt-h')},{eid:'e-tea'})){info('تمت إضافة المعلم',`${n} يدخل من خانة "المعلم والمشرف" بهذا الرمز:`,c);render()}
+  }
+  else if(f==='f-stu'){
+    const n=val('ns-n'),nid=digits(val('ns-id')),hid=val('ns-h');
+    if(!n)return fail('e-stu','اكتب اسم الطالب.');if(!hid)return fail('e-stu','أضف حلقة أولًا، ثم اختر حلقة الطالب.');if(!okNidFmt(nid,'e-stu'))return;
+    lock();if(await api('stu.add',{n,nid,ph:val('ns-ph'),h:hid,p:val('ns-pl')},{eid:'e-stu'})){render();toast(`سُجّل ${n} — يدخل برقم هويته`)}
+  }
+  else if(f==='f-sup'){
+    if(U.role!=='admin')return;
+    const ed=U.editSup?SP(U.editSup):null;
+    const n=val('sp-n'),sct=val('sp-sc'),k=val('sp-k');
+    if(!n)return fail('e-sup','اكتب اسم المشرف.');
+    let c='';if(!ed){c=digits(val('sp-c'));if(!okCodeFmt(c,'e-sup'))return}
+    const ids=sct==='mosque'?[...document.querySelectorAll('[name=spm]:checked')].map(x=>x.value):sct==='halaqa'?[...document.querySelectorAll('[name=sph]:checked')].map(x=>x.value):[];
+    if(sct!=='all'&&!ids.length)return fail('e-sup',sct==='mosque'?'اختر مسجدًا واحدًا على الأقل.':'اختر حلقة واحدة على الأقل.');
+    const perm=Object.fromEntries(ALLP.map(x=>[x,!!document.querySelector(`[name=spp][value="${x}"]:checked`)]));
+    lock();
+    if(await api(ed?'sup.edit':'sup.add',{id:ed?ed.id:'',n,ph:val('sp-ph'),code:c,k,scope_t:sct,ids,perm},{eid:'e-sup'})){
+      U.editSup=null;if(!ed)info('تمت إضافة المشرف',`${n} يدخل من خانة "المعلم والمشرف" بهذا الرمز:`,c);render();if(ed)toast(`حُفظت صلاحيات ${n}`);
+    }
+  }
+  else if(f==='f-code'){
+    const m=U.modal;if(!m||!canCode(m.k))return;const o=(m.k==='t'?T(m.id):SP(m.id))||{},c=digits(val('mc-n'));
+    if(!okCodeFmt(c,'e-code'))return;
+    lock();if(await api(m.k==='t'?'tea.code':'sup.code',{id:m.id,code:c},{eid:'e-code'})){info('تم تغيير الرمز',`الرمز الجديد لـ ${o.n}:`,c);render()}
+  }
+  else if(f==='f-es'){
+    const m=U.modal;if(!m)return;const n=val('es-n'),nid=digits(val('es-id'));
+    if(!n)return fail('e-es','اكتب الاسم.');if(!okNidFmt(nid,'e-es'))return;
+    lock();if(await api('stu.edit',{id:m.id,n,nid,ph:val('es-ph')},{eid:'e-es'})){U.modal=null;render();toast(`حُفظت بيانات ${n}`)}
+  }
+  else if(U.role!=='admin')return;
+  else if(f==='f-apw'){
+    const n=$('#ap-n').value;if(n.length<8)return fail('e-apw','كلمة المرور الجديدة 8 أحرف على الأقل.');
+    if(n!==$('#ap-c').value)return fail('e-apw','التأكيد لا يطابق كلمة المرور الجديدة.');
+    lock();if(await api('adm.pw',{pw:$('#ap-o').value,new:n},{eid:'e-apw'})){render();toast('تم تغيير كلمة المرور')}
+  }
+  else if(f==='f-auser'){
+    const u=digits(val('au-n'));
+    if(!USER_RE.test(normU(u)))return fail('e-auser','اسم المستخدم من 3 إلى 24 حرفًا بدون مسافات: حروف عربية أو إنجليزية أو أرقام أو . _ -');
+    lock();if(await api('adm.user',{pw:$('#au-o').value,u,un:normU(u)},{eid:'e-auser'})){render();toast(`اسم المستخدم الجديد: ${u}`)}
+  }
+  else if(f==='f-acode'){
+    const c=digits(val('ac-n'));if(!okCodeFmt(c,'e-acode'))return;
+    lock();if(await api('adm.code',{pw:$('#ac-o').value,code:c},{eid:'e-acode'})){render();toast('تم تغيير الرمز الخاص')}
+  }
+  }finally{unlock()}
+});
+
+setInterval(refresh,30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+render();boot();
+}
+</script>
+</body>
+</html>
