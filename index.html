@@ -646,7 +646,7 @@ function recCard(s,d){
   const mus=e&&e.h?`data-s="${e.h.s}" data-a="${e.h.f}"`:lh?`data-s="${lh.h.s}" data-a="${lh.h.t}"`:P?`data-s="${P.f}" data-a="1"`:'data-s="1" data-a="1"';
   return `<article class="rec ${e?e.at:''}" data-sid="${esc(s.id)}">
     <div class="rh"><div><b>${esc(s.n)}</b><small>الخطة: ${planText(P)} · آخر تسميع: ${lh?hText(lh.h):'لا يوجد'}</small>${hasRev(s)?`<small class="rvl">${revLine(s,d)}</small>`:''}
-      <span class="acts">${cH||can('students')?`<button type="button" class="btn sm" data-act="plan" data-id="${esc(s.id)}">${P||hasRev(s)?'الخطة والمراجعة':'حدد الخطة والمراجعة'}</button>`:''}<button type="button" class="btn sm" data-act="mushaf" ${mus}>المصحف</button></span></div>
+      <span class="acts">${cH||can('students')?`<button type="button" class="btn sm" data-act="plan" data-part="h" data-id="${esc(s.id)}">${P?'خطة الحفظ':'حدد خطة الحفظ'}</button><button type="button" class="btn sm" data-act="plan" data-part="r" data-id="${esc(s.id)}">${hasRev(s)?'المراجعة':'حدد المراجعة'}</button>`:''}<button type="button" class="btn sm" data-act="mushaf" ${mus}>المصحف</button></span></div>
     <div class="seg" role="group" aria-label="الحضور">${['p','l','a'].map(k=>`<button type="button" data-act="att" data-v="${k}" aria-pressed="${!!e&&e.at===k}"${cA?'':' disabled'}>${ATT[k]}</button>`).join('')}</div></div>
     ${body}</article>`;
 }
@@ -693,7 +693,7 @@ function profileView(s,back){
       <h1>${esc(s.n)}</h1>
       <p>${esc(h.n||'بدون حلقة')} · ${esc(m.n||'')} · المعلم: ${esc(t?t.n:'لم يُحدد')} · رقم الطالب ${esc(s.id)}</p>
       <div class="where"><span>الخطة: ${planText(P)}${s.st&&s.st.n?' — '+esc(s.st.n):''}</span><b>${lh?hText(lh.h):'—'}</b><span>${next}</span>${['q','b'].map(k=>revOf(s,k)?`<span>${REV[k]}: ${rngText(revOf(s,k))}</span>`:'').join('')}</div>
-      <p class="acts">${canP?`<button class="btn sm" data-act="plan" data-id="${esc(s.id)}">${P||hasRev(s)?'الخطة والمراجعة':'حدد الخطة والمراجعة'}</button>`:''}<button class="btn sm" data-act="mushaf" data-s="${lh?lh.h.s:P?P.f:1}" data-a="${lh?lh.h.t:1}">المصحف</button></p>
+      <p class="acts">${canP?`<button class="btn sm" data-act="plan" data-part="h" data-id="${esc(s.id)}">${P?'خطة الحفظ':'حدد خطة الحفظ'}</button><button class="btn sm" data-act="plan" data-part="r" data-id="${esc(s.id)}">${hasRev(s)?'المراجعة':'حدد المراجعة'}</button>`:''}<button class="btn sm" data-act="mushaf" data-s="${lh?lh.h.s:P?P.f:1}" data-a="${lh?lh.h.t:1}">المصحف</button></p>
     </div>
     ${g?`<div class="ring" style="--v:${g.pct}"><span>${g.pct}%<small>${g.done} من ${g.tot} آية</small></span></div>`:''}</div>
   </div></section>${today}
@@ -773,7 +773,7 @@ function stuRows(){
   return list.map(s=>`<tr>
     <td><button class="lnk" data-act="open-s" data-id="${esc(s.id)}">${esc(s.n)}</button></td><td class="ltr">${maskN(s.nid)}</td><td class="ltr">${esc(s.ph||'—')}</td>
     <td><select aria-label="حلقة ${esc(s.n)}" data-move="${esc(s.id)}">${halOpts(s.h)}</select></td>
-    <td>${esc(planText(planOf(s)))} <button class="btn sm" data-act="plan" data-id="${esc(s.id)}">تعديل</button></td>
+    <td>${esc(planText(planOf(s)))} <button class="btn sm" data-act="plan" data-part="h" data-id="${esc(s.id)}">تعديل</button></td>
     <td><div class="acts"><button class="btn sm" data-act="ask-edit" data-id="${esc(s.id)}">تعديل</button><button class="btn sm del" data-act="ask-del" data-k="s" data-id="${esc(s.id)}">حذف</button></div></td></tr>`).join('')||'<tr><td colspan="6">لا توجد نتائج.</td></tr>';
 }
 function studentsView(){
@@ -932,16 +932,20 @@ function showModal(){
     const what={t:'المعلم',s:'الطالب',h:'الحلقة',m:'الجامع أو المسجد',p:'المشرف'}[m.k];
     const extra={t:'تبقى حلقاته بدون معلم حتى تسند لها معلمًا آخر.',s:'يُحذف حسابه وكل سجل حضوره وتسميعه.',p:'يُحذف حسابه ولا يقدر يدخل بعدها.',h:'',m:''}[m.k];
     body=`<h3>حذف ${what}</h3><p>هل تريد حذف <b>${esc(o.n||'')}</b>؟ لا يمكن التراجع. ${extra}</p><div class="acts"><button class="btn danger" data-act="do-del">نعم، احذف</button><button class="btn" data-act="close">إلغاء</button></div>`}
-  else if(m.type==='plan'){const o=ST(m.id)||{},P=planOf(o),Q=revOf(o,'q'),B=revOf(o,'b');
+  else if(m.type==='plan'){const o=ST(m.id)||{},P=planOf(o),Q=revOf(o,'q'),B=revOf(o,'b'),rv=m.part==='r';
     const pair=(id,t,R,ex)=>`<fieldset class="plf"><legend>${t}</legend><p class="note">${ex}</p>
       <label for="${id}-f">من سورة<select id="${id}-f">${surOpts(R?R.f:0,null,'— بدون —')}</select></label>
       <label for="${id}-t">إلى سورة<select id="${id}-t">${surOpts(R?R.t:0,null,'— بدون —')}</select></label></fieldset>`;
-    body=`<form id="f-plan"><h3>خطة ${esc(o.n||'')} ومراجعته</h3><p class="note">كل جزء اختياري. اللي تتركه "بدون" ما يظهر للطالب.</p>
-      ${pair('pl','خطة الحفظ',P,'مثال: من الناس إلى النبأ. الإنجاز يُحسب من التسميع بتقدير جيد فأعلى.')}
+    const has=rv?Q||B:P;
+    body=rv?`<form id="f-plan"><h3>مراجعة ${esc(o.n||'')}</h3><p class="note">كل وحدة اختيارية. اللي تتركها "بدون" ما تظهر للطالب. خطة الحفظ ما تتغير.</p>
       ${pair('pq','المراجعة القريبة',Q,'مثال: من المرسلات إلى الجن. الطالب يؤشر كل يوم سمّعها أو لا.')}
       ${pair('pb','المراجعة البعيدة',B,'مثال: من الملك إلى النبأ.')}
+      <p class="err" id="e-plan"></p><div class="acts"><button class="btn pri">حفظ المراجعة</button>${has?'<button type="button" class="btn del" data-act="plan-clear">إزالة المراجعة</button>':''}<button type="button" class="btn" data-act="close">إلغاء</button></div></form>`
+    :`<form id="f-plan"><h3>خطة حفظ ${esc(o.n||'')}</h3><p class="note">اختر سورة البداية وسورة النهاية، مثال: من الناس إلى النبأ. الإنجاز يُحسب من التسميع بتقدير جيد فأعلى. المراجعة ما تتغير.</p>
+      <label for="pl-f">من سورة<select id="pl-f">${surOpts(P?P.f:0,null,'— اختر —')}</select></label>
+      <label for="pl-t">إلى سورة<select id="pl-t">${surOpts(P?P.t:0,null,'— اختر —')}</select></label>
       <label for="pl-n">ملاحظة المعلم (اختياري)<input id="pl-n" maxlength="300" autocomplete="off" value="${esc(o.st&&o.st.n||'')}" placeholder="مثال: حفظ وجه يوميًا"></label>
-      <p class="err" id="e-plan"></p><div class="acts"><button class="btn pri">حفظ</button>${P||Q||B?'<button type="button" class="btn del" data-act="plan-clear">مسح الكل</button>':''}<button type="button" class="btn" data-act="close">إلغاء</button></div></form>`}
+      <p class="err" id="e-plan"></p><div class="acts"><button class="btn pri">حفظ الخطة</button>${has?'<button type="button" class="btn del" data-act="plan-clear">إزالة الخطة</button>':''}<button type="button" class="btn" data-act="close">إلغاء</button></div></form>`}
   else if(m.type==='reset')body=`<h3>مسح كل البيانات</h3><p>تُحذف كل الحلقات والمعلمين والمشرفين والطلاب والسجلات نهائيًا، ولا يمكن التراجع. يبقى حسابك والمسجدان.</p><div class="acts"><button class="btn danger" data-act="do-reset">نعم، امسح</button><button class="btn" data-act="close">إلغاء</button></div>`;
   modal.innerHTML=`<div class="modal" role="dialog" aria-modal="true"><div class="mbox">${body}</div></div>`;
   const f=modal.querySelector('input,button');if(f)f.focus();
@@ -1020,6 +1024,10 @@ function setAtt(sid,v,d){
   if(v==='a'){delete e.h;delete e.r}
 }
 const canPlan=sid=>U.role!=='student'&&(canStu(sid,'hifz')||canStu(sid,'students'));
+/* يحفظ جزءًا من الخطة (الحفظ أو المراجعة) ويبقي الباقي كما هو */
+async function savePlan(id,over){const st=(ST(id)||{}).st||{},n=v=>v?+v:null;
+  const c={f:n(st.f),t:n(st.t),n:st.n||'',qf:n(st.qf),qt:n(st.qt),bf:n(st.bf),bt:n(st.bt),...over};
+  const r=await rpc('plan_set',{p_token:TOK,p_id:id,p_from:c.f,p_to:c.t,p_note:c.n,p_qf:c.qf,p_qt:c.qt,p_bf:c.bf,p_bt:c.bt});if(r&&r.state)setState(r.state)}
 function redrawCard(sid){
   const d=curDate(),card=app.querySelector(`.rec[data-sid="${CSS.escape(sid)}"]`);
   if(card)card.outerHTML=recCard(ST(sid),d);
@@ -1055,9 +1063,9 @@ document.addEventListener('click',async ev=>{
   if(a==='att'){const sid=b.closest('.rec').dataset.sid,d=curDate();if(!canStu(sid,'att'))return;setAtt(sid,v,d);redrawCard(sid);toast(`${ST(sid).n}: ${ATT[v]}`);pushLog([{sid,d}]);return}
   if(a==='mushaf'){openMushaf(+b.dataset.s||1,+b.dataset.a||1);return}
   if(a==='mus-go'){openMushaf(+b.dataset.s,1);return}
-  if(a==='plan'){if(canPlan(id)){U.modal={type:'plan',id};showModal()}return}
+  if(a==='plan'){if(canPlan(id)){U.modal={type:'plan',id,part:b.dataset.part==='r'?'r':'h'};showModal()}return}
   if(a==='plan-clear'){const m=U.modal;if(!m||!canPlan(m.id))return;b.disabled=true;
-    try{const r=await rpc('plan_set',{p_token:TOK,p_id:m.id,p_from:null,p_to:null,p_note:''});if(r&&r.state)setState(r.state);U.modal=null;render();toast('مُسحت الخطة والمراجعة')}
+    try{await savePlan(m.id,m.part==='r'?{qf:null,qt:null,bf:null,bt:null}:{f:null,t:null,n:''});U.modal=null;render();toast(m.part==='r'?'أُزيلت المراجعة':'أُزيلت خطة الحفظ')}
     catch(e){if(e.message==='SESSION')return sessionLost();b.disabled=false;fail('e-plan',ERRS[e.message]||e.message)}return}
   if(a==='rev'){if(U.role!=='student')return;const cur=(rvOf(U.id,TODAY)[k]||{}).v,nv=cur===v?'':v;
     b.closest('.seg').querySelectorAll('button').forEach(x=>x.disabled=true);
@@ -1145,12 +1153,14 @@ document.addEventListener('submit',async ev=>{
   }
   if(f==='f-plan'){
     const m=U.modal;if(!m||!canPlan(m.id))return;
-    const g=id=>{const a=+val(id+'-f')||null,b=+val(id+'-t')||null;return[a,b]};
-    const [pf,pt]=g('pl'),[qf,qt]=g('pq'),[bf,bt]=g('pb');
-    const bad=[['pl','خطة الحفظ',pf,pt],['pq','المراجعة القريبة',qf,qt],['pb','المراجعة البعيدة',bf,bt]].find(x=>!x[2]!==!x[3]);
-    if(bad)return fail('e-plan',`${bad[1]}: اختر سورة البداية وسورة النهاية، أو اتركهما "بدون".`);
+    const g=id=>[+val(id+'-f')||null,+val(id+'-t')||null];let over;
+    if(m.part==='r'){const [qf,qt]=g('pq'),[bf,bt]=g('pb');
+      const bad=[['المراجعة القريبة',qf,qt],['المراجعة البعيدة',bf,bt]].find(x=>!x[1]!==!x[2]);
+      if(bad)return fail('e-plan',`${bad[0]}: اختر سورة البداية وسورة النهاية، أو اتركهما "بدون".`);
+      over={qf,qt,bf,bt}}
+    else{const [pf,pt]=g('pl');if(!pf||!pt)return fail('e-plan','اختر سورة البداية وسورة النهاية.');over={f:pf,t:pt,n:val('pl-n')}}
     lock();
-    try{const r=await rpc('plan_set',{p_token:TOK,p_id:m.id,p_from:pf,p_to:pt,p_note:val('pl-n'),p_qf:qf,p_qt:qt,p_bf:bf,p_bt:bt});if(r&&r.state)setState(r.state);U.modal=null;render();toast('حُفظت الخطة والمراجعة')}
+    try{await savePlan(m.id,over);U.modal=null;render();toast(m.part==='r'?'حُفظت المراجعة':'حُفظت خطة الحفظ')}
     catch(e){if(e.message==='SESSION')return sessionLost();fail('e-plan',ERRS[e.message]||e.message)}
     return;
   }
