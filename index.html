@@ -229,6 +229,18 @@ td .acts,.acts{display:flex;gap:6px;flex-wrap:wrap}
 .modal{position:fixed;inset:0;background:rgba(5,20,16,.55);display:grid;place-items:center;padding:16px;z-index:30}
 .mbox{background:var(--card);color:var(--ink);border-radius:16px;padding:22px;width:min(100%,420px);display:grid;gap:12px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
 .mbox form{display:grid;gap:12px}
+#mus{position:fixed;z-index:25;inset-block:0;inset-inline-end:0;width:min(480px,100%);background:var(--card);color:var(--ink);border-inline-start:1px solid var(--line);box-shadow:0 0 40px rgba(0,0,0,.25);display:flex;flex-direction:column}
+#mus[hidden]{display:none}
+.mus-h{display:flex;gap:6px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.mus-h select{max-width:170px}.mus-h .sp1{flex:1}
+.mus-b{flex:1;overflow:auto;padding:14px 20px 24px;font-family:'Amiri Quran','KFGQPC Uthmanic Script HAFS','Traditional Arabic',serif;line-height:2.25;text-align:justify}
+.mus-t{font:600 20px 'Reem Kufi',sans-serif;text-align:center;margin:0 0 6px;padding:6px;border:1px solid var(--tan);border-radius:10px;color:var(--tan)}
+.mus-b .bs{display:block;text-align:center;margin-bottom:4px}
+.mus-b .ay{cursor:pointer;border-radius:6px}
+.mus-b .ay.hl{background:color-mix(in srgb,var(--tan) 30%,transparent)}
+.mus-b .an{color:var(--green);font-size:.85em;white-space:nowrap}
+.mus-msg{padding:20px}.mus-src{margin:0;padding:6px 12px;font-size:12px;color:var(--mut);border-top:1px solid var(--line)}
+@media(max-width:760px){body.mus-on{padding-inline-end:0;padding-bottom:58vh}#mus{inset:auto 0 0 0;width:100%;height:58vh;border-radius:16px 16px 0 0;border-inline-start:0;border-top:1px solid var(--line)}}
 .bigcode{font:600 40px/1.1 'Reem Kufi',sans-serif;letter-spacing:.2em;text-align:center;padding:14px;border-radius:12px;background:var(--soft);color:var(--green);direction:ltr}
 
 footer{border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
@@ -269,8 +281,12 @@ const eqU=(a,b)=>normU(a)===normU(b);
 const SUR="الفاتحة:7,البقرة:286,آل عمران:200,النساء:176,المائدة:120,الأنعام:165,الأعراف:206,الأنفال:75,التوبة:129,يونس:109,هود:123,يوسف:111,الرعد:43,إبراهيم:52,الحجر:99,النحل:128,الإسراء:111,الكهف:110,مريم:98,طه:135,الأنبياء:112,الحج:78,المؤمنون:118,النور:64,الفرقان:77,الشعراء:227,النمل:93,القصص:88,العنكبوت:69,الروم:60,لقمان:34,السجدة:30,الأحزاب:73,سبأ:54,فاطر:45,يس:83,الصافات:182,ص:88,الزمر:75,غافر:85,فصلت:54,الشورى:53,الزخرف:89,الدخان:59,الجاثية:37,الأحقاف:35,محمد:38,الفتح:29,الحجرات:18,ق:45,الذاريات:60,الطور:49,النجم:62,القمر:55,الرحمن:78,الواقعة:96,الحديد:29,المجادلة:22,الحشر:24,الممتحنة:13,الصف:14,الجمعة:11,المنافقون:11,التغابن:18,الطلاق:12,التحريم:12,الملك:30,القلم:52,الحاقة:52,المعارج:44,نوح:28,الجن:28,المزمل:20,المدثر:56,القيامة:40,الإنسان:31,المرسلات:50,النبأ:40,النازعات:46,عبس:42,التكوير:29,الانفطار:19,المطففين:36,الانشقاق:25,البروج:22,الطارق:17,الأعلى:19,الغاشية:26,الفجر:30,البلد:20,الشمس:15,الليل:21,الضحى:11,الشرح:8,التين:8,العلق:19,القدر:5,البينة:8,الزلزلة:8,العاديات:11,القارعة:11,التكاثر:8,العصر:3,الهمزة:9,الفيل:5,قريش:4,الماعون:7,الكوثر:3,الكافرون:6,النصر:3,المسد:5,الإخلاص:4,الفلق:5,الناس:6".split(',').map(x=>{const q=x.split(':');return{n:q[0],c:+q[1]}});
 const sn=i=>SUR[i-1]?SUR[i-1].n:'';
 const sc=i=>SUR[i-1]?SUR[i-1].c:0;
-const PLANS={j30:{t:'جزء عمّ',from:114,to:78},j29:{t:'جزء تبارك',from:77,to:67},j28:{t:'جزء قد سمع',from:66,to:58},j27:{t:'من الذاريات إلى الحديد',from:57,to:51}};
-const planSur=P=>{const o=[];for(let i=P.from;i>=P.to;i--)o.push(i);return o};
+/* خطة الطالب يحددها المعلم: من سورة إلى سورة، مع ملاحظة */
+const planOf=s=>s&&s.st&&s.st.f?{f:+s.st.f,t:+s.st.t,n:s.st.n||''}:null;
+const planSurs=P=>{const o=[],k=P.f<=P.t?1:-1;for(let i=P.f;;i+=k){o.push(i);if(i===P.t)break}return o};
+const planText=P=>P?(P.f===P.t?`سورة ${sn(P.f)}`:`من ${sn(P.f)} إلى ${sn(P.t)}`):'لم تُحدد خطة';
+const surOpts=(sel,P,blank)=>{let done=false;const o=i=>{const s=!done&&i===sel;if(s)done=true;return `<option value="${i}"${s?' selected':''}>${i}. ${sn(i)}</option>`};
+  return (blank?`<option value="">${blank}</option>`:'')+(P?`<optgroup label="سور الخطة">${planSurs(P).map(o).join('')}</optgroup>`:'')+`<optgroup label="كل السور">${SUR.map((_,k)=>o(k+1)).join('')}</optgroup>`};
 const GR=['لم يسمّع','يحتاج إعادة','جيد','جيد جداً','ممتاز'];
 const ATT={p:'حاضر',l:'متأخر',a:'غائب'};
 
@@ -390,24 +406,16 @@ const scopeText=s=>s.scope.t==='all'?SCOPES.all:s.scope.t==='mosque'?s.scope.ids
 const permText=s=>{const l=PERMS.filter(p=>s.perm[p[0]]).map(p=>p[1]);return l.length?l.join('، '):'عرض ومتابعة فقط'};
 
 /* ===== الحسابات ===== */
-const ahead=(x,y)=>x.s<y.s||(x.s===y.s&&x.a>y.a);
-function pos(stu,skip){
-  const P=PLANS[stu.p];let p={s:stu.st.s,a:stu.st.a};
-  const lg=lgOf(stu.id);
-  for(const d in lg){
-    if(skip&&d>=skip)continue;
-    const h=lg[d].h;
-    if(h&&h.g>=2&&h.s<=P.from&&h.s>=P.to){const q=h.t>=sc(h.s)?{s:h.s-1,a:0}:{s:h.s,a:h.t};if(ahead(q,p))p=q}
-  }
-  return p;
-}
+/* الإنجاز: الآيات اللي سمّعها الطالب بتقدير جيد فأعلى من سور خطته */
 function prog(stu){
-  const P=PLANS[stu.p],p=pos(stu);let tot=0,done=0;
-  for(let i=P.to;i<=P.from;i++){tot+=sc(i);if(i>p.s)done+=sc(i)}
-  if(p.s>=P.to&&p.s<=P.from)done+=p.a;
-  return{tot,done,pct:Math.round(done/tot*100),p,P};
+  const P=planOf(stu);if(!P)return null;
+  const lg=lgOf(stu.id),cov={};
+  for(const d in lg){const h=lg[d].h;if(h&&h.g>=2&&h.s){const a=cov[h.s]||(cov[h.s]=new Set());for(let i=h.f;i<=h.t;i++)a.add(i)}}
+  let tot=0,done=0;const st={};
+  for(const i of planSurs(P)){const c=sc(i),n=Math.min(c,cov[i]?cov[i].size:0);tot+=c;done+=n;st[i]=n>=c?'dn':n?'cu':''}
+  return{P,tot,done,pct:tot?Math.round(done/tot*100):0,st};
 }
-const posText=(p,P)=>p.s<P.to?'أتمّ الخطة':p.a===0?`بداية سورة ${sn(p.s)}`:`سورة ${sn(p.s)} — الآية ${p.a}`;
+const hText=h=>h?`${sn(h.s)} ${h.f}–${h.t}`:'—';
 function att(stu,days){
   const lg=lgOf(stu.id);let p=0,l=0,a=0;
   days.forEach(d=>{const e=lg[d];if(!e)return;if(e.at==='p')p++;else if(e.at==='l')l++;else a++});
@@ -416,7 +424,7 @@ function att(stu,days){
 const discT=x=>x>=.9?'ممتاز':x>=.8?'جيد جداً':x>=.65?'جيد':'يحتاج متابعة';
 function ayahs(stu,days){const lg=lgOf(stu.id);let n=0;days.forEach(d=>{const h=lg[d]&&lg[d].h;if(h&&h.g>=2)n+=Math.max(0,h.t-h.f+1)});return n}
 function cnt(list,d){const c={p:0,l:0,a:0,n:0};list.forEach(s=>{const e=lgOf(s.id)[d];if(e)c[e.at]++;else c.n++});return c}
-function lastH(stu){const lg=lgOf(stu.id),ds=Object.keys(lg).sort().reverse();for(const d of ds){const h=lg[d].h;if(h)return{d,h}}return null}
+function lastH(stu,before){const lg=lgOf(stu.id),ds=Object.keys(lg).sort().reverse();for(const d of ds){if(before&&d>=before)continue;const h=lg[d].h;if(h)return{d,h}}return null}
 /* أيام غياب متتالية حتى يوم معيّن (الأيام غير المسجلة لا تقطع العدّ) */
 function streak(stu,d){const lg=lgOf(stu.id);let n=0;for(const x of Object.keys(lg).filter(x=>x<=d).sort().reverse()){if(lg[x].at==='a')n++;else break}return n}
 
@@ -481,7 +489,7 @@ function hcard(h){
 
 function startSteps(){
   if(U.role!=='admin')return '';
-  const st=[['mosques','أضف الحلقات','في كل جامع ومسجد، وتقدر تضيف جامعًا أو مسجدًا جديدًا.',S.halaqas.length],['teachers','أضف المعلمين','لكل معلم رمز خاص يدخل فيه، وتسند له حلقته.',S.teachers.length],['sups','أضف المشرفين','لكل مشرف رمز خاص، وتحدد ما يشرف عليه وصلاحياته.',S.sups.length],['students','سجّل الطلاب','يدخل الطالب برقم الهوية أو الإقامة، وتحدد حلقته وخطته.',S.students.length]];
+  const st=[['mosques','أضف الحلقات','في كل جامع ومسجد، وتقدر تضيف جامعًا أو مسجدًا جديدًا.',S.halaqas.length],['teachers','أضف المعلمين','لكل معلم رمز خاص يدخل فيه، وتسند له حلقته.',S.teachers.length],['sups','أضف المشرفين','لكل مشرف رمز خاص، وتحدد ما يشرف عليه وصلاحياته.',S.sups.length],['students','سجّل الطلاب','يدخل الطالب برقم الهوية أو الإقامة، وتحدد حلقته، والمعلم يحدد خطته.',S.students.length]];
   if(st.every(x=>x[3]))return '';
   return `<h2>ابدأ تجهيز المجمع</h2><div class="steps">${st.map((x,i)=>`<button class="step ${x[3]?'ok':''}" data-act="nav" data-v="${x[0]}"><i>${x[3]?`تم — ${x[3]}`:`الخطوة ${i+1}`}</i><b>${x[1]}</b><span>${x[2]}</span></button>`).join('')}</div>`;
 }
@@ -588,39 +596,39 @@ function recTab(list){
   <div class="recs">${list.map(s=>recCard(s,d)).join('')||'<p class="empty">لا يوجد طلاب في هذه الحلقة بعد. تضيفهم الإدارة من قسم الطلاب.</p>'}</div>`;
 }
 function recCard(s,d){
-  const e=lgOf(s.id)[d],P=PLANS[s.p],p=pos(s,d),cA=can('att'),cH=can('hifz');
-  const opts=sel=>planSur(P).map(i=>`<option value="${i}"${i===sel?' selected':''}>${sn(i)}</option>`).join('');
+  const e=lgOf(s.id)[d],P=planOf(s),cA=can('att'),cH=can('hifz'),lh=lastH(s,d);
   const gopt=g=>[4,3,2,1,0].map(i=>`<option value="${i}"${i===g?' selected':''}>${GR[i]}</option>`).join('');
   let body='';
   if(e&&e.at!=='a'){
-    const need=(!e.h&&p.s>=P.to)||!e.r;
-    if(need)body=cH?`<div><button type="button" class="btn sm" data-act="add-h">تسجيل التسميع والمراجعة</button></div>`:'<p class="note">لم يُسجَّل التسميع بعد.</p>';
+    if(!cH)body=e.h||e.r?`<p class="note">الحفظ: ${hText(e.h)}${e.h?' · '+GR[e.h.g]:''} — المراجعة: ${e.r?sn(e.r.s)+' · '+GR[e.r.g]:'—'}</p>`:'<p class="note">لم يُسجَّل التسميع بعد.</p>';
     else{
-      const dis=cH?'':' disabled';
-      const hf=e.h?`<fieldset${dis}><legend>الحفظ الجديد</legend>
-        <label class="w2">السورة<select id="hs-${s.id}" data-f="hs">${opts(e.h.s)}</select></label>
-        <label>من آية<input id="hf-${s.id}" data-f="hf" type="number" inputmode="numeric" min="1" max="${sc(e.h.s)}" value="${e.h.f}"></label>
-        <label>إلى آية<input id="ht-${s.id}" data-f="ht" type="number" inputmode="numeric" min="1" max="${sc(e.h.s)}" value="${e.h.t}"></label>
-        <label class="w4">تقدير التسميع<select id="hg-${s.id}" data-f="hg">${gopt(e.h.g)}</select></label></fieldset>`:`<p class="done-note">أتمّ الطالب خطته — مراجعة فقط</p>`;
-      body=`<div class="rf">${hf}<fieldset${dis}><legend>المراجعة</legend>
-        <label class="w4">السورة<select id="rs-${s.id}" data-f="rs">${opts(e.r.s)}</select></label>
-        <label class="w4">التقدير<select id="rg-${s.id}" data-f="rg">${gopt(e.r.g)}</select></label></fieldset></div>`;
+      const h=e.h,r=e.r;
+      body=`<div class="rf"><fieldset><legend>التسميع اليوم</legend>
+        <label class="w2">السورة<select id="hs-${s.id}" data-f="hs">${surOpts(h?h.s:0,P,'— اختر السورة —')}</select></label>
+        ${h?`<label>من آية<input id="hf-${s.id}" data-f="hf" type="number" inputmode="numeric" min="1" max="${sc(h.s)}" value="${h.f}"></label>
+        <label>إلى آية<input id="ht-${s.id}" data-f="ht" type="number" inputmode="numeric" min="1" max="${sc(h.s)}" value="${h.t}"></label>
+        <label class="w4">تقدير التسميع<select id="hg-${s.id}" data-f="hg">${gopt(h.g)}</select></label>`:''}</fieldset>
+        <fieldset><legend>المراجعة</legend>
+        <label class="w4">السورة<select id="rs-${s.id}" data-f="rs">${surOpts(r?r.s:0,P,'— بدون مراجعة —')}</select></label>
+        ${r?`<label class="w4">التقدير<select id="rg-${s.id}" data-f="rg">${gopt(r.g)}</select></label>`:''}</fieldset></div>`;
     }
   }
+  const mus=e&&e.h?`data-s="${e.h.s}" data-a="${e.h.f}"`:lh?`data-s="${lh.h.s}" data-a="${lh.h.t}"`:P?`data-s="${P.f}" data-a="1"`:'data-s="1" data-a="1"';
   return `<article class="rec ${e?e.at:''}" data-sid="${esc(s.id)}">
-    <div class="rh"><div><b>${esc(s.n)}</b><small>رقم ${esc(s.id)} · ${PLANS[s.p].t} · وصل إلى: ${posText(p,P)}</small></div>
+    <div class="rh"><div><b>${esc(s.n)}</b><small>الخطة: ${planText(P)} · آخر تسميع: ${lh?hText(lh.h):'لا يوجد'}</small>
+      <span class="acts">${cH||can('students')?`<button type="button" class="btn sm" data-act="plan" data-id="${esc(s.id)}">${P?'تعديل الخطة':'حدد الخطة'}</button>`:''}<button type="button" class="btn sm" data-act="mushaf" ${mus}>المصحف</button></span></div>
     <div class="seg" role="group" aria-label="الحضور">${['p','l','a'].map(k=>`<button type="button" data-act="att" data-v="${k}" aria-pressed="${!!e&&e.at===k}"${cA?'':' disabled'}>${ATT[k]}</button>`).join('')}</div></div>
     ${body}</article>`;
 }
 function listTab(list){
   const L8=sessions(8);
   if(!list.length)return '<p class="empty">لا يوجد طلاب في هذه الحلقة بعد.</p>';
-  return `<div class="scroll"><table class="stack"><thead><tr><th>الطالب</th><th>${LAST_LBL}</th><th>وصل إلى</th><th>إنجاز الخطة</th><th>آخر تسميع</th><th>الحضور (أسبوعين)</th></tr></thead><tbody>
+  return `<div class="scroll"><table class="stack"><thead><tr><th>الطالب</th><th>${LAST_LBL}</th><th>الخطة</th><th>إنجاز الخطة</th><th>آخر تسميع</th><th>الحضور (أسبوعين)</th></tr></thead><tbody>
   ${list.map(s=>{const e=lgOf(s.id)[LAST],g=prog(s),lh=lastH(s),x=att(s,L8);
     return `<tr><td><button class="lnk" data-act="open-s" data-id="${esc(s.id)}">${esc(s.n)}</button></td>
     <td>${e?`<span class="tag ${e.at}">${ATT[e.at]}</span>`:'<span class="tag n">لم يُسجَّل</span>'}</td>
-    <td>${posText(g.p,g.P)}</td>
-    <td><span class="mini"><span class="meter"><i style="width:${g.pct}%"></i></span>${g.pct}%</span></td>
+    <td>${g?planText(g.P):'<span class="tag n">لم تُحدد</span>'}</td>
+    <td>${g?`<span class="mini"><span class="meter"><i style="width:${g.pct}%"></i></span>${g.pct}%</span>`:'—'}</td>
     <td>${lh?`${sn(lh.h.s)} ${lh.h.f}–${lh.h.t} · ${GR[lh.h.g]}`:'—'}</td>
     <td>${x.n?x.pct+'%':'—'}</td></tr>`}).join('')}
   </tbody></table></div>`;
@@ -629,18 +637,19 @@ function listTab(list){
 function profileView(s,back){
   if(!s)return `<section class="band"><div class="wrap"><p>لم يُعثر على الطالب.</p></div></section>`;
   const h=H(s.h)||{},m=M(h.m)||{},t=T(h.t),g=prog(s),lg=lgOf(s.id),ds=Object.keys(lg).sort(),x=att(s,ds);
-  const L12=sessions(12),P=g.P,p=g.p;
-  const path=planSur(P).map(i=>`<span class="${i>p.s?'dn':i===p.s?'cu':''}">${sn(i)}</span>`).join('');
-  const next=p.s>=P.to?`الحفظ القادم: سورة ${sn(p.s)} من الآية ${p.a+1}`:'أتمّ الخطة، بارك الله فيه';
+  const L12=sessions(12),lh=lastH(s),P=g?g.P:null,canP=U.role!=='student'&&(can('hifz')||can('students'));
+  const path=g?planSurs(P).map(i=>`<span class="${g.st[i]}">${sn(i)}</span>`).join(''):'';
+  const next=g&&g.done>=g.tot?'أتمّ الخطة، بارك الله فيه':lh?`آخر تسميع: ${fmt(lh.d,{weekday:'long',day:'numeric',month:'short'})}`:'لم يسمّع بعد';
   const rows=ds.slice().reverse().slice(0,14).map(d=>{const e=lg[d];return `<tr><td>${fmt(d,{weekday:'long',day:'numeric',month:'short'})}</td><td><span class="tag ${e.at}">${ATT[e.at]}</span></td><td>${e.h?`${sn(e.h.s)} ${e.h.f}–${e.h.t}`:'—'}</td><td>${e.h?GR[e.h.g]:'—'}</td><td>${e.r?`${sn(e.r.s)} · ${GR[e.r.g]}`:'—'}</td></tr>`}).join('');
   return `<section class="band pat"><div class="wrap">
     ${back?`<p class="crumbs"><button class="lnk" data-act="back">رجوع</button></p>`:''}
     <div class="prof"><div>
       <h1>${esc(s.n)}</h1>
       <p>${esc(h.n||'بدون حلقة')} · ${esc(m.n||'')} · المعلم: ${esc(t?t.n:'لم يُحدد')} · رقم الطالب ${esc(s.id)}</p>
-      <div class="where"><span>الخطة: ${P.t} — وصل إلى</span><b>${posText(p,P)}</b><span>${next}</span></div>
+      <div class="where"><span>الخطة: ${planText(P)}${P&&P.n?' — '+esc(P.n):''}</span><b>${lh?hText(lh.h):'—'}</b><span>${next}</span></div>
+      <p class="acts">${canP?`<button class="btn sm" data-act="plan" data-id="${esc(s.id)}">${P?'تعديل الخطة':'حدد الخطة'}</button>`:''}<button class="btn sm" data-act="mushaf" data-s="${lh?lh.h.s:P?P.f:1}" data-a="${lh?lh.h.t:1}">المصحف</button></p>
     </div>
-    <div class="ring" style="--v:${g.pct}"><span>${g.pct}%<small>${g.done} من ${g.tot} آية</small></span></div></div>
+    ${g?`<div class="ring" style="--v:${g.pct}"><span>${g.pct}%<small>${g.done} من ${g.tot} آية</small></span></div>`:''}</div>
   </div></section>
   <section class="band"><div class="wrap">
     <div class="kpis">
@@ -650,8 +659,8 @@ function profileView(s,back){
       <div class="kpi g"><b>${x.n?discT(x.disc):'—'}</b><span>الانضباط</span></div>
     </div>
     <h2>مسار الخطة</h2>
-    <p class="legend"><span><i style="background:var(--p)"></i>محفوظة</span><span><i style="background:var(--tan)"></i>يحفظ فيها الآن</span><span><i style="background:var(--pend)"></i>متبقية</span></p>
-    <div class="path">${path}</div>
+    <p class="legend"><span><i style="background:var(--p)"></i>محفوظة</span><span><i style="background:var(--tan)"></i>سمّع جزءًا منها</span><span><i style="background:var(--pend)"></i>متبقية</span></p>
+    ${g?`<div class="path">${path}</div>`:'<p class="empty">لم يحدد المعلم خطة لهذا الطالب بعد.</p>'}
     <h2>الحضور في آخر ${L12.length} أيام حلقة</h2>
     <div class="days">${L12.map(d=>{const e=lg[d];return `<div class="day ${e?e.at:''}" title="${e?ATT[e.at]:'لم يُسجَّل'}"><i></i>${fmt(d,{weekday:'short'})}<br>${fmt(d,{day:'numeric',month:'numeric'})}</div>`}).join('')}</div>
     <h2>سجل التسميع والمراجعة</h2>
@@ -662,7 +671,6 @@ function profileView(s,back){
 /* ===== أقسام الإدارة ===== */
 const head=(t,p)=>`<section class="band pat"><div class="wrap"><h1>${t}</h1><p>${p}</p></div></section>`;
 function halOpts(sel,blank){const HS=scopeHalaqas();return (blank?`<option value="">${blank}</option>`:'')+S.mosques.map(m=>{const hs=HS.filter(h=>h.m===m.id);return hs.length?`<optgroup label="${esc(m.n)}">${hs.map(h=>`<option value="${esc(h.id)}"${h.id===sel?' selected':''}>${esc(h.n)}</option>`).join('')}</optgroup>`:''}).join('')}
-const planOpts=sel=>Object.entries(PLANS).map(([k,v])=>`<option value="${k}"${k===sel?' selected':''}>${v.t}</option>`).join('');
 const teaOpts=sel=>`<option value="">بدون معلم</option>`+visTeachers().map(t=>`<option value="${esc(t.id)}"${t.id===sel?' selected':''}>${esc(t.n)}</option>`).join('');
 function visTeachers(){if(U.role==='admin'||(U.role==='sup'&&SP(U.id).scope.t==='all'))return S.teachers;const HS=scopeHalaqas();return S.teachers.filter(t=>HS.some(h=>h.t===t.id)||!S.halaqas.some(h=>h.t===t.id))}
 
@@ -719,12 +727,12 @@ function stuRows(){
   return list.map(s=>`<tr>
     <td><button class="lnk" data-act="open-s" data-id="${esc(s.id)}">${esc(s.n)}</button></td><td class="ltr">${maskN(s.nid)}</td><td class="ltr">${esc(s.ph||'—')}</td>
     <td><select aria-label="حلقة ${esc(s.n)}" data-move="${esc(s.id)}">${halOpts(s.h)}</select></td>
-    <td><select aria-label="خطة ${esc(s.n)}" data-plan="${esc(s.id)}">${planOpts(s.p)}</select></td>
+    <td>${esc(planText(planOf(s)))} <button class="btn sm" data-act="plan" data-id="${esc(s.id)}">تعديل</button></td>
     <td><div class="acts"><button class="btn sm" data-act="ask-edit" data-id="${esc(s.id)}">تعديل</button><button class="btn sm del" data-act="ask-del" data-k="s" data-id="${esc(s.id)}">حذف</button></div></td></tr>`).join('')||'<tr><td colspan="6">لا توجد نتائج.</td></tr>';
 }
 function studentsView(){
   const n=S.students.filter(s=>inScopeH(s.h)).length,noH=!scopeHalaqas().length;
-  return head('الطلاب','تسجّل الطالب برقم هويته أو إقامته، وتحدد حلقته وخطته؛ وعند دخوله يذهب إلى حلقته مباشرة.')+
+  return head('الطلاب','تسجّل الطالب برقم هويته أو إقامته، وتحدد حلقته، والمعلم يحدد خطته؛ وعند دخوله يذهب إلى حلقته مباشرة.')+
   `<section class="band"><div class="wrap">
     ${noH?'<p class="alert">أضف حلقة أولًا من قسم المساجد والحلقات، ثم سجّل الطلاب فيها.</p><div class="sp"></div>':''}
     <form id="f-stu" class="box fbox"><h3>تسجيل طالب جديد</h3>
@@ -733,8 +741,7 @@ function studentsView(){
         <label for="ns-id">رقم الهوية / الإقامة<input id="ns-id" class="ltr" inputmode="numeric" required autocomplete="off" placeholder="10 أرقام"></label>
         <label for="ns-ph">جوال الطالب أو ولي الأمر<input id="ns-ph" class="ltr" inputmode="tel" autocomplete="off" placeholder="05xxxxxxxx"></label>
         <label for="ns-h">الحلقة<select id="ns-h">${halOpts()}</select></label>
-        <label for="ns-pl">الخطة<select id="ns-pl">${planOpts('j30')}</select></label>
-        <button class="btn pri">تسجيل الطالب</button>
+       <button class="btn pri">تسجيل الطالب</button>
       </div>
       <p class="err" id="e-stu"></p>
       <p class="note">يدخل الطالب برقم هويته أو إقامته فقط (10 أرقام تبدأ بـ 1 أو 2).</p>
@@ -821,7 +828,7 @@ async function doBackup(){
   await api('state',{},{quiet:true});
   const hn=id=>(H(id)||{}).n||'',mn=id=>(M(id)||{}).n||'',tn=id=>(T(id)||{}).n||'';
   const stu=[['رقم الطالب','الاسم','رقم الهوية / الإقامة','الجوال','الحلقة','المسجد','المعلم','الخطة']]
-    .concat(S.students.map(s=>{const h=H(s.h)||{};return[s.id,s.n,s.nid,s.ph,h.n||'',mn(h.m),tn(h.t),(PLANS[s.p]||{}).t||s.p]}));
+    .concat(S.students.map(s=>{const h=H(s.h)||{};return[s.id,s.n,s.nid,s.ph,h.n||'',mn(h.m),tn(h.t),planText(planOf(s))+(planOf(s)&&planOf(s).n?' — '+planOf(s).n:'')]}));
   const hal=[['الحلقة','المسجد','المعلم','عدد الطلاب']].concat(S.halaqas.map(h=>[h.n,mn(h.m),tn(h.t),inH(h.id).length]));
   const tea=[['المعلم','الجوال','الحلقات']].concat(S.teachers.map(t=>[t.n,t.ph,S.halaqas.filter(h=>h.t===t.id).map(h=>h.n).join('، ')]));
   const sup=[['المشرف','الجوال','النطاق','الصلاحيات','الحالة']].concat(S.sups.map(s=>[s.n,s.ph,scopeText(s),permText(s),s.on===false?'موقوف':'فعّال']));
@@ -877,10 +884,53 @@ function showModal(){
     const what={t:'المعلم',s:'الطالب',h:'الحلقة',m:'الجامع أو المسجد',p:'المشرف'}[m.k];
     const extra={t:'تبقى حلقاته بدون معلم حتى تسند لها معلمًا آخر.',s:'يُحذف حسابه وكل سجل حضوره وتسميعه.',p:'يُحذف حسابه ولا يقدر يدخل بعدها.',h:'',m:''}[m.k];
     body=`<h3>حذف ${what}</h3><p>هل تريد حذف <b>${esc(o.n||'')}</b>؟ لا يمكن التراجع. ${extra}</p><div class="acts"><button class="btn danger" data-act="do-del">نعم، احذف</button><button class="btn" data-act="close">إلغاء</button></div>`}
+  else if(m.type==='plan'){const o=ST(m.id)||{},P=planOf(o);
+    body=`<form id="f-plan"><h3>خطة ${esc(o.n||'')}</h3><p class="note">اختر سورة البداية وسورة النهاية، مثال: من الناس إلى النبأ. الإنجاز يُحسب من التسميع بتقدير جيد فأعلى.</p>
+      <label for="pl-f">من سورة<select id="pl-f" required>${surOpts(P?P.f:0,null,'— اختر —')}</select></label>
+      <label for="pl-t">إلى سورة<select id="pl-t" required>${surOpts(P?P.t:0,null,'— اختر —')}</select></label>
+      <label for="pl-n">ملاحظة المعلم (اختياري)<input id="pl-n" maxlength="300" autocomplete="off" value="${esc(P?P.n:'')}" placeholder="مثال: حفظ وجه يوميًا مع مراجعة الأسبوع"></label>
+      <p class="err" id="e-plan"></p><div class="acts"><button class="btn pri">حفظ الخطة</button>${P?'<button type="button" class="btn del" data-act="plan-clear">إزالة الخطة</button>':''}<button type="button" class="btn" data-act="close">إلغاء</button></div></form>`}
   else if(m.type==='reset')body=`<h3>مسح كل البيانات</h3><p>تُحذف كل الحلقات والمعلمين والمشرفين والطلاب والسجلات نهائيًا، ولا يمكن التراجع. يبقى حسابك والمسجدان.</p><div class="acts"><button class="btn danger" data-act="do-reset">نعم، امسح</button><button class="btn" data-act="close">إلغاء</button></div>`;
   modal.innerHTML=`<div class="modal" role="dialog" aria-modal="true"><div class="mbox">${body}</div></div>`;
   const f=modal.querySelector('input,button');if(f)f.focus();
 }
+
+/* ===== المصحف: لوحة جانبية تبقى مفتوحة والمعلم يسجّل ===== */
+const mus=document.createElement('aside');mus.id='mus';mus.hidden=true;mus.setAttribute('aria-label','المصحف');document.body.appendChild(mus);
+let QP=null,MUS={s:1,a:1};
+function loadQuran(){
+  if(window.QURAN)return Promise.resolve(true);
+  if(!QP)QP=new Promise(res=>{
+    if(!document.getElementById('qfont')){const l=document.createElement('link');l.id='qfont';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap';document.head.appendChild(l)}
+    const sc=document.createElement('script');sc.src='quran.js?v=1';sc.onload=()=>res(!!window.QURAN);sc.onerror=()=>{QP=null;res(false)};document.head.appendChild(sc);
+  });
+  return QP;
+}
+async function openMushaf(s,a){
+  s=Math.min(114,Math.max(1,s||1));MUS={s,a:a||1};
+  mus.hidden=false;document.body.classList.add('mus-on');mus.innerHTML='<p class="mus-msg">جاري فتح المصحف…</p>';
+  if(!await loadQuran()){mus.innerHTML='<div class="mus-h"><b>المصحف</b><button class="btn sm" data-act="mus-x">إغلاق</button></div><p class="mus-msg">ما قدرت أفتح المصحف. تأكد من الإنترنت وحاول مرة ثانية.</p>';return}
+  const BASM=window.QURAN[0].split('\n')[0],ay=window.QURAN[s-1].split('\n'),fs=+(localStorage.getItem('basaer-fs')||26);
+  if(s!==1&&s!==9&&ay[0].startsWith(BASM))ay[0]=ay[0].slice(BASM.length).trim();
+  mus.innerHTML=`<div class="mus-h">
+      <button class="btn sm" data-act="mus-go" data-s="${s-1}"${s<=1?' disabled':''} aria-label="السورة السابقة">›</button>
+      <select id="mus-s" aria-label="السورة">${SUR.map((x,k)=>`<option value="${k+1}"${k+1===s?' selected':''}>${k+1}. ${x.n}</option>`).join('')}</select>
+      <button class="btn sm" data-act="mus-go" data-s="${s+1}"${s>=114?' disabled':''} aria-label="السورة التالية">‹</button>
+      <span class="sp1"></span>
+      <button class="btn sm" data-act="mus-fs" data-v="-2" aria-label="تصغير الخط">أ-</button><button class="btn sm" data-act="mus-fs" data-v="2" aria-label="تكبير الخط">أ+</button>
+      <button class="btn sm" data-act="mus-x">إغلاق</button></div>
+    <div class="mus-b" id="mus-b" style="font-size:${fs}px"><h3 class="mus-t">سورة ${sn(s)}</h3>${s!==1&&s!==9?`<span class="bs">${BASM}</span>`:''}${ay.map((t,i)=>`<span class="ay${i+1===MUS.a?' hl':''}" id="ay-${i+1}">${esc(t)} <span class="an">﴿${(i+1).toLocaleString('ar-SA')}﴾</span></span> `).join('')}</div>
+    <p class="mus-src">مصحف المدينة النبوية بالرسم العثماني، رواية حفص عن عاصم — نص القرآن من <a href="https://tanzil.net" target="_blank" rel="noopener">مشروع تنزيل Tanzil.net</a></p>`;
+  const t=document.getElementById('ay-'+MUS.a);if(t&&MUS.a>1)t.scrollIntoView({block:'center'});
+}
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('#mus [data-act]');if(!b)return;
+  const a=b.dataset.act;
+  if(a==='mus-x'){mus.hidden=true;mus.innerHTML='';document.body.classList.remove('mus-on')}
+  else if(a==='mus-fs'){const c=$('#mus-b');if(!c)return;const v=Math.min(44,Math.max(18,parseInt(c.style.fontSize)+(+b.dataset.v)));c.style.fontSize=v+'px';try{localStorage.setItem('basaer-fs',v)}catch(e){}}
+});
+mus.addEventListener('change',ev=>{if(ev.target.id==='mus-s')openMushaf(+ev.target.value,1)});
+mus.addEventListener('click',ev=>{const s=ev.target.closest('.ay');if(!s)return;mus.querySelectorAll('.ay.hl').forEach(x=>x.classList.remove('hl'));s.classList.add('hl')});
 
 /* ===== الرسم العام ===== */
 function valid(){
@@ -911,17 +961,13 @@ function render(){
   saveU();
 }
 
-function addDefaults(e,s,d){
-  const P=PLANS[s.p],p=pos(s,d);
-  if(!e.h&&p.s>=P.to)e.h={s:p.s,f:p.a+1,t:Math.min(sc(p.s),p.a+5),g:4};
-  if(!e.r)e.r={s:p.s<P.from?p.s+1:p.s,g:4};
-}
+/* كل يوم يبدأ فاضي: المعلم يكتب السورة والآيات بنفسه، ما ينسخ شي من أمس */
 function setAtt(sid,v,d){
-  const s=ST(sid),lg=lgOf(sid);let e=lg[d];
+  const lg=lgOf(sid);let e=lg[d];
   if(!e)e=lg[d]={at:v};else e.at=v;
   if(v==='a'){delete e.h;delete e.r}
-  else if(can('hifz'))addDefaults(e,s,d);
 }
+const canPlan=sid=>U.role!=='student'&&(canStu(sid,'hifz')||canStu(sid,'students'));
 function redrawCard(sid){
   const d=curDate(),card=app.querySelector(`.rec[data-sid="${CSS.escape(sid)}"]`);
   if(card)card.outerHTML=recCard(ST(sid),d);
@@ -937,7 +983,7 @@ const canDel=(k,id)=>{
   return false;
 };
 const canCode=k=>k==='p'?U.role==='admin':k==='t'?can('teachers'):false;
-function logout(){if(TOK)rpc('api',{p_token:TOK,p_op:'logout',p_a:{}}).catch(()=>{});setTok(null);S=EMPTY();U={ltab:U.role==='sup'||U.role==='teacher'?'staff':(U.role||'admin')};render();window.scrollTo(0,0)}
+function logout(){mus.hidden=true;mus.innerHTML='';document.body.classList.remove('mus-on');if(TOK)rpc('api',{p_token:TOK,p_op:'logout',p_a:{}}).catch(()=>{});setTok(null);S=EMPTY();U={ltab:U.role==='sup'||U.role==='teacher'?'staff':(U.role||'admin')};render();window.scrollTo(0,0)}
 
 document.addEventListener('click',async ev=>{
   const b=ev.target.closest('[data-act]');if(!b)return;
@@ -955,7 +1001,12 @@ document.addEventListener('click',async ev=>{
   if(a==='back'){go({view:U.prev&&U.prev!=='s'?U.prev:(isMgr()?(U.from||'home'):'h')});return}
   if(a==='open-s'){const s=ST(id);if(U.role!=='student'&&s&&inScopeH(s.h))go({prev:U.view,from:U.view==='h'||U.view==='s'?U.from:U.view,view:'s',sid:id});return}
   if(a==='att'){const sid=b.closest('.rec').dataset.sid,d=curDate();if(!canStu(sid,'att'))return;setAtt(sid,v,d);redrawCard(sid);toast(`${ST(sid).n}: ${ATT[v]}`);pushLog([{sid,d}]);return}
-  if(a==='add-h'){const sid=b.closest('.rec').dataset.sid,d=curDate(),e=lgOf(sid)[d];if(!e||!canStu(sid,'hifz'))return;addDefaults(e,ST(sid),d);redrawCard(sid);pushLog([{sid,d}]);return}
+  if(a==='mushaf'){openMushaf(+b.dataset.s||1,+b.dataset.a||1);return}
+  if(a==='mus-go'){openMushaf(+b.dataset.s,1);return}
+  if(a==='plan'){if(canPlan(id)){U.modal={type:'plan',id};showModal()}return}
+  if(a==='plan-clear'){const m=U.modal;if(!m||!canPlan(m.id))return;b.disabled=true;
+    try{const r=await rpc('plan_set',{p_token:TOK,p_id:m.id,p_from:null,p_to:null,p_note:''});if(r&&r.state)setState(r.state);U.modal=null;render();toast('أُزيلت الخطة')}
+    catch(e){if(e.message==='SESSION')return sessionLost();b.disabled=false;fail('e-plan',ERRS[e.message]||e.message)}return}
   if(a==='all-p'){
     const d=curDate(),items=[];
     [...app.querySelectorAll('.rec')].forEach(x=>{const sid=x.dataset.sid;if(canStu(sid,'att')&&!lgOf(sid)[d]){setAtt(sid,'p',d);items.push({sid,d})}});
@@ -988,13 +1039,14 @@ function applyScope(){const v=$('#sp-sc').value;$('#sp-ms').hidden=v!=='mosque';
 app.addEventListener('change',async ev=>{
   const el=ev.target,f=el.dataset.f;
   if(f){
-    const sid=el.closest('.rec').dataset.sid,d=curDate(),e=lgOf(sid)[d],s=ST(sid);if(!e||!canStu(sid,'hifz'))return;
+    const sid=el.closest('.rec').dataset.sid,d=curDate(),e=lgOf(sid)[d];if(!e||e.at==='a'||!canStu(sid,'hifz'))return;
     const v=Math.round(+el.value||0);
-    if(f==='hs'){const p=pos(s,d);e.h.s=v;e.h.f=v===p.s?p.a+1:1;e.h.t=Math.min(sc(v),e.h.f+4);redrawCard(sid)}
-    else if(f==='hf'||f==='ht'){const c=sc(e.h.s);const x=Math.min(c,Math.max(1,v));if(f==='hf'){e.h.f=x;if(e.h.t<x)e.h.t=x}else{e.h.t=Math.max(x,e.h.f)}redrawCard(sid)}
-    else if(f==='hg'){e.h.g=v;redrawCard(sid)}
-    else if(f==='rs'){e.r.s=v}
-    else if(f==='rg'){e.r.g=v}
+    if(f==='hs'){if(!v)delete e.h;else if(!e.h||e.h.s!==v)e.h={s:v,f:1,t:1,g:e.h?e.h.g:4};redrawCard(sid);if(v){const i=$('#hf-'+CSS.escape(sid));if(i){i.focus();i.select()}}}
+    else if(f==='hf'||f==='ht'){if(!e.h)return;const c=sc(e.h.s);const x=Math.min(c,Math.max(1,v));if(f==='hf'){e.h.f=x;if(e.h.t<x)e.h.t=x}else{e.h.t=Math.max(x,e.h.f)}
+      const fi=$('#hf-'+CSS.escape(sid)),ti=$('#ht-'+CSS.escape(sid));if(fi)fi.value=e.h.f;if(ti)ti.value=e.h.t}
+    else if(f==='hg'){if(!e.h)return;e.h.g=v}
+    else if(f==='rs'){if(!v)delete e.r;else e.r={s:v,g:e.r?e.r.g:4};redrawCard(sid)}
+    else if(f==='rg'){if(!e.r)return;e.r.g=v}
     pushLog([{sid,d}]);toast('تم الحفظ');return;
   }
   if(!isMgr())return;
@@ -1003,7 +1055,6 @@ app.addEventListener('change',async ev=>{
   if(el.name==='spp'){$('#sp-k').value='custom';return}
   if(el.id==='fh'){U.fh=el.value;const tb=$('#stuT tbody');if(tb)tb.innerHTML=stuRows();saveU();return}
   if(el.dataset.move){const s=ST(el.dataset.move),h=el.value;if(!s)return;if(await api('stu.move',{id:s.id,h}))toast(`نُقل ${s.n} إلى ${(H(h)||{}).n||''}`);else render()}
-  else if(el.dataset.plan){const s=ST(el.dataset.plan),p=el.value;if(!s)return;if(await api('stu.plan',{id:s.id,p}))toast(`خطة ${s.n}: ${PLANS[p].t}`);else render()}
   else if(el.dataset.ht){const hid=el.dataset.ht,t=el.value;const ok=await api('hal.teacher',{id:hid,t});render();const h=H(hid);if(ok&&h)toast(t?`${h.n}: ${(T(t)||{}).n||''}`:`${h.n}: بدون معلم`)}
 });
 app.addEventListener('input',ev=>{if(ev.target.id==='q'){U.q=ev.target.value;const tb=$('#stuT tbody');if(tb)tb.innerHTML=stuRows()}});
@@ -1036,6 +1087,14 @@ document.addEventListener('submit',async ev=>{
     lock();if(await api('me.code',{old:digits(val('sc-o')),code:c},{eid:'e-scode'})){render();toast('تم تغيير رمزك')}
     return;
   }
+  if(f==='f-plan'){
+    const m=U.modal;if(!m||!canPlan(m.id))return;const pf=+val('pl-f'),pt=+val('pl-t');
+    if(!pf||!pt)return fail('e-plan','اختر سورة البداية وسورة النهاية.');
+    lock();
+    try{const r=await rpc('plan_set',{p_token:TOK,p_id:m.id,p_from:pf,p_to:pt,p_note:val('pl-n')});if(r&&r.state)setState(r.state);U.modal=null;render();toast('حُفظت الخطة')}
+    catch(e){if(e.message==='SESSION')return sessionLost();fail('e-plan',ERRS[e.message]||e.message)}
+    return;
+  }
   if(!isMgr())return;
   if(f==='f-mos'){const n=val('nm-n');if(!n)return;lock();if(await api('mos.add',{n},{eid:'e-mos'})){render();toast(`أُضيف ${n}`)}}
   else if(f==='f-hal'){
@@ -1050,7 +1109,7 @@ document.addEventListener('submit',async ev=>{
   else if(f==='f-stu'){
     const n=val('ns-n'),nid=digits(val('ns-id')),hid=val('ns-h');
     if(!n)return fail('e-stu','اكتب اسم الطالب.');if(!hid)return fail('e-stu','أضف حلقة أولًا، ثم اختر حلقة الطالب.');if(!okNidFmt(nid,'e-stu'))return;
-    lock();if(await api('stu.add',{n,nid,ph:val('ns-ph'),h:hid,p:val('ns-pl')},{eid:'e-stu'})){render();toast(`سُجّل ${n} — يدخل برقم هويته`)}
+    lock();if(await api('stu.add',{n,nid,ph:val('ns-ph'),h:hid,p:'j30'},{eid:'e-stu'})){render();toast(`سُجّل ${n} — يدخل برقم هويته`)}
   }
   else if(f==='f-sup'){
     if(U.role!=='admin')return;
