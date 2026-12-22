@@ -231,6 +231,18 @@ td .acts,.acts{display:flex;gap:6px;flex-wrap:wrap}
 .mbox form{display:grid;gap:12px}
 #mus{position:fixed;z-index:25;inset-block:0;inset-inline-end:0;width:min(480px,100%);background:var(--card);color:var(--ink);border-inline-start:1px solid var(--line);box-shadow:0 0 40px rgba(0,0,0,.25);display:flex;flex-direction:column}
 #mus[hidden]{display:none}
+.rvl{display:block;margin-top:4px;line-height:2}
+.rvl .tag{font-size:13px;padding:1px 9px}
+td small{display:block;opacity:.75;font-size:12px}
+.todayh{font-size:18px;margin:4px 0 16px}
+.rvs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.rvc{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card)}
+.rvc.y{border-color:var(--p);box-shadow:inset 0 0 0 1px var(--p)}
+.rvc.n{border-color:var(--a);box-shadow:inset 0 0 0 1px var(--a)}
+.rvc h3{margin:0 0 2px}.rvr{font-size:18px;font-weight:700;margin:0 0 10px}
+.rvc .seg{margin-bottom:8px}
+.plf{border:1px solid var(--line);border-radius:12px;padding:6px 12px 10px;margin:0 0 10px}
+.plf legend{font-weight:700;padding:0 6px}.plf .note{margin:0 0 6px}
 .mus-h{display:flex;gap:6px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .mus-h select{max-width:170px}.mus-h .sp1{flex:1}
 .mus-b{flex:1;overflow:auto;padding:14px 20px 24px;font-family:'Amiri Quran','KFGQPC Uthmanic Script HAFS','Traditional Arabic',serif;line-height:2.25;text-align:justify}
@@ -283,6 +295,14 @@ const sn=i=>SUR[i-1]?SUR[i-1].n:'';
 const sc=i=>SUR[i-1]?SUR[i-1].c:0;
 /* خطة الطالب يحددها المعلم: من سورة إلى سورة، مع ملاحظة */
 const planOf=s=>s&&s.st&&s.st.f?{f:+s.st.f,t:+s.st.t,n:s.st.n||''}:null;
+/* المراجعة القريبة (q) والبعيدة (b): يحددها المعلم، والطالب يؤشر كل يوم سمّعها أو لا */
+const REV={q:'المراجعة القريبة',b:'المراجعة البعيدة'};
+const revOf=(s,k)=>s&&s.st&&s.st[k+'f']?{f:+s.st[k+'f'],t:+s.st[k+'t']}:null;
+const hasRev=s=>!!(revOf(s,'q')||revOf(s,'b'));
+const rngText=R=>R?(R.f===R.t?`سورة ${sn(R.f)}`:`من ${sn(R.f)} إلى ${sn(R.t)}`):'لم تُحدد';
+const rvOf=(sid,d)=>((S.revs||{})[sid]||{})[d]||{};
+const rvTag=x=>x&&x.v==='y'?'<span class="tag p">✓ سمّعها</span>':x&&x.v==='n'?'<span class="tag a">✗ ما سمّع</span>':'<span class="tag n">لم يؤشّر</span>';
+const revLine=(s,d)=>['q','b'].filter(k=>revOf(s,k)).map(k=>`${REV[k]}: ${rngText(revOf(s,k))} ${rvTag(rvOf(s.id,d)[k])}`).join(' · ');
 const planSurs=P=>{const o=[],k=P.f<=P.t?1:-1;for(let i=P.f;;i+=k){o.push(i);if(i===P.t)break}return o};
 const planText=P=>P?(P.f===P.t?`سورة ${sn(P.f)}`:`من ${sn(P.f)} إلى ${sn(P.t)}`):'لم تُحدد خطة';
 const surOpts=(sel,P,blank)=>{let done=false;const o=i=>{const s=!done&&i===sel;if(s)done=true;return `<option value="${i}"${s?' selected':''}>${i}. ${sn(i)}</option>`};
@@ -316,7 +336,7 @@ const LAST_LBL=LAST===TODAY?'اليوم':'آخر يوم حلقة';
 /* ===== الاتصال بالخادم (Supabase) ===== */
 const CFG=window.BASAER||{};
 const TKEY='basaer-tok',UKEY='basaer-ui';
-const EMPTY=()=>({me:null,admin:{u:'',n:''},sups:[],mosques:[],teachers:[],halaqas:[],students:[],logs:{}});
+const EMPTY=()=>({me:null,admin:{u:'',n:''},sups:[],mosques:[],teachers:[],halaqas:[],students:[],logs:{},revs:{}});
 let S=EMPTY(),U=null,TOK=null,LOADED=false,OFFLINE=false,PENDING=0;
 try{TOK=localStorage.getItem(TKEY)}catch(e){}
 try{U=JSON.parse(localStorage.getItem(UKEY))}catch(e){}
@@ -335,7 +355,7 @@ async function rpc(fn,body){
   return j;
 }
 const ERRS={NOPERM:'ما عندك صلاحية لهذا.',UNKNOWN:'عملية غير معروفة.',NET:'تعذّر الاتصال بالخادم. تأكد من الإنترنت وحاول مرة ثانية.',CONFIG:'الموقع غير مربوط بالخادم بعد.'};
-function setState(st){S={...EMPTY(),...st};if(!S.logs||Array.isArray(S.logs))S.logs={}}
+function setState(st){S={...EMPTY(),...st};if(!S.logs||Array.isArray(S.logs))S.logs={};if(!S.revs||Array.isArray(S.revs))S.revs={}}
 function sessionLost(){setTok(null);S=EMPTY();U={ltab:U.role==='sup'||U.role==='teacher'?'staff':(U.role||U.ltab||'admin'),msg:'انتهت الجلسة، سجّل الدخول من جديد.'};render()}
 /* ينفذ عملية في الخادم ويحدّث البيانات. يرجع true إذا نجحت */
 async function api(op,a,o={}){
@@ -539,6 +559,15 @@ function reportView(){
     absent.length?'الغائبون:\n'+absent.map(o=>`- ${o.s.n} (${hn(o.s)})${o.k>1?` — غائب ${o.k} أيام متتالية`:''}`).join('\n'):'لا يوجد غائبون.',
     late.length?'\nالمتأخرون:\n'+late.map(o=>`- ${o.s.n} (${hn(o.s)})`).join('\n'):'',
     freq.length?'\nكثيرو الغياب (آخر 4 أسابيع):\n'+freq.map(o=>`- ${o.s.n} (${hn(o.s)}): غياب ${o.x.a}${o.k>1?`، متتالي ${o.k}`:''}`).join('\n'):''].filter(x=>x!=='').join('\n');
+  /* مراجعة الطلاب في هذا اليوم: كل طالب له مراجعة قريبة أو بعيدة */
+  const rv=stu.filter(hasRev).map(s=>{const x=rvOf(s.id,d),ks=['q','b'].filter(k=>revOf(s,k));return{s,x,ks,y:ks.filter(k=>(x[k]||{}).v==='y').length,no:ks.filter(k=>(x[k]||{}).v==='n').length,un:ks.filter(k=>!x[k]).length}});
+  const rvc={y:0,n:0,u:0};rv.forEach(o=>{rvc.y+=o.y;rvc.n+=o.no;rvc.u+=o.un});
+  rv.sort((a,b)=>(b.no*2+b.un)-(a.no*2+a.un));
+  const rvMiss=rv.filter(o=>o.no||o.un);
+  if(rv.length)REPORT+=`\n\nالمراجعة (تأشير الطلاب): سمّع ${rvc.y} · ما سمّع ${rvc.n} · لم يؤشّر ${rvc.u}`+(rvMiss.length?'\n'+rvMiss.map(o=>`- ${o.s.n} (${hn(o.s)}): `+o.ks.map(k=>`${k==='q'?'القريبة':'البعيدة'} ${(o.x[k]||{}).v==='y'?'✓':(o.x[k]||{}).v==='n'?'✗ ما سمّع':'لم يؤشّر'}`).join('، ')).join('\n'):'');
+  const rvCell=(o,k)=>revOf(o.s,k)?`<td>${rvTag(o.x[k])}<small>${rngText(revOf(o.s,k))}</small></td>`:'<td>—</td>';
+  const rvSec=rv.length?`<div class="repsec"><h2>مراجعة الطلاب <small>سمّع ${rvc.y} · ما سمّع ${rvc.n} · لم يؤشّر ${rvc.u}</small></h2>
+      <div class="scroll"><table class="stack"><thead><tr><th>الطالب</th><th>الحلقة</th><th>المراجعة القريبة</th><th>المراجعة البعيدة</th></tr></thead><tbody>${rv.map(o=>`<tr><td><button class="lnk" data-act="open-s" data-id="${esc(o.s.id)}">${esc(o.s.n)}</button></td><td>${esc(hn(o.s))}</td>${rvCell(o,'q')}${rvCell(o,'b')}</tr>`).join('')}</tbody></table></div></div>`:'';
   const stuRow=(o,extra)=>`<tr><td><button class="lnk" data-act="open-s" data-id="${esc(o.s.id)}">${esc(o.s.n)}</button></td><td>${esc(hn(o.s))}</td>${extra}<td class="ltr">${esc(o.s.ph||'—')}</td></tr>`;
   return `<section class="band pat"><div class="wrap">
     <h1>التقرير اليومي</h1>
@@ -557,6 +586,7 @@ function reportView(){
     <div class="repsec"><h2>نسبة الحضور في آخر ${T12.length} أيام حلقة</h2>
       <div class="trend">${trend.map(t=>`<div class="col ${t.x===d?'cur':''} ${t.v===null?'none':''}" title="${fmt(t.x)}">${t.v===null?'':t.v+'%'}<i style="height:${t.v===null?4:Math.max(4,t.v)}%"></i></div>`).join('')}</div>
       <div class="tlabels">${trend.map(t=>`<span>${fmt(t.x,{weekday:'short'})}<br>${fmt(t.x,{day:'numeric',month:'numeric'})}</span>`).join('')}</div></div>
+    ${rvSec}
     <div class="repsec"><h2>الغائبون <small>${absent.length} طالب</small></h2>
       ${absent.length?`<div class="scroll"><table class="stack"><thead><tr><th>الطالب</th><th>الحلقة</th><th>غياب متتالٍ</th><th>غيابه في 4 أسابيع</th><th>الجوال</th></tr></thead><tbody>${absent.map(o=>stuRow(o,`<td>${o.k>1?`<span class="tag a">${o.k} أيام</span>`:'يوم واحد'}</td><td>${o.x.a}</td>`)).join('')}</tbody></table></div>`:'<p class="empty">لا يوجد غائبون في هذا اليوم.</p>'}</div>
     <div class="repsec"><h2>المتأخرون <small>${late.length} طالب</small></h2>
@@ -615,21 +645,22 @@ function recCard(s,d){
   }
   const mus=e&&e.h?`data-s="${e.h.s}" data-a="${e.h.f}"`:lh?`data-s="${lh.h.s}" data-a="${lh.h.t}"`:P?`data-s="${P.f}" data-a="1"`:'data-s="1" data-a="1"';
   return `<article class="rec ${e?e.at:''}" data-sid="${esc(s.id)}">
-    <div class="rh"><div><b>${esc(s.n)}</b><small>الخطة: ${planText(P)} · آخر تسميع: ${lh?hText(lh.h):'لا يوجد'}</small>
-      <span class="acts">${cH||can('students')?`<button type="button" class="btn sm" data-act="plan" data-id="${esc(s.id)}">${P?'تعديل الخطة':'حدد الخطة'}</button>`:''}<button type="button" class="btn sm" data-act="mushaf" ${mus}>المصحف</button></span></div>
+    <div class="rh"><div><b>${esc(s.n)}</b><small>الخطة: ${planText(P)} · آخر تسميع: ${lh?hText(lh.h):'لا يوجد'}</small>${hasRev(s)?`<small class="rvl">${revLine(s,d)}</small>`:''}
+      <span class="acts">${cH||can('students')?`<button type="button" class="btn sm" data-act="plan" data-id="${esc(s.id)}">${P||hasRev(s)?'الخطة والمراجعة':'حدد الخطة والمراجعة'}</button>`:''}<button type="button" class="btn sm" data-act="mushaf" ${mus}>المصحف</button></span></div>
     <div class="seg" role="group" aria-label="الحضور">${['p','l','a'].map(k=>`<button type="button" data-act="att" data-v="${k}" aria-pressed="${!!e&&e.at===k}"${cA?'':' disabled'}>${ATT[k]}</button>`).join('')}</div></div>
     ${body}</article>`;
 }
 function listTab(list){
   const L8=sessions(8);
   if(!list.length)return '<p class="empty">لا يوجد طلاب في هذه الحلقة بعد.</p>';
-  return `<div class="scroll"><table class="stack"><thead><tr><th>الطالب</th><th>${LAST_LBL}</th><th>الخطة</th><th>إنجاز الخطة</th><th>آخر تسميع</th><th>الحضور (أسبوعين)</th></tr></thead><tbody>
+  return `<div class="scroll"><table class="stack"><thead><tr><th>الطالب</th><th>${LAST_LBL}</th><th>الخطة</th><th>إنجاز الخطة</th><th>آخر تسميع</th><th>المراجعة (${LAST_LBL})</th><th>الحضور (أسبوعين)</th></tr></thead><tbody>
   ${list.map(s=>{const e=lgOf(s.id)[LAST],g=prog(s),lh=lastH(s),x=att(s,L8);
     return `<tr><td><button class="lnk" data-act="open-s" data-id="${esc(s.id)}">${esc(s.n)}</button></td>
     <td>${e?`<span class="tag ${e.at}">${ATT[e.at]}</span>`:'<span class="tag n">لم يُسجَّل</span>'}</td>
     <td>${g?planText(g.P):'<span class="tag n">لم تُحدد</span>'}</td>
     <td>${g?`<span class="mini"><span class="meter"><i style="width:${g.pct}%"></i></span>${g.pct}%</span>`:'—'}</td>
     <td>${lh?`${sn(lh.h.s)} ${lh.h.f}–${lh.h.t} · ${GR[lh.h.g]}`:'—'}</td>
+    <td>${hasRev(s)?['q','b'].filter(k=>revOf(s,k)).map(k=>`<small>${k==='q'?'القريبة':'البعيدة'}</small> ${rvTag(rvOf(s.id,LAST)[k])}`).join('<br>'):'—'}</td>
     <td>${x.n?x.pct+'%':'—'}</td></tr>`}).join('')}
   </tbody></table></div>`;
 }
@@ -640,17 +671,32 @@ function profileView(s,back){
   const L12=sessions(12),lh=lastH(s),P=g?g.P:null,canP=U.role!=='student'&&(can('hifz')||can('students'));
   const path=g?planSurs(P).map(i=>`<span class="${g.st[i]}">${sn(i)}</span>`).join(''):'';
   const next=g&&g.done>=g.tot?'أتمّ الخطة، بارك الله فيه':lh?`آخر تسميع: ${fmt(lh.d,{weekday:'long',day:'numeric',month:'short'})}`:'لم يسمّع بعد';
-  const rows=ds.slice().reverse().slice(0,14).map(d=>{const e=lg[d];return `<tr><td>${fmt(d,{weekday:'long',day:'numeric',month:'short'})}</td><td><span class="tag ${e.at}">${ATT[e.at]}</span></td><td>${e.h?`${sn(e.h.s)} ${e.h.f}–${e.h.t}`:'—'}</td><td>${e.h?GR[e.h.g]:'—'}</td><td>${e.r?`${sn(e.r.s)} · ${GR[e.r.g]}`:'—'}</td></tr>`}).join('');
+  const RV=(S.revs||{})[s.id]||{},rvT=x=>x?`${rvTag(x)}<small>${rngText(x)}</small>`:'—';
+  const allD=[...new Set([...ds,...Object.keys(RV)])].sort();
+  const rows=allD.slice().reverse().slice(0,14).map(d=>{const e=lg[d]||{},q=RV[d]||{};return `<tr><td>${fmt(d,{weekday:'long',day:'numeric',month:'short'})}</td><td>${e.at?`<span class="tag ${e.at}">${ATT[e.at]}</span>`:'—'}</td><td>${e.h?`${sn(e.h.s)} ${e.h.f}–${e.h.t}`:'—'}</td><td>${e.h?GR[e.h.g]:'—'}</td><td>${e.r?`${sn(e.r.s)} · ${GR[e.r.g]}`:'—'}</td><td>${rvT(q.q)}</td><td>${rvT(q.b)}</td></tr>`}).join('');
+  /* الطالب: تسميع اليوم والمراجعة اللي حددها المعلم، ويؤشر عليها */
+  let today='';
+  if(U.role==='student'){
+    const e=lg[TODAY],x=rvOf(s.id,TODAY);
+    const hz=e&&e.h?`سمّعت <b>${hText(e.h)}</b> · التقدير: <b>${GR[e.h.g]}</b>`:e&&e.at==='a'?'سُجّلت غائبًا اليوم.':'لم يُسجّل لك تسميع اليوم بعد.';
+    const card=k=>{const R=revOf(s,k);if(!R)return '';const v=(x[k]||{}).v;
+      return `<div class="rvc ${v||''}"><h3>${REV[k]}</h3><p class="rvr">${rngText(R)}</p>
+        <div class="seg" role="group" aria-label="${REV[k]}"><button type="button" data-act="rev" data-k="${k}" data-v="y" aria-pressed="${v==='y'}">✓ سمّعتها كاملة</button><button type="button" data-act="rev" data-k="${k}" data-v="n" aria-pressed="${v==='n'}">✗ ما سمّعت</button></div>
+        <p class="note">${v==='y'?'بارك الله فيك، وصل للمعلم.':v==='n'?'وصل للمعلم إنك ما سمّعت. تقدر تغيّره إذا سمّعت.':'أشّر إذا سمّعت، ويشوفه المعلم والإدارة.'}</p>
+        <button type="button" class="btn sm" data-act="mushaf" data-s="${R.f}" data-a="1">افتح المصحف</button></div>`};
+    today=`<section class="band"><div class="wrap"><h2>اليوم · ${fmt(TODAY)}</h2><p class="todayh">${hz}</p>
+      ${hasRev(s)?`<div class="rvs">${card('q')}${card('b')}</div>`:'<p class="empty">لم يحدد لك المعلم مراجعة بعد.</p>'}</div></section>`;
+  }
   return `<section class="band pat"><div class="wrap">
     ${back?`<p class="crumbs"><button class="lnk" data-act="back">رجوع</button></p>`:''}
     <div class="prof"><div>
       <h1>${esc(s.n)}</h1>
       <p>${esc(h.n||'بدون حلقة')} · ${esc(m.n||'')} · المعلم: ${esc(t?t.n:'لم يُحدد')} · رقم الطالب ${esc(s.id)}</p>
-      <div class="where"><span>الخطة: ${planText(P)}${P&&P.n?' — '+esc(P.n):''}</span><b>${lh?hText(lh.h):'—'}</b><span>${next}</span></div>
-      <p class="acts">${canP?`<button class="btn sm" data-act="plan" data-id="${esc(s.id)}">${P?'تعديل الخطة':'حدد الخطة'}</button>`:''}<button class="btn sm" data-act="mushaf" data-s="${lh?lh.h.s:P?P.f:1}" data-a="${lh?lh.h.t:1}">المصحف</button></p>
+      <div class="where"><span>الخطة: ${planText(P)}${s.st&&s.st.n?' — '+esc(s.st.n):''}</span><b>${lh?hText(lh.h):'—'}</b><span>${next}</span>${['q','b'].map(k=>revOf(s,k)?`<span>${REV[k]}: ${rngText(revOf(s,k))}</span>`:'').join('')}</div>
+      <p class="acts">${canP?`<button class="btn sm" data-act="plan" data-id="${esc(s.id)}">${P||hasRev(s)?'الخطة والمراجعة':'حدد الخطة والمراجعة'}</button>`:''}<button class="btn sm" data-act="mushaf" data-s="${lh?lh.h.s:P?P.f:1}" data-a="${lh?lh.h.t:1}">المصحف</button></p>
     </div>
     ${g?`<div class="ring" style="--v:${g.pct}"><span>${g.pct}%<small>${g.done} من ${g.tot} آية</small></span></div>`:''}</div>
-  </div></section>
+  </div></section>${today}
   <section class="band"><div class="wrap">
     <div class="kpis">
       <div class="kpi p"><b>${x.n?x.pct+'%':'—'}</b><span>نسبة الحضور</span></div>
@@ -664,7 +710,7 @@ function profileView(s,back){
     <h2>الحضور في آخر ${L12.length} أيام حلقة</h2>
     <div class="days">${L12.map(d=>{const e=lg[d];return `<div class="day ${e?e.at:''}" title="${e?ATT[e.at]:'لم يُسجَّل'}"><i></i>${fmt(d,{weekday:'short'})}<br>${fmt(d,{day:'numeric',month:'numeric'})}</div>`}).join('')}</div>
     <h2>سجل التسميع والمراجعة</h2>
-    <div class="scroll"><table class="stack"><thead><tr><th>اليوم</th><th>الحضور</th><th>الحفظ</th><th>التقدير</th><th>المراجعة</th></tr></thead><tbody>${rows||'<tr><td colspan="5">لا يوجد سجل بعد.</td></tr>'}</tbody></table></div>
+    <div class="scroll"><table class="stack"><thead><tr><th>اليوم</th><th>الحضور</th><th>الحفظ</th><th>التقدير</th><th>مراجعة الحلقة</th><th>القريبة (الطالب)</th><th>البعيدة (الطالب)</th></tr></thead><tbody>${rows||'<tr><td colspan="7">لا يوجد سجل بعد.</td></tr>'}</tbody></table></div>
   </div></section>`;
 }
 
@@ -822,19 +868,21 @@ function xlsx(sheets){
   return zipStore(files);
 }
 async function doBackup(){
-  let logs;
-  try{const r=await rpc('backup',{p_token:TOK});logs=r.logs||[]}
+  let logs,revs;
+  try{const r=await rpc('backup',{p_token:TOK});logs=r.logs||[];revs=r.revs||[]}
   catch(e){if(e.message==='SESSION'){sessionLost();return}toast(ERRS[e.message]||e.message);return}
   await api('state',{},{quiet:true});
   const hn=id=>(H(id)||{}).n||'',mn=id=>(M(id)||{}).n||'',tn=id=>(T(id)||{}).n||'';
-  const stu=[['رقم الطالب','الاسم','رقم الهوية / الإقامة','الجوال','الحلقة','المسجد','المعلم','الخطة']]
-    .concat(S.students.map(s=>{const h=H(s.h)||{};return[s.id,s.n,s.nid,s.ph,h.n||'',mn(h.m),tn(h.t),planText(planOf(s))+(planOf(s)&&planOf(s).n?' — '+planOf(s).n:'')]}));
+  const stu=[['رقم الطالب','الاسم','رقم الهوية / الإقامة','الجوال','الحلقة','المسجد','المعلم','خطة الحفظ','المراجعة القريبة','المراجعة البعيدة','ملاحظة المعلم']]
+    .concat(S.students.map(s=>{const h=H(s.h)||{};return[s.id,s.n,s.nid,s.ph,h.n||'',mn(h.m),tn(h.t),planText(planOf(s)),revOf(s,'q')?rngText(revOf(s,'q')):'',revOf(s,'b')?rngText(revOf(s,'b')):'',s.st&&s.st.n||'']}));
+  const rvX=x=>x?(x.v==='y'?'سمّعها':'ما سمّع')+' — '+rngText(x):'';
+  const rvs=[['التاريخ','الطالب','الحلقة','المراجعة القريبة','المراجعة البعيدة']].concat(revs.map(r=>{const s=ST(r.sid)||{};return[r.d,s.n||('طالب محذوف '+r.sid),hn(s.h),rvX(r.q),rvX(r.b)]}));
   const hal=[['الحلقة','المسجد','المعلم','عدد الطلاب']].concat(S.halaqas.map(h=>[h.n,mn(h.m),tn(h.t),inH(h.id).length]));
   const tea=[['المعلم','الجوال','الحلقات']].concat(S.teachers.map(t=>[t.n,t.ph,S.halaqas.filter(h=>h.t===t.id).map(h=>h.n).join('، ')]));
   const sup=[['المشرف','الجوال','النطاق','الصلاحيات','الحالة']].concat(S.sups.map(s=>[s.n,s.ph,scopeText(s),permText(s),s.on===false?'موقوف':'فعّال']));
   const lg=[['التاريخ','الطالب','رقم الهوية / الإقامة','الحلقة','الحضور','سورة الحفظ','من آية','إلى آية','تقدير الحفظ','سورة المراجعة','تقدير المراجعة']]
     .concat(logs.map(l=>{const s=ST(l.sid)||{},e=l.e||{},h=e.h,r=e.r;return[l.d,s.n||('طالب محذوف '+l.sid),s.nid||'',hn(s.h),ATT[e.at]||'',h?sn(h.s):'',h?h.f:'',h?h.t:'',h?GR[h.g]:'',r?sn(r.s):'',r?GR[r.g]:'']}));
-  const blob=xlsx([['الطلاب',stu],['سجل الحضور والتسميع',lg],['الحلقات',hal],['المعلمون',tea],['المشرفون',sup]]);
+  const blob=xlsx([['الطلاب',stu],['سجل الحضور والتسميع',lg],['تأشير الطلاب على المراجعة',rvs],['الحلقات',hal],['المعلمون',tea],['المشرفون',sup]]);
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`بصائر-نسخة-احتياطية-${TODAY}.xlsx`;
   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
   toast('نزلت النسخة الاحتياطية');
@@ -884,12 +932,16 @@ function showModal(){
     const what={t:'المعلم',s:'الطالب',h:'الحلقة',m:'الجامع أو المسجد',p:'المشرف'}[m.k];
     const extra={t:'تبقى حلقاته بدون معلم حتى تسند لها معلمًا آخر.',s:'يُحذف حسابه وكل سجل حضوره وتسميعه.',p:'يُحذف حسابه ولا يقدر يدخل بعدها.',h:'',m:''}[m.k];
     body=`<h3>حذف ${what}</h3><p>هل تريد حذف <b>${esc(o.n||'')}</b>؟ لا يمكن التراجع. ${extra}</p><div class="acts"><button class="btn danger" data-act="do-del">نعم، احذف</button><button class="btn" data-act="close">إلغاء</button></div>`}
-  else if(m.type==='plan'){const o=ST(m.id)||{},P=planOf(o);
-    body=`<form id="f-plan"><h3>خطة ${esc(o.n||'')}</h3><p class="note">اختر سورة البداية وسورة النهاية، مثال: من الناس إلى النبأ. الإنجاز يُحسب من التسميع بتقدير جيد فأعلى.</p>
-      <label for="pl-f">من سورة<select id="pl-f" required>${surOpts(P?P.f:0,null,'— اختر —')}</select></label>
-      <label for="pl-t">إلى سورة<select id="pl-t" required>${surOpts(P?P.t:0,null,'— اختر —')}</select></label>
-      <label for="pl-n">ملاحظة المعلم (اختياري)<input id="pl-n" maxlength="300" autocomplete="off" value="${esc(P?P.n:'')}" placeholder="مثال: حفظ وجه يوميًا مع مراجعة الأسبوع"></label>
-      <p class="err" id="e-plan"></p><div class="acts"><button class="btn pri">حفظ الخطة</button>${P?'<button type="button" class="btn del" data-act="plan-clear">إزالة الخطة</button>':''}<button type="button" class="btn" data-act="close">إلغاء</button></div></form>`}
+  else if(m.type==='plan'){const o=ST(m.id)||{},P=planOf(o),Q=revOf(o,'q'),B=revOf(o,'b');
+    const pair=(id,t,R,ex)=>`<fieldset class="plf"><legend>${t}</legend><p class="note">${ex}</p>
+      <label for="${id}-f">من سورة<select id="${id}-f">${surOpts(R?R.f:0,null,'— بدون —')}</select></label>
+      <label for="${id}-t">إلى سورة<select id="${id}-t">${surOpts(R?R.t:0,null,'— بدون —')}</select></label></fieldset>`;
+    body=`<form id="f-plan"><h3>خطة ${esc(o.n||'')} ومراجعته</h3><p class="note">كل جزء اختياري. اللي تتركه "بدون" ما يظهر للطالب.</p>
+      ${pair('pl','خطة الحفظ',P,'مثال: من الناس إلى النبأ. الإنجاز يُحسب من التسميع بتقدير جيد فأعلى.')}
+      ${pair('pq','المراجعة القريبة',Q,'مثال: من المرسلات إلى الجن. الطالب يؤشر كل يوم سمّعها أو لا.')}
+      ${pair('pb','المراجعة البعيدة',B,'مثال: من الملك إلى النبأ.')}
+      <label for="pl-n">ملاحظة المعلم (اختياري)<input id="pl-n" maxlength="300" autocomplete="off" value="${esc(o.st&&o.st.n||'')}" placeholder="مثال: حفظ وجه يوميًا"></label>
+      <p class="err" id="e-plan"></p><div class="acts"><button class="btn pri">حفظ</button>${P||Q||B?'<button type="button" class="btn del" data-act="plan-clear">مسح الكل</button>':''}<button type="button" class="btn" data-act="close">إلغاء</button></div></form>`}
   else if(m.type==='reset')body=`<h3>مسح كل البيانات</h3><p>تُحذف كل الحلقات والمعلمين والمشرفين والطلاب والسجلات نهائيًا، ولا يمكن التراجع. يبقى حسابك والمسجدان.</p><div class="acts"><button class="btn danger" data-act="do-reset">نعم، امسح</button><button class="btn" data-act="close">إلغاء</button></div>`;
   modal.innerHTML=`<div class="modal" role="dialog" aria-modal="true"><div class="mbox">${body}</div></div>`;
   const f=modal.querySelector('input,button');if(f)f.focus();
@@ -1005,8 +1057,12 @@ document.addEventListener('click',async ev=>{
   if(a==='mus-go'){openMushaf(+b.dataset.s,1);return}
   if(a==='plan'){if(canPlan(id)){U.modal={type:'plan',id};showModal()}return}
   if(a==='plan-clear'){const m=U.modal;if(!m||!canPlan(m.id))return;b.disabled=true;
-    try{const r=await rpc('plan_set',{p_token:TOK,p_id:m.id,p_from:null,p_to:null,p_note:''});if(r&&r.state)setState(r.state);U.modal=null;render();toast('أُزيلت الخطة')}
+    try{const r=await rpc('plan_set',{p_token:TOK,p_id:m.id,p_from:null,p_to:null,p_note:''});if(r&&r.state)setState(r.state);U.modal=null;render();toast('مُسحت الخطة والمراجعة')}
     catch(e){if(e.message==='SESSION')return sessionLost();b.disabled=false;fail('e-plan',ERRS[e.message]||e.message)}return}
+  if(a==='rev'){if(U.role!=='student')return;const cur=(rvOf(U.id,TODAY)[k]||{}).v,nv=cur===v?'':v;
+    b.closest('.seg').querySelectorAll('button').forEach(x=>x.disabled=true);
+    try{const r=await rpc('rev_mark',{p_token:TOK,p_k:k,p_v:nv});if(r&&r.state)setState(r.state);render();toast(nv==='y'?'تم: سمّعت '+REV[k]:nv==='n'?'تم: ما سمّعت '+REV[k]:'أُلغي التأشير')}
+    catch(e){if(e.message==='SESSION')return sessionLost();toast(ERRS[e.message]||e.message);render()}return}
   if(a==='all-p'){
     const d=curDate(),items=[];
     [...app.querySelectorAll('.rec')].forEach(x=>{const sid=x.dataset.sid;if(canStu(sid,'att')&&!lgOf(sid)[d]){setAtt(sid,'p',d);items.push({sid,d})}});
@@ -1088,10 +1144,13 @@ document.addEventListener('submit',async ev=>{
     return;
   }
   if(f==='f-plan'){
-    const m=U.modal;if(!m||!canPlan(m.id))return;const pf=+val('pl-f'),pt=+val('pl-t');
-    if(!pf||!pt)return fail('e-plan','اختر سورة البداية وسورة النهاية.');
+    const m=U.modal;if(!m||!canPlan(m.id))return;
+    const g=id=>{const a=+val(id+'-f')||null,b=+val(id+'-t')||null;return[a,b]};
+    const [pf,pt]=g('pl'),[qf,qt]=g('pq'),[bf,bt]=g('pb');
+    const bad=[['pl','خطة الحفظ',pf,pt],['pq','المراجعة القريبة',qf,qt],['pb','المراجعة البعيدة',bf,bt]].find(x=>!x[2]!==!x[3]);
+    if(bad)return fail('e-plan',`${bad[1]}: اختر سورة البداية وسورة النهاية، أو اتركهما "بدون".`);
     lock();
-    try{const r=await rpc('plan_set',{p_token:TOK,p_id:m.id,p_from:pf,p_to:pt,p_note:val('pl-n')});if(r&&r.state)setState(r.state);U.modal=null;render();toast('حُفظت الخطة')}
+    try{const r=await rpc('plan_set',{p_token:TOK,p_id:m.id,p_from:pf,p_to:pt,p_note:val('pl-n'),p_qf:qf,p_qt:qt,p_bf:bf,p_bt:bt});if(r&&r.state)setState(r.state);U.modal=null;render();toast('حُفظت الخطة والمراجعة')}
     catch(e){if(e.message==='SESSION')return sessionLost();fail('e-plan',ERRS[e.message]||e.message)}
     return;
   }
