@@ -141,6 +141,14 @@ label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
 .seg button[data-v=p][aria-pressed=true]{background:var(--p);border-color:var(--p)}
 .seg button[data-v=l][aria-pressed=true]{background:var(--l);border-color:var(--l)}
 .seg button[data-v=a][aria-pressed=true]{background:var(--a);border-color:var(--a)}
+.seg button[data-v=y][aria-pressed=true]{background:var(--p);border-color:var(--p)}
+.seg button[data-v=n][aria-pressed=true]{background:var(--a);border-color:var(--a)}
+.seg button[data-m][aria-pressed=true]{background:var(--p);border-color:var(--p)}
+.rvf .rvrow{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:end;padding:8px 0;border-bottom:1px dashed var(--line)}
+.rvf .rvrow:last-of-type{border-bottom:0}
+.rvrow>b{flex-basis:100%}.rvrow label{flex:1 1 150px}
+.rvst{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}.rvst small{opacity:.8}
+.chk{display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
 :root[data-theme=dark] .seg button[aria-pressed=true]{color:#0b1613}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .seg button[aria-pressed=true]{color:#0b1613}}
 .rf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
@@ -293,18 +301,25 @@ const eqU=(a,b)=>normU(a)===normU(b);
 const SUR="الفاتحة:7,البقرة:286,آل عمران:200,النساء:176,المائدة:120,الأنعام:165,الأعراف:206,الأنفال:75,التوبة:129,يونس:109,هود:123,يوسف:111,الرعد:43,إبراهيم:52,الحجر:99,النحل:128,الإسراء:111,الكهف:110,مريم:98,طه:135,الأنبياء:112,الحج:78,المؤمنون:118,النور:64,الفرقان:77,الشعراء:227,النمل:93,القصص:88,العنكبوت:69,الروم:60,لقمان:34,السجدة:30,الأحزاب:73,سبأ:54,فاطر:45,يس:83,الصافات:182,ص:88,الزمر:75,غافر:85,فصلت:54,الشورى:53,الزخرف:89,الدخان:59,الجاثية:37,الأحقاف:35,محمد:38,الفتح:29,الحجرات:18,ق:45,الذاريات:60,الطور:49,النجم:62,القمر:55,الرحمن:78,الواقعة:96,الحديد:29,المجادلة:22,الحشر:24,الممتحنة:13,الصف:14,الجمعة:11,المنافقون:11,التغابن:18,الطلاق:12,التحريم:12,الملك:30,القلم:52,الحاقة:52,المعارج:44,نوح:28,الجن:28,المزمل:20,المدثر:56,القيامة:40,الإنسان:31,المرسلات:50,النبأ:40,النازعات:46,عبس:42,التكوير:29,الانفطار:19,المطففين:36,الانشقاق:25,البروج:22,الطارق:17,الأعلى:19,الغاشية:26,الفجر:30,البلد:20,الشمس:15,الليل:21,الضحى:11,الشرح:8,التين:8,العلق:19,القدر:5,البينة:8,الزلزلة:8,العاديات:11,القارعة:11,التكاثر:8,العصر:3,الهمزة:9,الفيل:5,قريش:4,الماعون:7,الكوثر:3,الكافرون:6,النصر:3,المسد:5,الإخلاص:4,الفلق:5,الناس:6".split(',').map(x=>{const q=x.split(':');return{n:q[0],c:+q[1]}});
 const sn=i=>SUR[i-1]?SUR[i-1].n:'';
 const sc=i=>SUR[i-1]?SUR[i-1].c:0;
-/* خطة الطالب يحددها المعلم: من سورة إلى سورة، مع ملاحظة */
-const planOf=s=>s&&s.st&&s.st.f?{f:+s.st.f,t:+s.st.t,n:s.st.n||''}:null;
-/* المراجعة القريبة (q) والبعيدة (b): يحددها المعلم، والطالب يؤشر كل يوم سمّعها أو لا */
+/* الأجزاء: بداية كل جزء (سورة:آية) واسمه */
+const JZ="1:1:الم,2:142:سيقول,2:253:تلك الرسل,3:93:لن تنالوا,4:24:والمحصنات,4:148:لا يحب الله,5:82:وإذا سمعوا,6:111:ولو أننا,7:88:قال الملأ,8:41:واعلموا,9:93:يعتذرون,11:6:وما من دابة,12:53:وما أبرئ,15:1:ربما,17:1:سبحان,18:75:قال ألم,21:1:اقترب,23:1:قد أفلح,25:21:وقال الذين,27:56:أمن خلق,29:46:اتل ما أوحي,33:31:ومن يقنت,36:28:وما لي,39:32:فمن أظلم,41:47:إليه يرد,46:1:حم,51:31:قال فما خطبكم,58:1:قد سمع,67:1:تبارك,78:1:عم".split(',').map(x=>{const q=x.split(':');return{s:+q[0],a:+q[1],n:q[2]}});
+/* السور اللي في الجزء (من آخر سورة إلى أوله، مثل جزء عم: من الناس إلى النبأ) */
+const jzRange=j=>{const A=JZ[j-1],B=JZ[j];const last=B?(B.a===1?B.s-1:B.s):114;return{f:last,t:A.s}};
+const jzName=j=>`جزء ${JZ[j-1].n}`;
+/* خطة الحفظ: من سورة إلى سورة، وإذا انحطت بالأجزاء نحفظ الجزء (jf..jt) */
+const planOf=s=>s&&s.st&&s.st.f?{f:+s.st.f,t:+s.st.t,n:s.st.n||'',jf:+s.st.jf||0,jt:+s.st.jt||0}:null;
+/* المراجعة القريبة (q) والبعيدة (b): يحددها المعلم كل يوم في بطاقة التسميع */
 const REV={q:'المراجعة القريبة',b:'المراجعة البعيدة'};
-const revOf=(s,k)=>s&&s.st&&s.st[k+'f']?{f:+s.st[k+'f'],t:+s.st[k+'t']}:null;
-const hasRev=s=>!!(revOf(s,'q')||revOf(s,'b'));
 const rngText=R=>R?(R.f===R.t?`سورة ${sn(R.f)}`:`من ${sn(R.f)} إلى ${sn(R.t)}`):'لم تُحدد';
 const rvOf=(sid,d)=>((S.revs||{})[sid]||{})[d]||{};
-const rvTag=x=>x&&x.v==='y'?'<span class="tag p">✓ سمّعها</span>':x&&x.v==='n'?'<span class="tag a">✗ ما سمّع</span>':'<span class="tag n">لم يؤشّر</span>';
-const revLine=(s,d)=>['q','b'].filter(k=>revOf(s,k)).map(k=>`${REV[k]}: ${rngText(revOf(s,k))} ${rvTag(rvOf(s.id,d)[k])}`).join(' · ');
+rvOf.all=sid=>(S.revs||{})[sid]||{};
+const dayRev=(sid,d,k)=>{const x=rvOf(sid,d)[k];return x&&x.f?{f:+x.f,t:+x.t,v:x.v||'',by:x.by||''}:null};
+const hasDayRev=(sid,d)=>!!(dayRev(sid,d,'q')||dayRev(sid,d,'b'));
+const rvTag=x=>x&&x.v==='y'?'<span class="tag p">✓ سمّعها</span>':x&&x.v==='n'?'<span class="tag a">✗ ما سمّع</span>':'<span class="tag n">لم يُسجَّل</span>';
+/* الحلقة تسمح لطلابها يسجلون المراجعة بأنفسهم؟ */
+const selfRev=s=>{const h=s&&H(s.h);return !!h&&h.rs!==false};
 const planSurs=P=>{const o=[],k=P.f<=P.t?1:-1;for(let i=P.f;;i+=k){o.push(i);if(i===P.t)break}return o};
-const planText=P=>P?(P.f===P.t?`سورة ${sn(P.f)}`:`من ${sn(P.f)} إلى ${sn(P.t)}`):'لم تُحدد خطة';
+const planText=P=>!P?'لم تُحدد خطة':P.jf?(P.jf===P.jt?jzName(P.jf):`من ${jzName(P.jf)} إلى ${jzName(P.jt)}`):(P.f===P.t?`سورة ${sn(P.f)}`:`من ${sn(P.f)} إلى ${sn(P.t)}`);
 const surOpts=(sel,P,blank)=>{let done=false;const o=i=>{const s=!done&&i===sel;if(s)done=true;return `<option value="${i}"${s?' selected':''}>${i}. ${sn(i)}</option>`};
   return (blank?`<option value="">${blank}</option>`:'')+(P?`<optgroup label="سور الخطة">${planSurs(P).map(o).join('')}</optgroup>`:'')+`<optgroup label="كل السور">${SUR.map((_,k)=>o(k+1)).join('')}</optgroup>`};
 const GR=['لم يسمّع','يحتاج إعادة','جيد','جيد جداً','ممتاز'];
@@ -560,13 +575,13 @@ function reportView(){
     late.length?'\nالمتأخرون:\n'+late.map(o=>`- ${o.s.n} (${hn(o.s)})`).join('\n'):'',
     freq.length?'\nكثيرو الغياب (آخر 4 أسابيع):\n'+freq.map(o=>`- ${o.s.n} (${hn(o.s)}): غياب ${o.x.a}${o.k>1?`، متتالي ${o.k}`:''}`).join('\n'):''].filter(x=>x!=='').join('\n');
   /* مراجعة الطلاب في هذا اليوم: كل طالب له مراجعة قريبة أو بعيدة */
-  const rv=stu.filter(hasRev).map(s=>{const x=rvOf(s.id,d),ks=['q','b'].filter(k=>revOf(s,k));return{s,x,ks,y:ks.filter(k=>(x[k]||{}).v==='y').length,no:ks.filter(k=>(x[k]||{}).v==='n').length,un:ks.filter(k=>!x[k]).length}});
+  const rv=stu.filter(s=>hasDayRev(s.id,d)).map(s=>{const ks=['q','b'].filter(k=>dayRev(s.id,d,k)),x={};ks.forEach(k=>x[k]=dayRev(s.id,d,k));return{s,x,ks,y:ks.filter(k=>x[k].v==='y').length,no:ks.filter(k=>x[k].v==='n').length,un:ks.filter(k=>!x[k].v).length}});
   const rvc={y:0,n:0,u:0};rv.forEach(o=>{rvc.y+=o.y;rvc.n+=o.no;rvc.u+=o.un});
   rv.sort((a,b)=>(b.no*2+b.un)-(a.no*2+a.un));
   const rvMiss=rv.filter(o=>o.no||o.un);
-  if(rv.length)REPORT+=`\n\nالمراجعة (تأشير الطلاب): سمّع ${rvc.y} · ما سمّع ${rvc.n} · لم يؤشّر ${rvc.u}`+(rvMiss.length?'\n'+rvMiss.map(o=>`- ${o.s.n} (${hn(o.s)}): `+o.ks.map(k=>`${k==='q'?'القريبة':'البعيدة'} ${(o.x[k]||{}).v==='y'?'✓':(o.x[k]||{}).v==='n'?'✗ ما سمّع':'لم يؤشّر'}`).join('، ')).join('\n'):'');
-  const rvCell=(o,k)=>revOf(o.s,k)?`<td>${rvTag(o.x[k])}<small>${rngText(revOf(o.s,k))}</small></td>`:'<td>—</td>';
-  const rvSec=rv.length?`<div class="repsec"><h2>مراجعة الطلاب <small>سمّع ${rvc.y} · ما سمّع ${rvc.n} · لم يؤشّر ${rvc.u}</small></h2>
+  if(rv.length)REPORT+=`\n\nالمراجعة القريبة والبعيدة: سمّع ${rvc.y} · ما سمّع ${rvc.n} · لم يُسجَّل ${rvc.u}`+(rvMiss.length?'\n'+rvMiss.map(o=>`- ${o.s.n} (${hn(o.s)}): `+o.ks.map(k=>`${k==='q'?'القريبة':'البعيدة'} ${(o.x[k]||{}).v==='y'?'✓':(o.x[k]||{}).v==='n'?'✗ ما سمّع':'لم يُسجَّل'}`).join('، ')).join('\n'):'');
+  const rvCell=(o,k)=>o.x[k]?`<td>${rvTag(o.x[k])}<small>${rngText(o.x[k])}${o.x[k].by==='s'?' · سجّلها الطالب':''}</small></td>`:'<td>—</td>';
+  const rvSec=rv.length?`<div class="repsec"><h2>المراجعة القريبة والبعيدة <small>سمّع ${rvc.y} · ما سمّع ${rvc.n} · لم يُسجَّل ${rvc.u}</small></h2>
       <div class="scroll"><table class="stack"><thead><tr><th>الطالب</th><th>الحلقة</th><th>المراجعة القريبة</th><th>المراجعة البعيدة</th></tr></thead><tbody>${rv.map(o=>`<tr><td><button class="lnk" data-act="open-s" data-id="${esc(o.s.id)}">${esc(o.s.n)}</button></td><td>${esc(hn(o.s))}</td>${rvCell(o,'q')}${rvCell(o,'b')}</tr>`).join('')}</tbody></table></div></div>`:'';
   const stuRow=(o,extra)=>`<tr><td><button class="lnk" data-act="open-s" data-id="${esc(o.s.id)}">${esc(o.s.n)}</button></td><td>${esc(hn(o.s))}</td>${extra}<td class="ltr">${esc(o.s.ph||'—')}</td></tr>`;
   return `<section class="band pat"><div class="wrap">
@@ -630,23 +645,30 @@ function recCard(s,d){
   const gopt=g=>[4,3,2,1,0].map(i=>`<option value="${i}"${i===g?' selected':''}>${GR[i]}</option>`).join('');
   let body='';
   if(e&&e.at!=='a'){
-    if(!cH)body=e.h||e.r?`<p class="note">الحفظ: ${hText(e.h)}${e.h?' · '+GR[e.h.g]:''} — المراجعة: ${e.r?sn(e.r.s)+' · '+GR[e.r.g]:'—'}</p>`:'<p class="note">لم يُسجَّل التسميع بعد.</p>';
+    const rvRO=['q','b'].map(k=>{const x=dayRev(s.id,d,k);return x?`${REV[k]}: ${rngText(x)} ${rvTag(x)}`:''}).filter(Boolean).join(' · ');
+    if(!cH)body=e.h||rvRO?`<p class="note">الحفظ: ${hText(e.h)}${e.h?' · '+GR[e.h.g]:''}${rvRO?' — '+rvRO:''}</p>`:'<p class="note">لم يُسجَّل التسميع بعد.</p>';
     else{
-      const h=e.h,r=e.r;
+      const h=e.h;
+      const rrow=k=>{const x=dayRev(s.id,d,k);
+        return `<div class="rvrow"><b>${REV[k]}</b>
+          <label>من سورة<select data-r="${k}" data-e="f" aria-label="${REV[k]}: من سورة">${surOpts(x?x.f:0,null,'— بدون —')}</select></label>
+          <label>إلى سورة<select data-r="${k}" data-e="t" aria-label="${REV[k]}: إلى سورة">${surOpts(x?x.t:0,null,'— بدون —')}</select></label>
+          ${x?`<div class="rvst"><div class="seg" role="group" aria-label="${REV[k]}: سمّع؟"><button type="button" data-act="trev" data-k="${k}" data-v="y" aria-pressed="${x.v==='y'}">✓ سمّع</button><button type="button" data-act="trev" data-k="${k}" data-v="n" aria-pressed="${x.v==='n'}">✗ ما سمّع</button></div>
+            <small>${x.v?(x.by==='s'?'سجّلها الطالب بنفسه':'سجّلها المعلم'):selfRev(s)?'لم يسجّلها الطالب بعد':'لم تُسجَّل بعد'}</small></div>`:''}</div>`};
+      const prev=!hasDayRev(s.id,d)&&Object.keys(rvOf.all(s.id)).filter(x=>x<d&&hasDayRev(s.id,x)).sort().pop();
+      const r=`<fieldset class="rvf"><legend>المراجعة</legend>${rrow('q')}${rrow('b')}${prev?`<button type="button" class="btn sm" data-act="rev-copy" data-v="${prev}">نفس مراجعة ${fmt(prev,{weekday:'long'})}</button>`:''}</fieldset>`;
       body=`<div class="rf"><fieldset><legend>التسميع اليوم</legend>
         <label class="w2">السورة<select id="hs-${s.id}" data-f="hs">${surOpts(h?h.s:0,P,'— اختر السورة —')}</select></label>
         ${h?`<label>من آية<input id="hf-${s.id}" data-f="hf" type="number" inputmode="numeric" min="1" max="${sc(h.s)}" value="${h.f}"></label>
         <label>إلى آية<input id="ht-${s.id}" data-f="ht" type="number" inputmode="numeric" min="1" max="${sc(h.s)}" value="${h.t}"></label>
         <label class="w4">تقدير التسميع<select id="hg-${s.id}" data-f="hg">${gopt(h.g)}</select></label>`:''}</fieldset>
-        <fieldset><legend>المراجعة</legend>
-        <label class="w4">السورة<select id="rs-${s.id}" data-f="rs">${surOpts(r?r.s:0,P,'— بدون مراجعة —')}</select></label>
-        ${r?`<label class="w4">التقدير<select id="rg-${s.id}" data-f="rg">${gopt(r.g)}</select></label>`:''}</fieldset></div>`;
+        ${r}</div>`;
     }
   }
   const mus=e&&e.h?`data-s="${e.h.s}" data-a="${e.h.f}"`:lh?`data-s="${lh.h.s}" data-a="${lh.h.t}"`:P?`data-s="${P.f}" data-a="1"`:'data-s="1" data-a="1"';
   return `<article class="rec ${e?e.at:''}" data-sid="${esc(s.id)}">
-    <div class="rh"><div><b>${esc(s.n)}</b><small>الخطة: ${planText(P)} · آخر تسميع: ${lh?hText(lh.h):'لا يوجد'}</small>${hasRev(s)?`<small class="rvl">${revLine(s,d)}</small>`:''}
-      <span class="acts">${cH||can('students')?`<button type="button" class="btn sm" data-act="plan" data-part="h" data-id="${esc(s.id)}">${P?'خطة الحفظ':'حدد خطة الحفظ'}</button><button type="button" class="btn sm" data-act="plan" data-part="r" data-id="${esc(s.id)}">${hasRev(s)?'المراجعة':'حدد المراجعة'}</button>`:''}<button type="button" class="btn sm" data-act="mushaf" ${mus}>المصحف</button></span></div>
+    <div class="rh"><div><b>${esc(s.n)}</b><small>الخطة: ${planText(P)} · آخر تسميع: ${lh?hText(lh.h):'لا يوجد'}</small>
+      <span class="acts">${cH||can('students')?`<button type="button" class="btn sm" data-act="plan" data-id="${esc(s.id)}">${P?'خطة الحفظ':'حدد خطة الحفظ'}</button>`:''}<button type="button" class="btn sm" data-act="mushaf" ${mus}>المصحف</button></span></div>
     <div class="seg" role="group" aria-label="الحضور">${['p','l','a'].map(k=>`<button type="button" data-act="att" data-v="${k}" aria-pressed="${!!e&&e.at===k}"${cA?'':' disabled'}>${ATT[k]}</button>`).join('')}</div></div>
     ${body}</article>`;
 }
@@ -660,7 +682,7 @@ function listTab(list){
     <td>${g?planText(g.P):'<span class="tag n">لم تُحدد</span>'}</td>
     <td>${g?`<span class="mini"><span class="meter"><i style="width:${g.pct}%"></i></span>${g.pct}%</span>`:'—'}</td>
     <td>${lh?`${sn(lh.h.s)} ${lh.h.f}–${lh.h.t} · ${GR[lh.h.g]}`:'—'}</td>
-    <td>${hasRev(s)?['q','b'].filter(k=>revOf(s,k)).map(k=>`<small>${k==='q'?'القريبة':'البعيدة'}</small> ${rvTag(rvOf(s.id,LAST)[k])}`).join('<br>'):'—'}</td>
+    <td>${hasDayRev(s.id,LAST)?['q','b'].filter(k=>dayRev(s.id,LAST,k)).map(k=>`<small>${k==='q'?'القريبة':'البعيدة'}</small> ${rvTag(dayRev(s.id,LAST,k))}`).join('<br>'):'—'}</td>
     <td>${x.n?x.pct+'%':'—'}</td></tr>`}).join('')}
   </tbody></table></div>`;
 }
@@ -671,29 +693,30 @@ function profileView(s,back){
   const L12=sessions(12),lh=lastH(s),P=g?g.P:null,canP=U.role!=='student'&&(can('hifz')||can('students'));
   const path=g?planSurs(P).map(i=>`<span class="${g.st[i]}">${sn(i)}</span>`).join(''):'';
   const next=g&&g.done>=g.tot?'أتمّ الخطة، بارك الله فيه':lh?`آخر تسميع: ${fmt(lh.d,{weekday:'long',day:'numeric',month:'short'})}`:'لم يسمّع بعد';
-  const RV=(S.revs||{})[s.id]||{},rvT=x=>x?`${rvTag(x)}<small>${rngText(x)}</small>`:'—';
+  const RV=rvOf.all(s.id),rvT=x=>x&&x.f?`${rvTag(x)}<small>${rngText(x)}${x.by==='s'?' · سجّلها الطالب':''}</small>`:'—';
   const allD=[...new Set([...ds,...Object.keys(RV)])].sort();
-  const rows=allD.slice().reverse().slice(0,14).map(d=>{const e=lg[d]||{},q=RV[d]||{};return `<tr><td>${fmt(d,{weekday:'long',day:'numeric',month:'short'})}</td><td>${e.at?`<span class="tag ${e.at}">${ATT[e.at]}</span>`:'—'}</td><td>${e.h?`${sn(e.h.s)} ${e.h.f}–${e.h.t}`:'—'}</td><td>${e.h?GR[e.h.g]:'—'}</td><td>${e.r?`${sn(e.r.s)} · ${GR[e.r.g]}`:'—'}</td><td>${rvT(q.q)}</td><td>${rvT(q.b)}</td></tr>`}).join('');
+  const rows=allD.slice().reverse().slice(0,14).map(d=>{const e=lg[d]||{},q=RV[d]||{};return `<tr><td>${fmt(d,{weekday:'long',day:'numeric',month:'short'})}</td><td>${e.at?`<span class="tag ${e.at}">${ATT[e.at]}</span>`:'—'}</td><td>${e.h?`${sn(e.h.s)} ${e.h.f}–${e.h.t}`:'—'}</td><td>${e.h?GR[e.h.g]:'—'}</td><td>${rvT(q.q)}</td><td>${rvT(q.b)}</td></tr>`}).join('');
   /* الطالب: تسميع اليوم والمراجعة اللي حددها المعلم، ويؤشر عليها */
   let today='';
   if(U.role==='student'){
-    const e=lg[TODAY],x=rvOf(s.id,TODAY);
+    const e=lg[TODAY],self=selfRev(s);
     const hz=e&&e.h?`سمّعت <b>${hText(e.h)}</b> · التقدير: <b>${GR[e.h.g]}</b>`:e&&e.at==='a'?'سُجّلت غائبًا اليوم.':'لم يُسجّل لك تسميع اليوم بعد.';
-    const card=k=>{const R=revOf(s,k);if(!R)return '';const v=(x[k]||{}).v;
+    const card=k=>{const R=dayRev(s.id,TODAY,k);if(!R)return '';const v=R.v;
       return `<div class="rvc ${v||''}"><h3>${REV[k]}</h3><p class="rvr">${rngText(R)}</p>
-        <div class="seg" role="group" aria-label="${REV[k]}"><button type="button" data-act="rev" data-k="${k}" data-v="y" aria-pressed="${v==='y'}">✓ سمّعتها كاملة</button><button type="button" data-act="rev" data-k="${k}" data-v="n" aria-pressed="${v==='n'}">✗ ما سمّعت</button></div>
-        <p class="note">${v==='y'?'بارك الله فيك، وصل للمعلم.':v==='n'?'وصل للمعلم إنك ما سمّعت. تقدر تغيّره إذا سمّعت.':'أشّر إذا سمّعت، ويشوفه المعلم والإدارة.'}</p>
+        ${self?`<div class="seg" role="group" aria-label="${REV[k]}"><button type="button" data-act="rev" data-k="${k}" data-v="y" aria-pressed="${v==='y'}">✓ سمّعتها</button><button type="button" data-act="rev" data-k="${k}" data-v="n" aria-pressed="${v==='n'}">✗ ما سمّعت</button></div>
+        <p class="note">${v==='y'?'بارك الله فيك، وصل للمعلم.':v==='n'?'وصل للمعلم إنك ما سمّعت. تقدر تغيّره إذا سمّعت.':'سجّل إذا سمّعت، ويشوفه المعلم والإدارة.'}</p>`:`<p>${rvTag(R)}</p>`}
         <button type="button" class="btn sm" data-act="mushaf" data-s="${R.f}" data-a="1">افتح المصحف</button></div>`};
     today=`<section class="band"><div class="wrap"><h2>اليوم · ${fmt(TODAY)}</h2><p class="todayh">${hz}</p>
-      ${hasRev(s)?`<div class="rvs">${card('q')}${card('b')}</div>`:'<p class="empty">لم يحدد لك المعلم مراجعة بعد.</p>'}</div></section>`;
+      ${hasDayRev(s.id,TODAY)?`<div class="rvs">${card('q')}${card('b')}</div>`:'<p class="empty">ما فيه مراجعة محددة لليوم.</p>'}
+      <h2>خطتك: ${planText(P)}</h2>${g?`<p class="note">${planSurs(P).length} سورة · أنجزت ${g.pct}%</p><div class="path">${path}</div>`:'<p class="empty">لم يحدد لك المعلم خطة بعد.</p>'}</div></section>`;
   }
   return `<section class="band pat"><div class="wrap">
     ${back?`<p class="crumbs"><button class="lnk" data-act="back">رجوع</button></p>`:''}
     <div class="prof"><div>
       <h1>${esc(s.n)}</h1>
       <p>${esc(h.n||'بدون حلقة')} · ${esc(m.n||'')} · المعلم: ${esc(t?t.n:'لم يُحدد')} · رقم الطالب ${esc(s.id)}</p>
-      <div class="where"><span>الخطة: ${planText(P)}${s.st&&s.st.n?' — '+esc(s.st.n):''}</span><b>${lh?hText(lh.h):'—'}</b><span>${next}</span>${['q','b'].map(k=>revOf(s,k)?`<span>${REV[k]}: ${rngText(revOf(s,k))}</span>`:'').join('')}</div>
-      <p class="acts">${canP?`<button class="btn sm" data-act="plan" data-part="h" data-id="${esc(s.id)}">${P?'خطة الحفظ':'حدد خطة الحفظ'}</button><button class="btn sm" data-act="plan" data-part="r" data-id="${esc(s.id)}">${hasRev(s)?'المراجعة':'حدد المراجعة'}</button>`:''}<button class="btn sm" data-act="mushaf" data-s="${lh?lh.h.s:P?P.f:1}" data-a="${lh?lh.h.t:1}">المصحف</button></p>
+      <div class="where"><span>الخطة: ${planText(P)}${s.st&&s.st.n?' — '+esc(s.st.n):''}</span><b>${lh?hText(lh.h):'—'}</b><span>${next}</span></div>
+      <p class="acts">${canP?`<button class="btn sm" data-act="plan" data-id="${esc(s.id)}">${P?'خطة الحفظ':'حدد خطة الحفظ'}</button>`:''}<button class="btn sm" data-act="mushaf" data-s="${lh?lh.h.s:P?P.f:1}" data-a="${lh?lh.h.t:1}">المصحف</button></p>
     </div>
     ${g?`<div class="ring" style="--v:${g.pct}"><span>${g.pct}%<small>${g.done} من ${g.tot} آية</small></span></div>`:''}</div>
   </div></section>${today}
@@ -704,13 +727,13 @@ function profileView(s,back){
       <div class="kpi a"><b>${x.a}</b><span>مرات الغياب</span></div>
       <div class="kpi g"><b>${x.n?discT(x.disc):'—'}</b><span>الانضباط</span></div>
     </div>
-    <h2>مسار الخطة</h2>
+    ${U.role==='student'?'':`<h2>مسار الخطة</h2>
     <p class="legend"><span><i style="background:var(--p)"></i>محفوظة</span><span><i style="background:var(--tan)"></i>سمّع جزءًا منها</span><span><i style="background:var(--pend)"></i>متبقية</span></p>
-    ${g?`<div class="path">${path}</div>`:'<p class="empty">لم يحدد المعلم خطة لهذا الطالب بعد.</p>'}
+    ${g?`<div class="path">${path}</div>`:'<p class="empty">لم يحدد المعلم خطة لهذا الطالب بعد.</p>'}`}
     <h2>الحضور في آخر ${L12.length} أيام حلقة</h2>
     <div class="days">${L12.map(d=>{const e=lg[d];return `<div class="day ${e?e.at:''}" title="${e?ATT[e.at]:'لم يُسجَّل'}"><i></i>${fmt(d,{weekday:'short'})}<br>${fmt(d,{day:'numeric',month:'numeric'})}</div>`}).join('')}</div>
     <h2>سجل التسميع والمراجعة</h2>
-    <div class="scroll"><table class="stack"><thead><tr><th>اليوم</th><th>الحضور</th><th>الحفظ</th><th>التقدير</th><th>مراجعة الحلقة</th><th>القريبة (الطالب)</th><th>البعيدة (الطالب)</th></tr></thead><tbody>${rows||'<tr><td colspan="7">لا يوجد سجل بعد.</td></tr>'}</tbody></table></div>
+    <div class="scroll"><table class="stack"><thead><tr><th>اليوم</th><th>الحضور</th><th>الحفظ</th><th>التقدير</th><th>المراجعة القريبة</th><th>المراجعة البعيدة</th></tr></thead><tbody>${rows||'<tr><td colspan="6">لا يوجد سجل بعد.</td></tr>'}</tbody></table></div>
   </div></section>`;
 }
 
@@ -738,9 +761,10 @@ function mosquesView(){
         <p class="err" id="e-mos"></p></form>`:''}
     </div>
     ${MS.map(m=>{const hs=HS.filter(h=>h.m===m.id),all=S.halaqas.filter(h=>h.m===m.id);return `<div class="box mos"><div class="mh">${DOME}<h3>${esc(m.n)}</h3><small>${hs.length} حلقات · ${hs.reduce((n,h)=>n+inH(h.id).length,0)} طالب</small>${!all.length&&canMos()?`<button class="btn sm del" data-act="ask-del" data-k="m" data-id="${esc(m.id)}">حذف</button>`:''}</div>
-      ${hs.length?`<div class="scroll"><table class="stack"><thead><tr><th>الحلقة</th><th>المعلم المسؤول</th><th>الطلاب</th><th></th></tr></thead><tbody>
-      ${hs.map(h=>`<tr><td><button class="lnk" data-act="open-h" data-id="${esc(h.id)}">${esc(h.n)}</button></td><td><select aria-label="معلم ${esc(h.n)}" data-ht="${esc(h.id)}">${teaOpts(h.t)}</select></td><td>${inH(h.id).length}</td><td><div class="acts"><button class="btn sm" data-act="open-h" data-id="${esc(h.id)}">فتح الحلقة</button>${inH(h.id).length?'':`<button class="btn sm del" data-act="ask-del" data-k="h" data-id="${esc(h.id)}">حذف</button>`}</div></td></tr>`).join('')}
+      ${hs.length?`<div class="scroll"><table class="stack"><thead><tr><th>الحلقة</th><th>المعلم المسؤول</th><th>الطلاب</th><th>تسجيل المراجعة</th><th></th></tr></thead><tbody>
+      ${hs.map(h=>`<tr><td><button class="lnk" data-act="open-h" data-id="${esc(h.id)}">${esc(h.n)}</button></td><td><select aria-label="معلم ${esc(h.n)}" data-ht="${esc(h.id)}">${teaOpts(h.t)}</select></td><td>${inH(h.id).length}</td><td><label class="chk"><input type="checkbox" data-hrs="${esc(h.id)}"${h.rs!==false?' checked':''}${can('halaqas')?'':' disabled'}> الطلاب يسجّلون بأنفسهم</label></td><td><div class="acts"><button class="btn sm" data-act="open-h" data-id="${esc(h.id)}">فتح الحلقة</button>${inH(h.id).length?'':`<button class="btn sm del" data-act="ask-del" data-k="h" data-id="${esc(h.id)}">حذف</button>`}</div></td></tr>`).join('')}
       </tbody></table></div>`:'<p class="note">لا توجد حلقات بعد. أضفها من النموذج أعلاه.</p>'}</div>`}).join('')}
+    
   </div></section>`;
 }
 
@@ -773,7 +797,7 @@ function stuRows(){
   return list.map(s=>`<tr>
     <td><button class="lnk" data-act="open-s" data-id="${esc(s.id)}">${esc(s.n)}</button></td><td class="ltr">${maskN(s.nid)}</td><td class="ltr">${esc(s.ph||'—')}</td>
     <td><select aria-label="حلقة ${esc(s.n)}" data-move="${esc(s.id)}">${halOpts(s.h)}</select></td>
-    <td>${esc(planText(planOf(s)))} <button class="btn sm" data-act="plan" data-part="h" data-id="${esc(s.id)}">تعديل</button></td>
+    <td>${esc(planText(planOf(s)))} <button class="btn sm" data-act="plan" data-id="${esc(s.id)}">تعديل</button></td>
     <td><div class="acts"><button class="btn sm" data-act="ask-edit" data-id="${esc(s.id)}">تعديل</button><button class="btn sm del" data-act="ask-del" data-k="s" data-id="${esc(s.id)}">حذف</button></div></td></tr>`).join('')||'<tr><td colspan="6">لا توجد نتائج.</td></tr>';
 }
 function studentsView(){
@@ -873,16 +897,16 @@ async function doBackup(){
   catch(e){if(e.message==='SESSION'){sessionLost();return}toast(ERRS[e.message]||e.message);return}
   await api('state',{},{quiet:true});
   const hn=id=>(H(id)||{}).n||'',mn=id=>(M(id)||{}).n||'',tn=id=>(T(id)||{}).n||'';
-  const stu=[['رقم الطالب','الاسم','رقم الهوية / الإقامة','الجوال','الحلقة','المسجد','المعلم','خطة الحفظ','المراجعة القريبة','المراجعة البعيدة','ملاحظة المعلم']]
-    .concat(S.students.map(s=>{const h=H(s.h)||{};return[s.id,s.n,s.nid,s.ph,h.n||'',mn(h.m),tn(h.t),planText(planOf(s)),revOf(s,'q')?rngText(revOf(s,'q')):'',revOf(s,'b')?rngText(revOf(s,'b')):'',s.st&&s.st.n||'']}));
-  const rvX=x=>x?(x.v==='y'?'سمّعها':'ما سمّع')+' — '+rngText(x):'';
+  const stu=[['رقم الطالب','الاسم','رقم الهوية / الإقامة','الجوال','الحلقة','المسجد','المعلم','خطة الحفظ','ملاحظة المعلم']]
+    .concat(S.students.map(s=>{const h=H(s.h)||{};return[s.id,s.n,s.nid,s.ph,h.n||'',mn(h.m),tn(h.t),planText(planOf(s)),s.st&&s.st.n||'']}));
+  const rvX=x=>x&&x.f?(x.v==='y'?'سمّعها':x.v==='n'?'ما سمّع':'لم يُسجَّل')+(x.by==='s'?' (سجّلها الطالب)':x.by==='t'?' (سجّلها المعلم)':'')+' — '+rngText(x):'';
   const rvs=[['التاريخ','الطالب','الحلقة','المراجعة القريبة','المراجعة البعيدة']].concat(revs.map(r=>{const s=ST(r.sid)||{};return[r.d,s.n||('طالب محذوف '+r.sid),hn(s.h),rvX(r.q),rvX(r.b)]}));
   const hal=[['الحلقة','المسجد','المعلم','عدد الطلاب']].concat(S.halaqas.map(h=>[h.n,mn(h.m),tn(h.t),inH(h.id).length]));
   const tea=[['المعلم','الجوال','الحلقات']].concat(S.teachers.map(t=>[t.n,t.ph,S.halaqas.filter(h=>h.t===t.id).map(h=>h.n).join('، ')]));
   const sup=[['المشرف','الجوال','النطاق','الصلاحيات','الحالة']].concat(S.sups.map(s=>[s.n,s.ph,scopeText(s),permText(s),s.on===false?'موقوف':'فعّال']));
   const lg=[['التاريخ','الطالب','رقم الهوية / الإقامة','الحلقة','الحضور','سورة الحفظ','من آية','إلى آية','تقدير الحفظ','سورة المراجعة','تقدير المراجعة']]
     .concat(logs.map(l=>{const s=ST(l.sid)||{},e=l.e||{},h=e.h,r=e.r;return[l.d,s.n||('طالب محذوف '+l.sid),s.nid||'',hn(s.h),ATT[e.at]||'',h?sn(h.s):'',h?h.f:'',h?h.t:'',h?GR[h.g]:'',r?sn(r.s):'',r?GR[r.g]:'']}));
-  const blob=xlsx([['الطلاب',stu],['سجل الحضور والتسميع',lg],['تأشير الطلاب على المراجعة',rvs],['الحلقات',hal],['المعلمون',tea],['المشرفون',sup]]);
+  const blob=xlsx([['الطلاب',stu],['سجل الحضور والتسميع',lg],['المراجعة القريبة والبعيدة',rvs],['الحلقات',hal],['المعلمون',tea],['المشرفون',sup]]);
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`بصائر-نسخة-احتياطية-${TODAY}.xlsx`;
   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
   toast('نزلت النسخة الاحتياطية');
@@ -932,20 +956,19 @@ function showModal(){
     const what={t:'المعلم',s:'الطالب',h:'الحلقة',m:'الجامع أو المسجد',p:'المشرف'}[m.k];
     const extra={t:'تبقى حلقاته بدون معلم حتى تسند لها معلمًا آخر.',s:'يُحذف حسابه وكل سجل حضوره وتسميعه.',p:'يُحذف حسابه ولا يقدر يدخل بعدها.',h:'',m:''}[m.k];
     body=`<h3>حذف ${what}</h3><p>هل تريد حذف <b>${esc(o.n||'')}</b>؟ لا يمكن التراجع. ${extra}</p><div class="acts"><button class="btn danger" data-act="do-del">نعم، احذف</button><button class="btn" data-act="close">إلغاء</button></div>`}
-  else if(m.type==='plan'){const o=ST(m.id)||{},P=planOf(o),Q=revOf(o,'q'),B=revOf(o,'b'),rv=m.part==='r';
-    const pair=(id,t,R,ex)=>`<fieldset class="plf"><legend>${t}</legend><p class="note">${ex}</p>
-      <label for="${id}-f">من سورة<select id="${id}-f">${surOpts(R?R.f:0,null,'— بدون —')}</select></label>
-      <label for="${id}-t">إلى سورة<select id="${id}-t">${surOpts(R?R.t:0,null,'— بدون —')}</select></label></fieldset>`;
-    const has=rv?Q||B:P;
-    body=rv?`<form id="f-plan"><h3>مراجعة ${esc(o.n||'')}</h3><p class="note">كل وحدة اختيارية. اللي تتركها "بدون" ما تظهر للطالب. خطة الحفظ ما تتغير.</p>
-      ${pair('pq','المراجعة القريبة',Q,'مثال: من المرسلات إلى الجن. الطالب يؤشر كل يوم سمّعها أو لا.')}
-      ${pair('pb','المراجعة البعيدة',B,'مثال: من الملك إلى النبأ.')}
-      <p class="err" id="e-plan"></p><div class="acts"><button class="btn pri">حفظ المراجعة</button>${has?'<button type="button" class="btn del" data-act="plan-clear">إزالة المراجعة</button>':''}<button type="button" class="btn" data-act="close">إلغاء</button></div></form>`
-    :`<form id="f-plan"><h3>خطة حفظ ${esc(o.n||'')}</h3><p class="note">اختر سورة البداية وسورة النهاية، مثال: من الناس إلى النبأ. الإنجاز يُحسب من التسميع بتقدير جيد فأعلى. المراجعة ما تتغير.</p>
-      <label for="pl-f">من سورة<select id="pl-f">${surOpts(P?P.f:0,null,'— اختر —')}</select></label>
-      <label for="pl-t">إلى سورة<select id="pl-t">${surOpts(P?P.t:0,null,'— اختر —')}</select></label>
+  else if(m.type==='plan'){const o=ST(m.id)||{},P=planOf(o),mode=m.mode||(P&&!P.jf?'s':'j');
+    const jopts=sel=>`<option value="">— اختر الجزء —</option>`+Array.from({length:30},(_,k)=>30-k).map(j=>{const R=jzRange(j);return `<option value="${j}"${j===sel?' selected':''}>${j}. ${jzName(j)} (${sn(R.t)} – ${sn(R.f)})</option>`}).join('');
+    body=`<form id="f-plan"><h3>خطة حفظ ${esc(o.n||'')}</h3>
+      <div class="seg" role="group" aria-label="طريقة الخطة"><button type="button" data-act="pl-mode" data-m="j" aria-pressed="${mode==='j'}">بالأجزاء</button><button type="button" data-act="pl-mode" data-m="s" aria-pressed="${mode==='s'}">بالسور</button></div>
+      <div id="pl-j"${mode==='j'?'':' hidden'}><p class="note">مثال: جزء عم، ثم تبارك، ثم قد سمع. تقدر تختار جزء واحد أو أكثر.</p>
+        <label for="pl-jf">من جزء<select id="pl-jf">${jopts(P&&P.jf||0)}</select></label>
+        <label for="pl-jt">إلى جزء<select id="pl-jt">${jopts(P&&P.jt||0)}</select></label></div>
+      <div id="pl-s"${mode==='s'?'':' hidden'}><p class="note">مثال: من الناس إلى النبأ.</p>
+        <label for="pl-f">من سورة<select id="pl-f">${surOpts(P?P.f:0,null,'— اختر —')}</select></label>
+        <label for="pl-t">إلى سورة<select id="pl-t">${surOpts(P?P.t:0,null,'— اختر —')}</select></label></div>
+      <p class="note" id="pl-pv">${P?'الخطة الحالية: '+planText(P)+' — '+planSurs(P).length+' سورة':''}</p>
       <label for="pl-n">ملاحظة المعلم (اختياري)<input id="pl-n" maxlength="300" autocomplete="off" value="${esc(o.st&&o.st.n||'')}" placeholder="مثال: حفظ وجه يوميًا"></label>
-      <p class="err" id="e-plan"></p><div class="acts"><button class="btn pri">حفظ الخطة</button>${has?'<button type="button" class="btn del" data-act="plan-clear">إزالة الخطة</button>':''}<button type="button" class="btn" data-act="close">إلغاء</button></div></form>`}
+      <p class="err" id="e-plan"></p><div class="acts"><button class="btn pri">حفظ الخطة</button>${P?'<button type="button" class="btn del" data-act="plan-clear">إزالة الخطة</button>':''}<button type="button" class="btn" data-act="close">إلغاء</button></div></form>`}
   else if(m.type==='reset')body=`<h3>مسح كل البيانات</h3><p>تُحذف كل الحلقات والمعلمين والمشرفين والطلاب والسجلات نهائيًا، ولا يمكن التراجع. يبقى حسابك والمسجدان.</p><div class="acts"><button class="btn danger" data-act="do-reset">نعم، امسح</button><button class="btn" data-act="close">إلغاء</button></div>`;
   modal.innerHTML=`<div class="modal" role="dialog" aria-modal="true"><div class="mbox">${body}</div></div>`;
   const f=modal.querySelector('input,button');if(f)f.focus();
@@ -1024,10 +1047,20 @@ function setAtt(sid,v,d){
   if(v==='a'){delete e.h;delete e.r}
 }
 const canPlan=sid=>U.role!=='student'&&(canStu(sid,'hifz')||canStu(sid,'students'));
-/* يحفظ جزءًا من الخطة (الحفظ أو المراجعة) ويبقي الباقي كما هو */
-async function savePlan(id,over){const st=(ST(id)||{}).st||{},n=v=>v?+v:null;
-  const c={f:n(st.f),t:n(st.t),n:st.n||'',qf:n(st.qf),qt:n(st.qt),bf:n(st.bf),bt:n(st.bt),...over};
-  const r=await rpc('plan_set',{p_token:TOK,p_id:id,p_from:c.f,p_to:c.t,p_note:c.n,p_qf:c.qf,p_qt:c.qt,p_bf:c.bf,p_bt:c.bt});if(r&&r.state)setState(r.state)}
+/* خطة الحفظ من النافذة: بالأجزاء أو بالسور */
+function plFromForm(){
+  if(!$('#pl-j').hidden){let a=+val('pl-jf')||0,b=+val('pl-jt')||a;if(!a)return null;
+    const A=jzRange(a),B=jzRange(b);return a>=b?{f:A.f,t:B.t,jf:a,jt:b}:{f:A.t,t:B.f,jf:a,jt:b}}
+  const f=+val('pl-f')||0,t=+val('pl-t')||0;return f&&t?{f,t,jf:null,jt:null}:null}
+modal.addEventListener('change',ev=>{const id=ev.target.id;if(!['pl-jf','pl-jt','pl-f','pl-t'].includes(id))return;
+  if(id==='pl-jf'&&!val('pl-jt'))$('#pl-jt').value=ev.target.value;if(id==='pl-f'&&!val('pl-t'))$('#pl-t').value=ev.target.value;plPreview()});
+function plPreview(){const p=$('#pl-pv');if(!p)return;const P=plFromForm();p.textContent=P?`السور: ${rngText(P)} — ${planSurs(P).length} سورة`:''}
+async function savePlan(id,c){
+  const r=await rpc('plan_set',{p_token:TOK,p_id:id,p_from:c.f||null,p_to:c.t||null,p_note:c.n||'',p_jf:c.jf||null,p_jt:c.jt||null});if(r&&r.state)setState(r.state)}
+/* مراجعة اليوم: المعلم يحددها ويسجّلها؛ نحدّث المراجعة بس عشان ما نلمس الحضور */
+async function saveRev(sid,d,k,f,t,v){
+  try{const r=await rpc('rev_set',{p_token:TOK,p_sid:sid,p_d:d,p_k:k,p_f:f||null,p_t:t||null,p_v:v===undefined?null:v});if(r&&r.state)S.revs=r.state.revs&&!Array.isArray(r.state.revs)?r.state.revs:{};redrawCard(sid);return true}
+  catch(e){if(e.message==='SESSION'){sessionLost();return false}toast(ERRS[e.message]||e.message);redrawCard(sid);return false}}
 function redrawCard(sid){
   const d=curDate(),card=app.querySelector(`.rec[data-sid="${CSS.escape(sid)}"]`);
   if(card)card.outerHTML=recCard(ST(sid),d);
@@ -1063,11 +1096,14 @@ document.addEventListener('click',async ev=>{
   if(a==='att'){const sid=b.closest('.rec').dataset.sid,d=curDate();if(!canStu(sid,'att'))return;setAtt(sid,v,d);redrawCard(sid);toast(`${ST(sid).n}: ${ATT[v]}`);pushLog([{sid,d}]);return}
   if(a==='mushaf'){openMushaf(+b.dataset.s||1,+b.dataset.a||1);return}
   if(a==='mus-go'){openMushaf(+b.dataset.s,1);return}
-  if(a==='plan'){if(canPlan(id)){U.modal={type:'plan',id,part:b.dataset.part==='r'?'r':'h'};showModal()}return}
+  if(a==='plan'){if(canPlan(id)){U.modal={type:'plan',id};showModal()}return}
+  if(a==='pl-mode'){const md=b.dataset.m;if(U.modal)U.modal.mode=md;$('#pl-j').hidden=md!=='j';$('#pl-s').hidden=md!=='s';b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));plPreview();return}
+  if(a==='trev'){const sid=b.closest('.rec').dataset.sid,d=curDate(),x=dayRev(sid,d,k);if(!x||!canStu(sid,'hifz'))return;b.disabled=true;await saveRev(sid,d,k,x.f,x.t,x.v===v?'':v);return}
+  if(a==='rev-copy'){const sid=b.closest('.rec').dataset.sid,d=curDate();if(!canStu(sid,'hifz'))return;b.disabled=true;for(const kk of ['q','b']){const x=dayRev(sid,v,kk);if(x)await saveRev(sid,d,kk,x.f,x.t,'')}toast('تم الحفظ');return}
   if(a==='plan-clear'){const m=U.modal;if(!m||!canPlan(m.id))return;b.disabled=true;
-    try{await savePlan(m.id,m.part==='r'?{qf:null,qt:null,bf:null,bt:null}:{f:null,t:null,n:''});U.modal=null;render();toast(m.part==='r'?'أُزيلت المراجعة':'أُزيلت خطة الحفظ')}
+    try{await savePlan(m.id,{});U.modal=null;render();toast('أُزيلت خطة الحفظ')}
     catch(e){if(e.message==='SESSION')return sessionLost();b.disabled=false;fail('e-plan',ERRS[e.message]||e.message)}return}
-  if(a==='rev'){if(U.role!=='student')return;const cur=(rvOf(U.id,TODAY)[k]||{}).v,nv=cur===v?'':v;
+  if(a==='rev'){if(U.role!=='student')return;const R=dayRev(U.id,TODAY,k);if(!R)return;const cur=R.v,nv=cur===v?'':v;
     b.closest('.seg').querySelectorAll('button').forEach(x=>x.disabled=true);
     try{const r=await rpc('rev_mark',{p_token:TOK,p_k:k,p_v:nv});if(r&&r.state)setState(r.state);render();toast(nv==='y'?'تم: سمّعت '+REV[k]:nv==='n'?'تم: ما سمّعت '+REV[k]:'أُلغي التأشير')}
     catch(e){if(e.message==='SESSION')return sessionLost();toast(ERRS[e.message]||e.message);render()}return}
@@ -1109,16 +1145,22 @@ app.addEventListener('change',async ev=>{
     else if(f==='hf'||f==='ht'){if(!e.h)return;const c=sc(e.h.s);const x=Math.min(c,Math.max(1,v));if(f==='hf'){e.h.f=x;if(e.h.t<x)e.h.t=x}else{e.h.t=Math.max(x,e.h.f)}
       const fi=$('#hf-'+CSS.escape(sid)),ti=$('#ht-'+CSS.escape(sid));if(fi)fi.value=e.h.f;if(ti)ti.value=e.h.t}
     else if(f==='hg'){if(!e.h)return;e.h.g=v}
-    else if(f==='rs'){if(!v)delete e.r;else e.r={s:v,g:e.r?e.r.g:4};redrawCard(sid)}
     else if(f==='rg'){if(!e.r)return;e.r.g=v}
     pushLog([{sid,d}]);toast('تم الحفظ');return;
   }
+  if(el.dataset.r){const sid=el.closest('.rec').dataset.sid,d=curDate(),k=el.dataset.r;if(!canStu(sid,'hifz'))return;
+    const row=el.closest('.rvrow'),fs=row.querySelector('[data-e=f]'),ts=row.querySelector('[data-e=t]');let fv=+fs.value||0,tv=+ts.value||0;
+    if(el.dataset.e==='f'){if(!fv)tv=0;else if(!tv)tv=fv}else{if(!tv)fv=0;else if(!fv)fv=tv}
+    if(await saveRev(sid,d,k,fv,tv))toast(fv?'تم الحفظ':'أُزيلت المراجعة');return}
   if(!isMgr())return;
   if(el.id==='sp-k'){const P=PRESETS[el.value];if(P.scope){$('#sp-sc').value=P.scope;applyScope();document.querySelectorAll('[name=spp]').forEach(c=>{c.checked=P.perm.includes(c.value)})}return}
   if(el.id==='sp-sc'){applyScope();$('#sp-k').value='custom';return}
   if(el.name==='spp'){$('#sp-k').value='custom';return}
   if(el.id==='fh'){U.fh=el.value;const tb=$('#stuT tbody');if(tb)tb.innerHTML=stuRows();saveU();return}
   if(el.dataset.move){const s=ST(el.dataset.move),h=el.value;if(!s)return;if(await api('stu.move',{id:s.id,h}))toast(`نُقل ${s.n} إلى ${(H(h)||{}).n||''}`);else render()}
+  else if(el.dataset.hrs){const hid=el.dataset.hrs,on=el.checked;el.disabled=true;
+    try{const r=await rpc('hal_opt',{p_token:TOK,p_id:hid,p_rs:on});if(r&&r.state)setState(r.state);render();const h=H(hid);if(h)toast(on?`${h.n}: الطلاب يسجّلون مراجعتهم`:`${h.n}: المعلم يسجّل مراجعة الطلاب`)}
+    catch(e){if(e.message==='SESSION')return sessionLost();toast(ERRS[e.message]||e.message);render()}}
   else if(el.dataset.ht){const hid=el.dataset.ht,t=el.value;const ok=await api('hal.teacher',{id:hid,t});render();const h=H(hid);if(ok&&h)toast(t?`${h.n}: ${(T(t)||{}).n||''}`:`${h.n}: بدون معلم`)}
 });
 app.addEventListener('input',ev=>{if(ev.target.id==='q'){U.q=ev.target.value;const tb=$('#stuT tbody');if(tb)tb.innerHTML=stuRows()}});
@@ -1152,15 +1194,10 @@ document.addEventListener('submit',async ev=>{
     return;
   }
   if(f==='f-plan'){
-    const m=U.modal;if(!m||!canPlan(m.id))return;
-    const g=id=>[+val(id+'-f')||null,+val(id+'-t')||null];let over;
-    if(m.part==='r'){const [qf,qt]=g('pq'),[bf,bt]=g('pb');
-      const bad=[['المراجعة القريبة',qf,qt],['المراجعة البعيدة',bf,bt]].find(x=>!x[1]!==!x[2]);
-      if(bad)return fail('e-plan',`${bad[0]}: اختر سورة البداية وسورة النهاية، أو اتركهما "بدون".`);
-      over={qf,qt,bf,bt}}
-    else{const [pf,pt]=g('pl');if(!pf||!pt)return fail('e-plan','اختر سورة البداية وسورة النهاية.');over={f:pf,t:pt,n:val('pl-n')}}
+    const m=U.modal;if(!m||!canPlan(m.id))return;const P=plFromForm();
+    if(!P)return fail('e-plan',$('#pl-j').hidden?'اختر سورة البداية وسورة النهاية.':'اختر الجزء.');
     lock();
-    try{await savePlan(m.id,over);U.modal=null;render();toast(m.part==='r'?'حُفظت المراجعة':'حُفظت خطة الحفظ')}
+    try{await savePlan(m.id,{...P,n:val('pl-n')});U.modal=null;render();toast('حُفظت خطة الحفظ')}
     catch(e){if(e.message==='SESSION')return sessionLost();fail('e-plan',ERRS[e.message]||e.message)}
     return;
   }
